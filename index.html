@@ -16,10 +16,6 @@ header,.row,.stack,.controls,.actions,.btn,h1,h2,footer,#reset,#center,#hint,.te
 .stack,.controls{gap:10px}
 header{position:relative;height:94px;border-bottom:1px solid #c5c1b4;margin-bottom:22px}
 
-
-
-
-
 button,input,select,textarea{font:inherit;color:inherit}
 button,select{cursor:pointer}
 button{background:none;border:0;padding:5px 2px}
@@ -31,12 +27,8 @@ select{padding:4px 7px}
 input[type=number]{width:62px;padding:3px;text-align:center;font-variant-numeric:tabular-nums;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
 .actions{gap:12px;position:relative}
-.btn{justify-content:center;gap:8px;min-height:40px;border-radius:6px;padding:8px 18px;background:var(--ink);color:#fffdf6;font-weight:500}
-.btn:enabled:hover{background:#41493e;color:white}
 #reset{font-size:13px;color:var(--muted);gap:6px;margin-right:8px}
 #reset svg{width:15px}
-#copyImage{background:#fcfaf3;color:var(--ink);box-shadow:inset 0 0 0 1px #c8c4b7}
-#copyImage:enabled:hover{background:#fff}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,27vw,394px);align-items:start;gap:22px}
 .left,aside{min-width:0}
 .desk,.writing,aside{background:#fcfbf6;border:1px solid #dad6c9;box-shadow:0 3px 6px #463d2b05,0 1px 2px #463d2b06;border-radius:11px}
@@ -77,7 +69,6 @@ footer{padding:9px 20px 12px}
 aside{padding:0 21px}
 section{padding:18px 0 19px}
 section+section{border-top:1px solid var(--rule)}
-section i{font:italic 16px Georgia,serif;letter-spacing:.04em;color:#8a8372}
 #current{margin-left:3px;font:12px -apple-system,"PingFang SC",sans-serif;letter-spacing:0}
 .options,#patterns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px}
 .options button{display:flex;align-items:center;flex-direction:column;gap:7px;padding:2px 0;font-size:12px;white-space:nowrap}
@@ -114,9 +105,9 @@ dialog img{display:block;margin:12px auto 0;max-width:100%;max-height:65vh}
 @media(max-width:1160px){.workspace{grid-template-columns:minmax(0,1fr) 326px;gap:15px}aside{padding:0 16px}#hint{max-width:159px}#size,#place,.copyhead{padding:12px 14px}#width,#height{width:56px}.controls{gap:6px}}
 @media(max-width:970px){.workspace{grid-template-columns:minmax(0,1fr) 300px}.texture,.texture .stack,#size .stack{gap:6px}#random,#shuffle{font-size:12px}#hint{font-size:11px}#place{padding-inline:10px}#size .controls{gap:4px}#width,#height{width:48px}.thumb{height:44px}}
 @media(max-width:880px){.workspace{display:block}aside{margin-top:15px;padding-inline:20px}header{height:78px;margin-bottom:16px}#stage{min-height:0}#hint{max-width:none}#art{max-height:46vh}.thumb{height:52px}#width,#height{width:64px}.texture,.texture .stack{gap:10px}}
-@media(max-width:640px){h1 small,#reset span{display:none}#reset{margin:0}#reset svg{width:18px}.actions{gap:10px}.btn{font-size:13px;min-height:36px;padding:7px 10px}#stage{padding:21px}#stage:before,#stage:after{inset:5px 5px auto;opacity:.65}#stage:after{top:auto;bottom:5px}#place{padding:9px 12px;gap:6px}#hint{width:100%;font-size:12px}.writing{margin-top:14px}textarea{width:calc(100% - 26px);margin-inline:13px;font-size:17px;padding-left:23px}#tabs,footer{padding-inline:13px}aside{padding-inline:15px}h2{font-size:17px;gap:6px}.stack{gap:6px}#add{padding:6px}#example{max-width:108px}}
-@media(max-width:510px){header{height:69px;margin-bottom:12px}.btn svg{display:none}#size{flex-wrap:wrap;gap:9px}#size .stack,#size .controls,#place .controls{width:100%;justify-content:space-between}#width,#height{max-width:118px;min-width:0;flex:1}input[type=number],#place input,.metrics input[type=number]{font-size:16px}#size .controls{gap:10px}#place input{width:60px}#art{max-height:40vh}.copyhead{gap:6px}.copyhead h2 svg{display:none}}
-@media(max-width:370px){.actions{gap:6px}.btn{padding:6px}.texture,.texture .stack{gap:5px}.copyhead{padding-inline:10px}.copyhead h2{font-size:15px}#add{font-size:12px;padding-inline:3px}#example{max-width:90px}}
+@media(max-width:640px){h1 small,#reset span{display:none}#reset{margin:0}#reset svg{width:18px}.actions{gap:10px}#stage{padding:21px}#stage:before,#stage:after{inset:5px 5px auto;opacity:.65}#stage:after{top:auto;bottom:5px}#place{padding:9px 12px;gap:6px}#hint{width:100%;font-size:12px}.writing{margin-top:14px}textarea{width:calc(100% - 26px);margin-inline:13px;font-size:17px;padding-left:23px}#tabs,footer{padding-inline:13px}aside{padding-inline:15px}h2{font-size:17px;gap:6px}.stack{gap:6px}#add{padding:6px}#example{max-width:108px}}
+@media(max-width:510px){header{height:69px;margin-bottom:12px}#size{flex-wrap:wrap;gap:9px}#size .stack,#size .controls,#place .controls{width:100%;justify-content:space-between}#width,#height{max-width:118px;min-width:0;flex:1}input[type=number],#place input,.metrics input[type=number]{font-size:16px}#size .controls{gap:10px}#place input{width:60px}#art{max-height:40vh}.copyhead{gap:6px}.copyhead h2 svg{display:none}}
+@media(max-width:370px){.actions{gap:6px}.texture,.texture .stack{gap:5px}.copyhead{padding-inline:10px}.copyhead h2{font-size:15px}#add{font-size:12px;padding-inline:3px}#example{max-width:90px}}
 
 /* 旧刊的双色套印、油墨磨损与纸面 */
 :root{--ink:#20292b;--muted:#655e52;--rule:#c5bca7;--red:#a03924;--cream:#fbf6e7;--stock:#f2ebd9}
@@ -125,9 +116,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 header{height:108px;border-bottom:4px double var(--ink);margin-bottom:20px}
 h1{font:900 clamp(44px,4.4vw,60px)/1.18 "Songti TC","Songti SC",PMingLiU,serif;letter-spacing:.12em;color:#20292b;transform:rotate(-1deg)}
 
-
-
-h1,#reader,.btn,h2,.options .thumb span,section i,#add,.options button[aria-pressed=true] .thumb{mask-image:var(--scuff);-webkit-mask-image:var(--scuff)}
+h1,#reader,.btn,h2,.options .thumb span,#add,.options button[aria-pressed=true] .thumb{mask-image:var(--scuff);-webkit-mask-image:var(--scuff)}
 #reader{position:absolute;width:278px;height:95px;bottom:-2px;left:43%;transform:translateX(-50%);overflow:visible;cursor:pointer}
 .cut{fill:#202628}.leaf{fill:#f7efdd}.rust{fill:#ae402a}
 .tail{transform-origin:281px 95px;animation:wave 6.5s ease-in-out infinite}
@@ -145,18 +134,13 @@ h1,#reader,.btn,h2,.options .thumb span,section i,#add,.options button[aria-pres
 #stage:before,#stage:after{filter:brightness(.64)}
 h2{font-size:20px;font-weight:900}
 section+section{border-top:1px dashed #afa690}
-section i{font:600 13px ui-monospace,monospace;color:#786b56;letter-spacing:.09em}
 select,input[type=number],.metrics input[type=number],textarea{background-color:#fffdf4;border-radius:2px;border-color:#b8ae99}
 select{padding-inline:10px 23px;appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 12px center/5px 5px no-repeat,linear-gradient(135deg,var(--ink) 50%,transparent 50%) right 7px center/5px 5px no-repeat,#fffdf4}
 textarea{background:linear-gradient(to right,transparent 14px,#b54b3747 14px 15px,transparent 15px),repeating-linear-gradient(to bottom,#faf5e5 0 35px,#dcd6c5 35px 36px) 0 8px}
 button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease,color .14s ease}
-.btn,#copyImage,#add,#center,#random,#shuffle,#patterns button,#tabs button{border-radius:2px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);background:#fffaf0;color:var(--ink);font-weight:500}
-.btn,#copyImage{border:1.5px solid var(--ink);min-height:41px;box-shadow:3px 3px 0 var(--ink);font-weight:650;letter-spacing:.035em}
-#save{background:#a43c27;color:#fff8e8}
-#save:enabled:hover{background:#862d1d}
-#copyImage:enabled:hover,#add:enabled:hover,#center:enabled:hover,#random:hover,#shuffle:enabled:hover{background:#f6dfa9;color:#291f1d}
+#add,#center,#random,#shuffle,#patterns button,#tabs button{border-radius:2px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);background:#fffaf0;color:var(--ink);font-weight:500}
+#add:enabled:hover,#center:enabled:hover,#random:hover,#shuffle:enabled:hover{background:#f6dfa9;color:#291f1d}
 #add{color:#fff8e8;background:var(--ink);box-shadow:2px 2px 0 #ad472f}
-#reset{border-bottom:1px dashed #877d6d}
 #center{padding:5px 10px}
 #random,#shuffle{font-size:12px;padding:4px 8px;box-shadow:1px 1px var(--ink)}
 #shuffle:disabled{opacity:.51}
@@ -174,7 +158,7 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
 .options [aria-pressed=true]:after{content:"✓";position:absolute;top:0;right:-3px;text-align:center;background:var(--red);color:white;font:bold 10px/14px sans-serif;width:14px;height:14px;border-radius:50%;z-index:1}
 .options button:hover .thumb{transform:translateY(-2px) rotate(-2deg)}
 #fonts button:hover .thumb{transform:translateY(-2px)}
-.options button:active .thumb,.actions .btn:enabled:active,#copyImage:active,#add:active,#center:active,#random:active,#shuffle:active,#tabs button:active,#patterns button:active{transform:translate(2px,2px);box-shadow:none}
+.options button:active .thumb,#add:active,#center:active,#random:active,#shuffle:active,#tabs button:active,#patterns button:active{transform:translate(2px,2px);box-shadow:none}
 #texture{border-radius:3px;background:#b5ae9a;border:1px solid #857c6e}
 #texture:before{border-radius:1px;left:2px;top:2px}
 #texture:checked{background:#9f3827}
@@ -184,20 +168,117 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
 #art{transform-origin:50% 45%}
 #reader:focus-visible{outline-offset:0}
 @media(min-width:1500px){#reader{left:46%;width:300px}}
-@media(max-width:1120px){#reader{width:240px;left:39%}.texture,.texture .stack{gap:5px}#random,#shuffle{padding-inline:4px}.actions{gap:9px}#copyImage,#save{padding-inline:13px}}
+@media(max-width:1120px){#reader{width:240px;left:39%}.texture,.texture .stack{gap:5px}#random,#shuffle{padding-inline:4px}.actions{gap:9px}}
 @media(max-width:970px){.texture small{display:none}#fonts{gap:5px}#reader{width:211px;left:36%}#reset span{display:none}#reset{margin-right:3px}h2{font-size:18px}#fonts .thumb{height:42px}}
-@media(max-width:880px){header{height:87px}#reader{width:192px;height:auto;left:38%}#copyImage,#save{padding-inline:10px}.texture small{display:inline}#fonts{gap:10px}}
-@media(max-width:740px){#reader{width:150px;left:40%}#save svg,#copyImage svg{display:none}}
-@media(max-width:620px){header{height:79px}#reader{width:118px;left:40%}.btn,#copyImage{padding-inline:8px;font-size:12px;min-height:34px;box-shadow:2px 2px var(--ink)}#reset{margin:0}h1{gap:6px}h2{font-size:17px}#fonts{gap:6px}}
-@media(max-width:510px){header{height:83px;margin-bottom:13px;align-items:flex-start;padding-top:13px}#reader{left:42%;width:99px;bottom:-1px}.actions{gap:8px}#save,#copyImage{padding:6px 8px}#fonts button{font-size:11px}.texture small{display:none}.options .thumb,#fonts .thumb{height:42px}#papers button:before{top:38px}#reader .head{transform:translateY(-2px)}}
-@media(max-width:374px){#save,#copyImage{padding-inline:5px}.actions{gap:6px}#fonts{gap:4px}.texture label{gap:4px}h2{font-size:15px}}
+@media(max-width:880px){header{height:87px}#reader{width:192px;height:auto;left:38%}.texture small{display:inline}#fonts{gap:10px}}
+@media(max-width:740px){#reader{width:150px;left:40%}}
+@media(max-width:620px){header{height:79px}#reader{width:118px;left:40%}#reset{margin:0}h1{gap:6px}h2{font-size:17px}#fonts{gap:6px}}
+@media(max-width:510px){header{height:83px;margin-bottom:13px;align-items:flex-start;padding-top:13px}#reader{left:42%;width:99px;bottom:-1px}.actions{gap:8px}#fonts button{font-size:11px}.texture small{display:none}.options .thumb,#fonts .thumb{height:42px}#papers button:before{top:38px}#reader .head{transform:translateY(-2px)}}
+@media(max-width:374px){.actions{gap:6px}#fonts{gap:4px}.texture label{gap:4px}h2{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(max-width:740px){h1{font-size:39px}}@media(max-width:510px){h1{font-size:34px;letter-spacing:.04em}#reader{left:45%}}@media(max-width:370px){h1{font-size:29px}}
+/* 字排在栏线上，导出两项共用同一个透明底开关。 */
+.author{margin-top:30px;text-align:center;font:italic 15px/1.55 Georgia,serif;letter-spacing:.05em;color:var(--muted);mask-image:var(--scuff)}
+.actions{gap:clamp(14px,1.7vw,28px);white-space:nowrap}
+.actions .btn{position:relative;font-weight:600;min-height:40px;padding:6px 0;letter-spacing:.05em}
+#save{color:var(--red)}
+.actions .btn::after{content:"";position:absolute;left:1px;right:1px;bottom:6px;height:2px;background:currentColor;transform:scaleX(0) rotate(-1deg);transform-origin:left;transition:transform .24s ease}
+.actions .btn:is(:enabled:hover,:focus-visible)::after{transform:scaleX(1) rotate(-1deg)}
+.actions .btn:active{transform:translateY(1px)}
+.clearPaper{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;min-height:34px}
+#transparent,main:has(#transparent:checked) #art,main:has(#transparent:checked)~#manualCopy img{background:repeating-conic-gradient(#dbd7cc 0 25%,#faf9f3 0 50%) 0 0 / 22px 22px}
+#transparent{appearance:none;cursor:pointer;width:16px;height:16px;margin:0;background-size:8px 8px;border:1px solid #8e8877;border-radius:2px}
+#transparent:checked{background:var(--red);border-color:var(--red)}
+#transparent:checked::before{content:"";display:block;width:4px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:translate(4px,1px) rotate(42deg)}
+.clearPaper:has(:checked){color:var(--red)}
+#example{width:clamp(110px,10vw,150px);text-overflow:ellipsis}
+@media(max-width:760px){.actions{gap:12px}.actions .btn{font-size:13px}}
+@media(max-width:620px){.actions{gap:10px}.actions .btn,.clearPaper{font-size:12px;min-height:32px}.clearPaper{gap:4px}#reader{left:36%;width:108px}}
+@media(max-width:510px){header{align-items:flex-end;padding:0 0 5px}h1{margin:0}.actions{position:absolute;right:0;top:6px;gap:15px}#reader{left:50%;width:116px}}
+@media(max-width:360px){.actions{gap:12px}}
+
+/* 猫爪压住抽屉上沿。 */
+header{margin-bottom:0;z-index:2}
+#reader:focus{outline:none}
+#reader:focus-visible{filter:drop-shadow(0 0 3px #ac6e31)}
+#reader .paws{transform-origin:192px 85px}
+#reader[aria-expanded=true] .paws{animation:pull .8s ease-out both}
+@keyframes pull{0%{transform:none}22%{transform:translateY(-7px)}48%{transform:translateY(22px) scaleY(1.24)}73%{transform:translateY(9px)}100%{transform:translateY(14px)}}
+#drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .62s cubic-bezier(.25,.8,.25,1);margin-bottom:20px;overflow-anchor:none}
+#drawer.open{grid-template-rows:1fr}
+.drawerSlot{overflow:hidden;min-height:0}
+.drawerBox,.drawerFront{
+  background:var(--wood),linear-gradient(90deg,#523224,#936044 12%,#805339 36%,#693f2c 65%,#9a6947 87%,#593623);
+  background-blend-mode:soft-light,normal;
+}
+.drawerBox{position:relative;padding:10px 12px 0;border:1px solid #33281e;border-top:0;border-radius:0 0 4px 4px;box-shadow:inset 0 6px 8px #160803c9,inset 0 0 0 2px #ffe1a83b;transform:translateY(-100%);transition:transform .62s cubic-bezier(.25,.8,.25,1)}
+.open .drawerBox{transform:none}
+.lining{background:radial-gradient(ellipse at center,#505a4c44,transparent 75%),var(--felt),#34413b;background-blend-mode:normal,soft-light,normal;border:1px solid #261f18;box-shadow:0 1px #edc99a80,inset 0 2px 18px 3px #0b0b05c9;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#a5865f #282620;max-height:clamp(285px,65svh,645px);scroll-padding:32px}
+#slips{position:relative;isolation:isolate}
+#slips:before{content:"";position:absolute;inset:12px;border:1px dashed #c4b68960;pointer-events:none}
+.drawerFront{margin:4px -11px 0;padding:0 30px;display:flex;align-items:center;justify-content:space-between;height:53px;position:relative;color:#fff2d7;border-top:1px solid #36251f;box-shadow:inset 0 2px #ffe3aa47,inset 0 5px 4px #efbb7c26,inset 0 -5px 5px #2c170f6b,inset 0 -1px #220f09}
+.drawerFront:before,.drawerFront:after,#handle:before,#handle:after{content:"";width:7px;height:7px;top:50%;margin-top:-4px;position:absolute;left:11px;background:linear-gradient(130deg,#ffe2a0,#a58250 42%,#37241a 46% 58%,#b69862 62%,#563621);border-radius:100%;box-shadow:0 1px #ebc78066,0 -1px 2px #1a0903}
+.drawerFront:after,#handle:after{left:auto;right:11px;transform:rotate(60deg)}
+.drawerFront button{color:inherit;font:600 14px var(--serif);letter-spacing:.06em;text-shadow:0 1px 2px #231507;min-height:40px}
+.drawerFront button:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
+#handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:140px;padding:0;min-height:0;height:29px;border:1px solid #362319;border-radius:5px;background:linear-gradient(100deg,#654628,#cfab6a 22%,#95703e 48%,#b09051 83%,#705033);box-shadow:inset 0 1px 1px #f4d795,0 2px 4px #1609009e,0 1px #24150d}
+#handle span{display:block;position:absolute;inset:5px 22px -1px;border-radius:32px 32px 4px 4px / 20px 20px 2px 2px;box-shadow:inset 0 2px 2px #f3d89f,0 7px 6px #21120bc7,0 3px #382512;background:linear-gradient(#775330,#daba78 47%,#977345 74%,#4a3119 96%);border:1px solid #49311f;transition:transform .2s ease}
+#handle:hover span{transform:translateY(-2px)}
+#handle:active span{transform:translateY(2px)}
+
+/* 折角和裁边在纸上，投影随纸面抬升。 */
+.slip{position:absolute;border:0;padding:0;transform:translate(-50%,-50%) rotate(var(--turn));text-align:left;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;scroll-margin-block:30px;cursor:grab;user-select:none;-webkit-user-select:none}
+.scrap,#fullSlip{display:block;position:relative;width:100%;height:100%;filter:drop-shadow(0 2px 1px #26170965) drop-shadow(1px 5px 5px #1a150e36)}
+.scrap{pointer-events:none;transition:transform .37s cubic-bezier(.22,.84,.25,1.18),filter .3s ease}
+.paperFace{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;position:relative;
+  background:var(--fibres),var(--stocklines,linear-gradient(transparent,transparent)),var(--smudge,none),linear-gradient(120deg,#ffffff15,#8f5d1410),var(--paper);
+  background-blend-mode:soft-light,multiply,normal,normal,normal;
+  color:#292728;padding:10px 12px;clip-path:var(--edge);
+  box-shadow:inset 0 0 12px #ad701b26,inset 0 -1px #b28f6a85;
+}
+.paperFace:before{content:"";inset:0;position:absolute;pointer-events:none;background:var(--ghost) center/100% 100%;opacity:var(--through)}
+.paperFace .verse,#excerpt{display:block;margin:0;position:relative;max-width:100%;font-family:OPLanyang,OPMing,OPExtra,var(--serif);line-height:1.62;white-space:pre-line;line-break:strict}
+.verse{font-size:var(--pt)}
+.paperFace canvas{display:block;width:calc(1em * var(--units));max-width:100%;height:auto}
+.slip.pin .scrap:after{content:"";position:absolute;left:15%;top:-6px;width:12px;height:35px;border-radius:10px;transform:rotate(-11deg);background:linear-gradient(90deg,transparent 20%,#5d4735 22%,#c9ac83 35%,transparent 40%) 0 4px/100% 72% no-repeat;border:2px solid #816e50;box-shadow:1px 1px 1px #3422095e,inset 1px 0 #eee3c7}
+.slip.tape .scrap:after{content:"";position:absolute;top:-5px;right:14%;background:repeating-linear-gradient(0deg,#fff4cf20 0 1px,transparent 1px 3px),#d8b77c9c;width:28%;height:16px;transform:rotate(6deg);box-shadow:0 1px 1px #7e522338;clip-path:polygon(0 0,100% 0,98% 20%,100% 43%,97% 75%,99% 100%,0 100%,3% 78%,0 48%,2% 23%)}
+.slip.fold .paperFace:after{content:"";position:absolute;right:-1px;bottom:-1px;width:18px;height:18px;background:linear-gradient(135deg,#c1a980 0%,#fffaea 49%,#423422 51%,#615944 90%);box-shadow:-1px -1px 3px #603a1533;transition:transform .25s;transform-origin:bottom right}
+.slip.fold:hover .paperFace:after{transform:scale(1.3)}
+.motif{position:absolute;width:var(--motif,23px);bottom:9%;right:7%;color:#993d29;opacity:.72;transform:rotate(14deg);mask-image:var(--scuff)}
+.slip:focus-visible{z-index:90!important;outline-offset:3px}
+.slip:focus-visible .scrap{transform:rotate(calc(-1 * var(--turn))) scale(1.05)}
+@media(hover:hover) and (pointer:fine){
+ .slip:hover{z-index:100!important}
+ .slip:hover .scrap{filter:drop-shadow(1px 5px 3px #170d0766) drop-shadow(0 16px 15px #130c0785);transform:translate(var(--nudge,0px),var(--lift,-7px)) perspective(650px) rotate(calc(-.94 * var(--turn))) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.1)}
+}
+.slip.gripped{z-index:200!important;cursor:grabbing}
+.slip.gripped .scrap,.slip.moving .scrap{transform:translateY(-3px) scale(1.02);transition-duration:.09s;filter:drop-shadow(0 8px 7px #150a0566)}
+.slip.moving .scrap{transform:none}
+#reading{position:fixed;color:#fff6e2;padding:2px 9px 8px;background:transparent;border:none;outline:none;overflow:visible;width:min(660px,95vw)}
+#reading::backdrop{background:#121611b5;backdrop-filter:blur(4px)}
+.readingHead,.readingFoot{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:52px;text-shadow:0 1px 2px #111}
+#reading button,#poemSource{color:inherit;line-height:1.65}
+#reading button{white-space:nowrap}
+#poemMeta{font:italic 15px Georgia,var(--serif)}
+#poemSource{text-decoration:none;font:500 16px/1.7 var(--serif)}
+#poemSource:hover,#reading button:hover{text-decoration:underline;text-underline-offset:4px}
+#typesetPoem{font-weight:600;white-space:nowrap}
+#fullSlip{height:auto;filter:drop-shadow(0 16px 20px #09060061);--motif:44px}
+#fullSlip .paperFace{min-height:clamp(186px,36vh,310px);padding:52px 32px}
+#excerpt{font-size:clamp(17px,3.7vw,26px);line-height:1.95;overflow-wrap:anywhere}
+@media(max-height:440px){#fullSlip .paperFace{min-height:140px;padding:16px}#excerpt{font-size:16px;line-height:1.55}.readingHead,.readingFoot{min-height:32px}}
+@media(max-width:620px){
+ #drawer{margin-bottom:13px}.drawerBox{padding:7px 6px 0}.drawerFront{margin:4px -5px 0;padding:0 21px;height:46px}
+ .drawerFront button{font-size:12px}#handle{width:100px;height:25px}#handle span{inset:5px 18px 0}.lining{max-height:59svh}
+ .motif{width:16px}.slip.pin .scrap:after{width:8px;height:22px}.slip.tape .scrap:after{height:12px}
+ #poemMeta,#poemSource,#reading button{font-size:13px}#fullSlip .paperFace{padding:33px 18px}
+}
 </style>
 <main>
 <header>
 <h1 lang="zh-Hant">舊頁</h1>
-<svg id="reader" viewBox="0 0 398 132" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="守着书页的木刻黑猫">
+<svg id="reader" viewBox="0 0 398 132" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="黑猫的纸笺抽屉" aria-expanded="false" aria-controls="drawer">
  <g class="cut">
   <path d="M12 116l105-4 105 2 59-5 91 3 18 2-79 2 50 3-138 3-38 4-38-3-115-2 55-2Z"/>
   <path d="M21 123l113 1-37 2-49-1Zm218 1 99-3-51 4Zm-60 5 38-2-6 3Z"/>
@@ -238,16 +319,41 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
    <path class="rust" d="m248 101 9 1 7 27-7-5-4 7Z"/>
    <g class="turn"><path class="leaf" stroke="#1f2829" stroke-width="2" d="M193 110Q199 85 216 80l27-13 12 9-17 13Zm0 0Z"/><path d="M201 99l12-14 19-7-17 10Zm7-2 26-12-20 11Z"/></g>
   </g>
-  <path d="m136 90 4-9q11-10 21-1l4 8q1 11-12 11l-12-1Zm119-4q-4-16 16-14l13 17-13 6-16-3Z"/>
+  <g class="paws"><path d="m136 90 4-9q11-10 21-1l4 8q1 11-12 11l-12-1Zm119-4q-4-16 16-14l13 17-13 6-16-3Z"/>
   <path class="leaf" d="M143 96q-2-10 5-10l-3 5 1 5Zm7 0q-2-6 4-9l-2 9Zm113-4q-3-7 1-10l2 10Zm7 0-2-11 5 10Z"/>
+  </g>
   <g class="spark rust"><path d="m99 10 3 16 12 3-12 3-4 14-2-14-14-4 14-2Zm171 1 1 9 9 2-8 2-3 10-1-10-8-3 8-1Z"/></g>
   <path d="m39 68 22 9-18-3Zm-7 14 27 1-15 3Zm24-28 7 14-9-9Zm306 30 22-10-9 8Zm-4 10 29-2-20 6Z"/>
  </g>
 </svg>
 <div class="actions"><button id="reset" aria-label="重置样式" title="重置样式"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg><span>重置样式</span></button>
-<button id="copyImage" class="btn" title="仅复制到剪贴板，不下载文件"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.5"/><path d="M13 5V2H2v11h3"/></svg>复制图片</button>
-<button id="save" class="btn"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>保存 PNG</button></div>
+<label class="clearPaper" title="仅复制或保存文字，保留画幅和油墨效果"><input id="transparent" type="checkbox">透明底</label>
+<button id="copyImage" class="btn" title="复制图片到剪贴板">复制图片</button>
+<button id="save" class="btn">保存 PNG</button></div>
 </header>
+<div id="drawer" role="region" aria-label="纸笺抽屉" inert>
+  <div class="drawerSlot">
+    <div class="drawerBox">
+      <div class="lining"><div id="slips"></div></div>
+      <div class="drawerFront">
+        <button id="reshuffle">再翻一翻</button>
+        <button id="handle" aria-label="合上抽屉"><span></span></button>
+        <button id="closeDrawer">收起 ↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+<dialog id="reading" aria-labelledby="excerpt" aria-describedby="poemSource">
+  <div class="readingHead">
+    <span id="poemMeta"></span>
+    <button id="putBack" aria-label="放回纸笺" autofocus>放回 ×</button>
+  </div>
+  <div id="fullSlip"><div class="paperFace"><p id="excerpt"></p></div></div>
+  <div class="readingFoot">
+    <a id="poemSource" target="_blank" rel="noopener noreferrer"></a>
+    <button id="typesetPoem">排到纸上 →</button>
+  </div>
+</dialog>
 <div class="workspace">
 <div class="left">
 <div class="desk">
@@ -277,7 +383,7 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
 <footer><small id="count"></small><div class="stack"><button id="clear">清空本段</button><button id="remove">删除本段</button></div></footer></div>
 </div>
 <aside>
-<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5m-18 4 9 5 9-5"/></svg>纸张与底纹</h2><i>01</i></div><div class="options" id="papers"></div>
+<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5m-18 4 9 5 9-5"/></svg>纸张与底纹</h2></div><div class="options" id="papers"></div>
 <div class="row texture">
   <label><input id="texture" type="checkbox" role="switch">底纹 <small>可多选</small></label>
   <div class="stack"><button id="random" title="随机选一种底纹">随机一款</button>
@@ -286,7 +392,7 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
 </div>
 <div id="patterns" role="group" aria-label="选择叠加的底纹"></div>
 <div id="depths"></div></section>
-<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg>字体排印 <small id="current"></small></h2><i>02</i></div><div class="options" id="fonts"></div>
+<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg>字体排印 <small id="current"></small></h2></div><div class="options" id="fonts"></div>
 <div id="mingNote" hidden><span id="mingName" role="status"></span><button id="loadLocal" title="仅在此页使用自己的字体文件，不上传">载入本机字体</button><input type="file" id="localFont" accept=".ttf,.otf,.woff,.woff2" hidden></div>
 <div class="metrics">
 <label>字号<input id="sizePx" type="number" min="10" max="400" value="53"></label>
@@ -294,25 +400,268 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
 <label>行高<input id="lead" type="number" min="10" max="800" value="72"></label>
 </div></section>
 <section>
-<div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2c-2 4-7 9-7 13a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8 15q0 3 3 4"/></svg>油墨效果</h2><i>03</i></div>
-<div class="slider"><label for="wear">缺墨<output id="wearV"></output></label><input type="range" id="wear" min="0" max="100" value="33"></div>
+<div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2c-2 4-7 9-7 13a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8 15q0 3 3 4"/></svg>油墨效果</h2></div>
+<div class="slider"><label for="wear">缺墨<output id="wearV"></output></label><input type="range" id="wear" min="0" max="100" value="52"></div>
 <div class="slider"><label for="edge">毛边<output id="edgeV"></output></label><input type="range" id="edge" min="0" max="100" value="27"></div>
 <div class="slider"><label for="bleed">纸背透印<output id="bleedV"></output></label><input type="range" id="bleed" min="0" max="100" value="32"></div>
 </section>
 </aside>
 </div>
+<div class="author" role="contentinfo">Sherlock Liu</div>
 </main>
 <div role="status" id="notice" hidden><span></span><button id="undo" hidden>撤销</button></div>
 <dialog id="manualCopy"><div class="row"><span>浏览器未允许直接复制。请右键或长按图片，选择复制。</span><button onclick="this.closest('dialog').close()">关闭</button></div><img alt="可复制的原尺寸图片"></dialog>
 <script>
-const poems=[
+const readings=[
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "事物",
+    "orig": "Las cosas",
+    "quote": "一本书，书页间一朵枯萎的紫罗兰，\n纪念着一个无疑难忘、却已被遗忘的下午。",
+    "url": "https://cvc.cervantes.es/actcult/borges/elementos/04a.htm"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "雨",
+    "orig": "La lluvia",
+    "quote": "下雨这件事，\n无疑发生在过去。",
+    "url": "https://cervantesvirtual.com/obra-visor/homenaje-a-jorge-luis-borges--0/html/ffbd3264-82b1-11df-acc7-002185ce6064_35.html"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "正直的人",
+    "orig": "Los justos",
+    "quote": "把这一页排得很好的那个排字工，\n也许并不喜欢这一页。",
+    "url": "https://www.antologiapoetica.com.ar/los-justos-jorge-luis-borges/"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "致一只猫",
+    "orig": "A un gato",
+    "quote": "你活在另一重时间里。\n那一方天地，如梦一般封闭，\n而你是它的主人。",
+    "url": "https://poemas.uned.es/poema/a-un-gato-jorge-luis-borges/"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "告别",
+    "orig": "Despedida",
+    "quote": "在我和我爱的人之间，\n将立起三百个夜晚，像三百堵墙。",
+    "url": "https://repositorio.colmex.mx/downloads/0k225b35p?locale=es#page=121"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "界限",
+    "orig": "Límites",
+    "quote": "这些伸向落日深处的街道，\n有一条（我不知道是哪一条），\n我已经走过了最后一次。",
+    "url": "https://palaciolibertad.gob.ar/wp-content/uploads/2019/12/Dossier_Jornadas-Borges-2021.pdf#page=22"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "缺席",
+    "orig": "Ausencia",
+    "quote": "你离开后，多少地方变得多余，\n毫无意义，像白昼里的灯。",
+    "url": "https://www.shigeku.org/shiku/ws/ww/borges.htm"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "受威胁的人",
+    "orig": "El amenazado",
+    "quote": "和你在一起，或不和你在一起，\n是我丈量时间的尺度。",
+    "url": "https://www.academiaecuatorianadelalengua.org/poema-del-dia-el-amenazado-jorge-luis-borges/"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "我的书",
+    "orig": "Mis libros",
+    "quote": "我的书（它们不知道我存在）\n和我这张脸一样，都是我的一部分。",
+    "url": "https://blog.autoreseditores.com/mundo-del-libro/arte/mis-libros-jorge-luis-borges/"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "街道",
+    "orig": "Las calles",
+    "quote": "布宜诺斯艾利斯的街道，\n早已成了我的血肉。",
+    "url": "https://www.argentina.gob.ar/node/359451"
+  },
+  {
+    "place": "阿根廷",
+    "author": "博尔赫斯",
+    "title": "关于天赐的诗",
+    "orig": "Poema de los dones",
+    "quote": "我曾把天堂想象成\n一座图书馆的模样。",
+    "url": "https://posgrado.derecho.unam.mx/Revistas/Aletheia_y_Palinoros2023.pdf#page=98"
+  },
+  {
+    "place": "秘鲁",
+    "author": "巴列霍",
+    "title": "白石上的黑石",
+    "orig": "Piedra negra sobre una piedra blanca",
+    "quote": "我将死在巴黎的一场大雨里，\n那一天，我已经有了回忆。",
+    "url": "https://poemas.uned.es/poema/piedra-negra-sobre-una-piedra-blanca-cesar-vallejo/"
+  },
+  {
+    "place": "阿根廷",
+    "author": "皮萨尼克",
+    "title": "笼子",
+    "orig": "La jaula",
+    "quote": "外面有太阳。\n我穿上一身灰烬。",
+    "url": "https://repositorio-cea.sociales.unc.edu.ar/bitstream/handle/123456789/721/El%20Gran%20Drag%C3%B3n%20Rojo%20N%C2%B0%2012%20-%20marca%20de%20agua.pdf?isAllowed=y&sequence=1#page=1"
+  },
+  {
+    "place": "乌拉圭",
+    "author": "贝内德蒂",
+    "title": "战术与战略",
+    "orig": "Táctica y estrategia",
+    "quote": "我的战术，\n是留在你的记忆里。",
+    "url": "https://dialnet.unirioja.es/descarga/articulo/5228477.pdf#page=8"
+  },
+  {
+    "place": "乌拉圭",
+    "author": "伊德娅·维拉里尼奥",
+    "title": "不再",
+    "orig": "Ya no",
+    "quote": "你永远不会知道我曾是谁，\n也不会知道别人为什么爱过我。",
+    "url": "https://www.cultura.gob.ar/centenario-de-idea-vilarino-9386/"
+  },
+  {
+    "place": "墨西哥",
+    "author": "帕斯",
+    "title": "两个身体",
+    "orig": "Dos cuerpos",
+    "quote": "两具身体，面对着面，\n有时是两道浪，\n而夜是海洋。",
+    "url": "https://repositorio.minedu.gob.pe/bitstream/handle/20.500.12799/7564/Antolog%C3%ADa%20literaria%203.pdf?isAllowed=y&sequence=1#page=177"
+  },
+  {
+    "place": "智利",
+    "author": "聂鲁达",
+    "title": "一百首爱的十四行诗·十七",
+    "orig": "Cien sonetos de amor · XVII",
+    "quote": "我爱你，不知是怎样爱上的，\n不知何时，也不知从何处开始。",
+    "url": "https://ciudadseva.com/texto/cien-sonetos-de-amor-017/"
+  },
+  {
+    "place": "智利",
+    "author": "加夫列拉·米斯特拉尔",
+    "title": "把手给我",
+    "orig": "Dame la mano",
+    "quote": "我们将像一朵花，\n像一朵花，仅此而已……",
+    "url": "https://www.gabrielamistral.uchile.cl/poesia/ternura/rondas/Dame.html"
+  },
+  {
+    "place": "智利",
+    "author": "维多夫罗",
+    "title": "诗艺",
+    "orig": "Arte poética",
+    "quote": "让诗句像一把钥匙，\n打开一千扇门。",
+    "url": "https://scalar.usc.edu/works/literalia/arte-potica-1916.10"
+  },
+  {
+    "place": "中国",
+    "author": "徐志摩",
+    "title": "偶然",
+    "orig": "",
+    "quote": "我是天空里的一片云，\n偶尔投影在你的波心——",
+    "url": "https://zh.wikisource.org/wiki/%E5%81%B6%E7%84%B6"
+  },
+  {
+    "place": "中国",
+    "author": "戴望舒",
+    "title": "雨巷",
+    "orig": "",
+    "quote": "她飘过\n像梦一般地，\n像梦一般地凄惋迷茫。",
+    "url": "https://zh.wikisource.org/wiki/%E9%9B%A8%E5%B7%B7"
+  },
+  {
+    "place": "中国",
+    "author": "林徽因",
+    "title": "你是人间的四月天",
+    "orig": "",
+    "quote": "黄昏吹着风的软，星子在\n无意中闪，细雨点洒在花前。",
+    "url": "https://zh.wikisource.org/zh/%E4%BD%A0%E6%98%AF%E4%BA%BA%E9%96%93%E7%9A%84%E5%9B%9B%E6%9C%88%E5%A4%A9%E2%80%94%E2%80%94%E4%B8%80%E5%8F%A5%E6%84%9B%E7%9A%84%E8%AE%9A%E9%A0%8C"
+  },
+  {
+    "place": "中国",
+    "author": "卞之琳",
+    "title": "断章",
+    "orig": "",
+    "quote": "明月装饰了你的窗子，\n你装饰了别人的梦。",
+    "url": "https://www.shigeku.org/xlib/xd/zgsg/bianzhilin.htm"
+  },
+  {
+    "place": "中国",
+    "author": "刘半农",
+    "title": "教我如何不想她",
+    "orig": "",
+    "quote": "月光恋爱着海洋，\n海洋恋爱着月光。",
+    "url": "https://zh.wikisource.org/zh-hans/%E6%95%99%E6%88%91%E5%A6%82%E4%BD%95%E4%B8%8D%E6%83%B3%E5%A5%B9"
+  },
+  {
+    "place": "中国",
+    "author": "李商隐",
+    "title": "夜雨寄北",
+    "orig": "",
+    "quote": "何当共剪西窗烛，\n却话巴山夜雨时。",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%9C%E9%9B%A8%E5%AF%84%E5%8C%97"
+  },
+  {
+    "place": "中国",
+    "author": "纳兰性德",
+    "title": "浣溪沙·谁念西风独自凉",
+    "orig": "",
+    "quote": "赌书消得泼茶香，\n当时只道是寻常。",
+    "url": "https://zh.wikisource.org/zh-hans/%E6%B5%A3%E6%BA%AA%E6%B2%99_%28%E8%AA%B0%E5%BF%B5%E8%A5%BF%E9%A2%A8%E7%8D%A8%E8%87%AA%E6%B6%BC%29"
+  },
+  {
+    "place": "奥地利",
+    "author": "里尔克",
+    "title": "秋日",
+    "orig": "Herbsttag",
+    "quote": "此刻独自一人的，还将独自很久，\n会醒着，读书，写很长的信。",
+    "url": "https://de.wikisource.org/wiki/Herbsttag"
+  },
+  {
+    "place": "爱尔兰",
+    "author": "叶芝",
+    "title": "当你老了",
+    "orig": "When You Are Old",
+    "quote": "当你老了，头发花白，睡意沉沉，\n在炉火旁打盹时，取下这本书。",
+    "url": "https://www.poetryfoundation.org/poems/43283/when-you-are-old"
+  },
+  {
+    "place": "印度",
+    "author": "泰戈尔",
+    "title": "飞鸟集·一",
+    "orig": "Stray Birds · 1",
+    "quote": "夏天的飞鸟来我窗前唱歌，\n又飞走了。",
+    "url": "https://www.gutenberg.org/files/6524/6524-h/6524-h.htm"
+  },
+  {
+    "place": "美国",
+    "author": "狄金森",
+    "title": "没有一艘船能像一本书",
+    "orig": "There is no Frigate like a Book (1263)",
+    "quote": "没有一艘船能像一本书，\n载我们去遥远的异乡。",
+    "url": "https://poets.org/poem/there-no-frigate-book-1263"
+  }
+]
+const poems=readings.map(p=>[p.title,p.quote]).concat([
   ["车窗",  "一九九九年的冬夜，你在起雾的车窗上写下\n二〇〇〇。回家的路上，满城的灯火都从\n那三个圆里经过。"],
   ["长途",  "长途电话的最后半分钟，你把听筒伸出窗外。\n那年，江南的梅雨只淋湿了我的左耳。"],
   ["磁带",  "把磁带翻个面，夏天便又长了四十五分钟。\n你骑车载我，我们把一条河从头听到尾。"],
   ["光盘",  "光盘在你手里微微一斜，一尾七色的鱼游过\n白墙，停在我的手背上。那是我第一次看见\n一首歌。"],
   ["照相馆","我把一整个夏天交给照相馆的姑娘。她撕下\n一张粉红色的纸条，说，礼拜三来取。"],
   ["电话簿","后来，我们各自搬过几次家。翻开旧电话簿，\n你我还隔着一道浅蓝的横线，做着邻居。"]
-]
+])
 // 所有纸纹均由确定性的多尺度噪声和短纤维绘制，没有外部图片或网络请求。
 const $=id=>document.getElementById(id)
 const limit=(v,lo,hi)=>Math.min(hi,Math.max(lo,v))
@@ -408,21 +757,21 @@ function makePaper(type,w,h){
   return sheet
 }
 // 在缩小的虚焦平面上作镜像排版，模拟从纸背透过的印字。
-function backPage(){
-  const s=7,c=surface(Math.ceil(W/s),Math.ceil(H/s)),g=c.getContext('2d')
+function backPage(width=W,height=H){
+  const s=7,c=surface(Math.ceil(width/s),Math.ceil(height/s)),g=c.getContext('2d')
   g.translate(c.width,0);g.scale(-1/s,1/s)
   g.font='700 61px "Songti SC",serif'
   g.fillStyle='#192128'
   const rng=noise(391),sample=poems.map(p=>p[1]).join('').replaceAll('\n','')
-  for(let j=0;j*123<H+30;j++){
+  for(let j=0;j*123<height+30;j++){
     const n=24+rng()*88
-    for(let i=n;i<W-66;i+=56){
+    for(let i=n;i<width-66;i+=56){
       const f=.5+.5*Math.sin(i*.0065+j*3.2)
       g.globalAlpha=.24+.7*f*f
       g.fillText(sample[Math.floor(rng()*sample.length)],i,54+123*j+rng()*5)
     }
   }
-  const soft=surface(Math.ceil(W/13),Math.ceil(H/13))
+  const soft=surface(Math.ceil(width/13),Math.ceil(height/13))
   soft.getContext('2d').drawImage(c,0,0,soft.width,soft.height)
   return soft
 }
@@ -578,14 +927,15 @@ function imprint(sheet,{kind,seed}){
 
 // 字模和纸张各画一次。拖动只改变合成位置，调缺墨不会重排正文。
 const meter=surface(1,1).getContext('2d')
-function typeset(block){
+function typeset(block,stock){
   const {face,text,size,gap,lead}=block
   const [,weight,font,stroke]=faces[face]
   const css=weight+' '+size+'px '+font
   meter.font=css
   const mid=meter.measureText('永')
   const baseline=(mid.actualBoundingBoxAscent-mid.actualBoundingBoxDescent)/2
-  const maxWidth=Math.max(size,W*.92)
+  const pageW=stock?.width??W,pageH=stock?.height??H
+  const maxWidth=Math.max(size,pageW*.92)
   const lines=[]
   let row=[],width=0
   function put(){lines.push({row,width:Math.max(0,width-gap)});width=0;row=[]}
@@ -603,10 +953,10 @@ function typeset(block){
   put()
   const w=Math.ceil(lines.reduce((n,l)=>Math.max(n,l.width),size))
   const needed=(lines.length-1)*lead+size
-  const h=Math.min(needed,H)
-  Object.assign(block,{w,h,lines:lines.length,overflow:w>W||needed>H})
-  confine(block)
-  if(w>W||!text){block.plate=null;block.layer=null;return}
+  const h=Math.min(needed,pageH)
+  Object.assign(block,{w,h,lines:lines.length,overflow:w>pageW||needed>pageH})
+  if(!stock)confine(block)
+  if(w>pageW||!text){block.plate=null;block.layer=null;return}
   const S=w*h<1300000?3:w*h<3200000?2:1
   const mask=surface(w*S,h*S)
   const m=mask.getContext('2d',{willReadFrequently:true})
@@ -647,14 +997,14 @@ function typeset(block){
   for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3]
   block.plate={alpha,S}
   mask.width=1
-  transfer(block)
+  transfer(block,stock)
 }
-function transfer(block){
+function transfer(block,stock){
   if(!block.plate)return
   const {alpha,S}=block.plate,{w,h}=block
   block.layer=surface(w,h)
   const ink=block.layer.getContext('2d'),a=ink.createImageData(w,h),p=a.data
-  const wear=val('wear')/100,edge=val('edge')/100
+  const wear=(stock?.wear??val('wear'))/100,edge=(stock?.edge??val('edge'))/100
   const scale=limit(block.size/53,.47,2.2)
   const shift=edge*scale*S
   const threshold=3.9-3.18*Math.sqrt(wear)
@@ -690,10 +1040,13 @@ function transfer(block){
   ink.putImageData(a,0,0)
 }
 function draw(){
-  ctx.drawImage(base,0,0)
-  ctx.globalAlpha=val('bleed')*.0078
-  ctx.drawImage(reverse,0,0,W,H)
-  ctx.globalAlpha=1
+  if($('transparent').checked)ctx.clearRect(0,0,W,H)
+  else{
+    ctx.drawImage(base,0,0)
+    ctx.globalAlpha=val('bleed')*.0078
+    ctx.drawImage(reverse,0,0,W,H)
+    ctx.globalAlpha=1
+  }
   for(const b of blocks)if(b.layer)ctx.drawImage(b.layer,b.x,b.y)
   outline()
 }
@@ -772,16 +1125,14 @@ function turnPage(){
     {transform:'skewY(14deg) scale(-.48,1.25)'},{transform:'scale(-1,.7)',opacity:0}],680)
   motion(art,[{opacity:.7,filter:'brightness(1.1)'},{opacity:1,filter:'none'}],340)
 }
-$('reader').onclick=peek
 $('reader').onpointerenter=peek
-$('reader').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();peek()}}
 $('papers').addEventListener('click',turnPage)
 $('shuffle').addEventListener('click',turnPage)
 $('random').addEventListener('click',turnPage)
 $('example').addEventListener('change',turnPage)
 $('add').addEventListener('click',()=>motion($('copy'),[{backgroundColor:'#e6c990',boxShadow:'inset 3px 0 #b54526'},{boxShadow:'inset 0 0 transparent'}],460))
 
-// 引文字体。只有用户选择明体后才加载站内字库，不传送文稿。
+// 明体仅从本机和本站字库读取，不传送文稿。
 const mingIndex=faces.length-1
 const stockFonts=['assets/NotoSerifTC-Regular.woff2','assets/OldPagesExtra.woff2']
 let mingReady=false,mingLoading=null,mingLabel='明体'
@@ -929,8 +1280,8 @@ function resizePaper(w,h,reset=false){
   for(const b of blocks){
     b.x*=sx;b.y*=sy
     if(reset){
-      b.size=53;b.gap=-4;b.lead=72;b.face=0
-      if(blocks.length===1){b.x=76;b.y=220}
+      b.size=55;b.gap=1;b.lead=78;b.face=mingReady?mingIndex:0
+      if(blocks.length===1){b.x=88;b.y=b.text.split('\n').length>2?146:181}
     }else{b.size*=sx;b.gap*=sx;b.lead*=sx}
     normalize(b);typeset(b)
   }
@@ -944,14 +1295,24 @@ function sliderLabels(){
 }
 function defaults(){
   for(const block of blocks)block.pendingFace=null
-  paper=0;mark('papers',0)
+  paper=1;mark('papers',paper)
   resetTextures()
+  $('texture').checked=true
+  for(const [kind,seed,depth] of [[0,4391,18],[4,10483,25]])Object.assign(textures[kind],{on:true,seed,depth})
   for(const key of ['wear','edge','bleed'])$(key).value=$(key).defaultValue
   sliderLabels()
   resizePaper(1320,465,true)
 }
 options('papers',papers);options('fonts',faces)
-poems.forEach(([name],i)=>$('example').add(new Option('0'+(i+1)+'　'+name,i)))
+let group
+poems.forEach(([name],i)=>{
+  if(i===0||i===readings.length){
+    group=document.createElement('optgroup')
+    group.label=i===0?'诗选':'旧日片段'
+    $('example').append(group)
+  }
+  group.append(new Option(name,i))
+})
 $('example').onchange=()=>{
   active.example=$('example').value
   active.text=active.example===''?active.draft:poems[Number(active.example)][1]
@@ -986,6 +1347,10 @@ function deleteBlock(){
 }
 $('remove').onclick=deleteBlock
 $('reset').onclick=defaults
+$('transparent').onchange=()=>{
+  draw()
+  notify($('transparent').checked?'透明底 · 复制和保存只保留文字':'已恢复纸张和底纹')
+}
 for(const id of ['width','height'])$(id).onchange=()=>resizePaper(val('width'),val('height'))
 $('preset').onchange=()=>{
   if(!$('preset').value){$('width').focus();$('width').select();return}
@@ -1001,7 +1366,7 @@ for(const id of ['sizePx','track','lead'])$(id).onchange=()=>{
 for(const id of ['x','y'])$(id).onchange=()=>move(val('x'),val('y'))
 $('center').onclick=()=>move((W-active.w)/2,(H-active.h)/2)
 let pending=0
-function reprint(){blocks.forEach(transfer);draw();pending=0}
+function reprint(){for(const b of blocks)transfer(b);draw();pending=0}
 for(const id of ['wear','edge','bleed'])$(id).oninput=()=>{
   sliderLabels()
   if(id==='bleed'){draw();return}
@@ -1067,33 +1432,327 @@ art.onkeydown=e=>{
   const shift={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key]
   if(shift){e.preventDefault();const n=e.shiftKey?10:1;move(active.x+n*shift[0],active.y+n*shift[1])}
 }
-function finishPrint(){
+function printPNG(){
   if(pending){cancelAnimationFrame(pending);reprint()}
+  return new Promise((resolve,reject)=>art.toBlob(blob=>blob?resolve(blob):reject(),'image/png'))
 }
 $('copyImage').onclick=async()=>{
-  finishPrint()
+  const png=printPNG()
   try{
-    const png=new Promise((resolve,reject)=>art.toBlob(blob=>blob?resolve(blob):reject(),'image/png'))
     await navigator.clipboard.write([new ClipboardItem({'image/png':png})])
-    peek();notify('图片已复制到剪贴板')
+    peek();notify($('transparent').checked?'透明底图片已复制':'图片已复制到剪贴板')
   }catch{
     const dialog=$('manualCopy')
-    dialog.querySelector('img').src=art.toDataURL('image/png')
+    const url=URL.createObjectURL(await png)
+    dialog.querySelector('img').src=url
+    dialog.onclose=()=>URL.revokeObjectURL(url)
     dialog.showModal()
   }
 }
-$('save').onclick=()=>{
-  finishPrint()
+$('save').onclick=async()=>{
   const a=document.createElement('a')
-  a.download='旧页-'+(blocks.length===1&&active.example!==''?poems[active.example][0]:W+'×'+H)+'.png'
-  a.href=art.toDataURL("image/png")
+  a.download='旧页-'+(blocks.length===1&&active.example!==''?poems[active.example][0]:W+'×'+H)+($('transparent').checked?'-透明底':'')+'.png'
+  a.href=URL.createObjectURL(await printPNG())
   document.body.append(a);a.click();a.remove();peek()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-active=makeBlock('',76,220)
+active=makeBlock('',88,181)
 active.text=poems[0][1];active.example='0'
 blocks.push(active)
 tabs();defaults()
 new ResizeObserver(outline).observe(art)
-document.fonts.ready.then(()=>{blocks.forEach(typeset);status()})
+active.pendingFace=mingIndex
+chooseFont(mingIndex)
+document.fonts.ready.then(()=>{for(const b of blocks)typeset(b);status()})
+
+// 以手指按下的点为支点。抓近纸边时，同样的位移会带来更明显的转动。
+let grip=null,rolling=null,frame=0
+function settle(c){
+  c.el.classList.remove('gripped','moving')
+  c.el.style.setProperty('--lift',limit(c.y-8,c.h*.57,slips.clientHeight-c.h*.57)-c.y+'px')
+  c.el.style.setProperty('--nudge',limit(c.x,c.w*.56,slips.clientWidth-c.w*.56)-c.x+'px')
+}
+function stopMotion(){
+  cancelAnimationFrame(frame)
+  if(grip)settle(grip.card)
+  if(rolling)settle(rolling)
+  grip=rolling=null
+}
+reduced.addEventListener('change',stopMotion)
+function pose(c){
+  const s=c.el.style
+  s.left=c.x+'px';s.top=c.y+'px';s.setProperty('--turn',c.angle*180/Math.PI+'deg')
+}
+function meetEdges(c){
+  const cos=Math.abs(Math.cos(c.angle)),sin=Math.abs(Math.sin(c.angle))
+  const dx=Math.min((c.w*cos+c.h*sin)/2,c.width/2),dy=(c.h*cos+c.w*sin)/2
+  const x=limit(c.x,dx,c.width-dx),y=limit(c.y,c.top+dy,c.bottom-dy)
+  if(x!==c.x&&c.vx*(c.x-x)>0){c.vx*=-.32;c.spin*=-.45}
+  if(y!==c.y&&c.vy*(c.y-y)>0){c.vy*=-.32;c.spin*=-.45}
+  c.x=x;c.y=y
+}
+function coast(c){
+  rolling=c
+  c.el.classList.add('moving')
+  let time=performance.now()
+  function tick(now){
+    const dt=limit((now-time)/1000,.001,.032)
+    time=now
+    // 空气阻力随速度变化，衬布的摩擦让低速的纸笺彻底停下。
+    const speed=Math.hypot(c.vx,c.vy)
+    const friction=Math.max(0,Math.exp(-5*dt)-420*dt/Math.max(speed,1))
+    c.vx*=friction;c.vy*=friction;c.spin*=Math.exp(-8*dt)
+    c.x+=c.vx*dt;c.y+=c.vy*dt;c.angle+=c.spin*dt
+    meetEdges(c);pose(c)
+    if(speed>2||Math.abs(c.spin)>.03)frame=requestAnimationFrame(tick)
+    else stopMotion()
+  }
+  frame=requestAnimationFrame(tick)
+}
+function attachGrip(c,read){
+  const el=c.el
+  let moved=false
+  el.onclick=e=>{if(!moved||!e.detail)read()}
+  el.onpointerdown=e=>{
+    if(e.button||!e.isPrimary)return
+    stopMotion()
+    moved=false
+    const rect=el.getBoundingClientRect(),well=slips.parentElement
+    const dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2
+    Object.assign(c,{vx:0,vy:0,spin:0,width:slips.clientWidth,top:well.scrollTop,bottom:well.scrollTop+well.clientHeight})
+    grip={id:e.pointerId,card:c,px:e.clientX,py:e.clientY,rx:dx,ry:dy,time:e.timeStamp,start:c.angle}
+    el.setPointerCapture(e.pointerId)
+  }
+  el.onpointermove=e=>{
+    if(!grip){
+      if(reduced.matches||e.pointerType!=='mouse')return
+      const r=el.getBoundingClientRect()
+      el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*13+'deg')
+      el.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*16+'deg')
+      return
+    }
+    if(grip.id!==e.pointerId||grip.card!==c)return
+    const dx=e.clientX-grip.px,dy=e.clientY-grip.py
+    if(!moved){
+      if(Math.hypot(dx,dy)<5)return
+      moved=true
+      for(const anim of el.getAnimations())anim.cancel()
+      for(const other of cards)if(+other.el.style.zIndex>60)other.el.style.zIndex=60
+      el.style.zIndex=70
+      el.classList.add('gripped')
+    }
+    const {rx,ry}=grip,dt=limit((e.timeStamp-grip.time)/1000,.008,.065)
+    const inertia=(c.w*c.w+c.h*c.h)/12
+    const twist=(rx*dy-ry*dx)/(inertia+rx*rx+ry*ry)
+    const angle=reduced.matches?c.angle:limit(c.angle+twist*.47,grip.start-.68,grip.start+.68)
+    const delta=angle-c.angle,co=Math.cos(delta),si=Math.sin(delta)
+    const x=rx*co-ry*si,y=rx*si+ry*co
+    const ax=dx+rx-x,ay=dy+ry-y
+    c.angle=angle;c.x+=ax;c.y+=ay
+    c.vx=.42*c.vx+.58*limit(ax/dt,-1700,1700)
+    c.vy=.42*c.vy+.58*limit(ay/dt,-1700,1700)
+    c.spin=.42*c.spin+.58*limit(delta/dt,-3,3)
+    Object.assign(grip,{rx:x,ry:y,px:e.clientX,py:e.clientY,time:e.timeStamp})
+    meetEdges(c);pose(c)
+  }
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
+    if(grip?.id!==e.pointerId||grip.card!==c)return
+    const delay=e.timeStamp-grip.time
+    grip=null
+    if(!moved)return
+    el.classList.remove('gripped')
+    if(e.type==='pointerup'&&!reduced.matches&&delay<100)coast(c)
+    else settle(c)
+  }
+}
+
+// 纸笺和抽屉只在第一次点猫时绘制。所有引文都来自静态的诗选。
+const drawer=$('drawer'),cat=$('reader'),slips=$('slips'),reading=$('reading')
+const cards=[]
+let batch=0,selectedSlip
+function drawerGrain(){
+  const tile=surface(380,238),g=tile.getContext('2d'),img=g.createImageData(tile.width,tile.height)
+  for(const kind of ['wood','felt','fibres']){
+    for(let y=0;y<tile.height;y++)for(let x=0;x<tile.width;x++){
+      const k=y*T+x,idx=(y*tile.width+x)*4
+      const band=y+1.4*Math.sin(x*.023+y*.07)+.6*cloud[k]
+      const value=kind==='wood'?128+17*Math.cos(band*2.8)+12*Math.sin(band*1.3)+grain[k]*7+7*pulp[k]:
+        kind==='felt'?122+11*grain[k]+7*strand[k]+7*Math.cos((x-y)*2):128+11*grain[k]+5*fleck[k]+6*pulp[k]+5*cloud[k]
+      img.data[idx]=img.data[idx+1]=img.data[idx+2]=value
+      img.data[idx+3]=255
+    }
+    g.putImageData(img,0,0)
+    const url='url('+tile.toDataURL('image/jpeg',.87)+')'
+    drawer.style.setProperty('--'+kind,url)
+    if(kind==='fibres')reading.style.setProperty('--fibres',url)
+  }
+  const ghost='url('+backPage(890,410).toDataURL()+')'
+  for(const el of [drawer,reading]){
+    el.style.setProperty('--ghost',ghost)
+    el.style.setProperty('--through',slipPrint.bleed*.0078)
+  }
+}
+// 和主画布共用字模、缺墨和纸背。印好的小笺不会随编辑器的参数变化。
+const slipPrint={wear:52,edge:27,bleed:32,width:720,height:500}
+function stamp(node,i,full=false){
+  const quote=readings[i].quote
+  const text=full&&innerWidth>=520?quote:quote.replace('、','、\n')
+  const block={text,face:mingIndex,id:i,size:40,gap:1,lead:65}
+  typeset(block,full?{...slipPrint,width:920}:slipPrint)
+  node.replaceChildren(block.layer)
+  node.setAttribute('aria-label',quote)
+  node.style.setProperty('--units',block.w/block.size)
+}
+function printSlips(){
+  let i=0
+  function batchPrint(){
+    const start=performance.now()
+    do{
+      stamp(cards[i].verse,i)
+      i++
+    }while(i<cards.length&&performance.now()-start<9)
+    if(i<cards.length)requestAnimationFrame(batchPrint)
+  }
+  batchPrint()
+}
+const marks=[
+  '<path d="M9 23Q6 17 13 14C14 8 21 10 22 16Q31 23 23 25L16 24Q11 27 9 23ZM6 17Q1 20 1 12C2 7 9 11 6 17ZM10 10C4 8 8 0 11 2S15 11 10 10ZM18 9C14 7 19-2 22 3Q23 10 18 9ZM24 15C21 11 29 5 30 10S26 17 24 15Z"/>',
+  '<path d="M1 16Q5 9 11 10L12 14L17 14L14 9L16 9L19 14L22 14L19 11L21 10L24 14L31 10L29 15L31 21L24 16L21 20L19 20L22 16L19 16L17 22L15 21L17 16L11 16L10 21Q6 22 1 16Z"/><circle cx="7" cy="15" r="1.3" fill="var(--paper)"/>',
+  '<path d="M12 1L14 13L24 15L14 17L12 29L10 17L0 15L10 13ZM26 1L27 6L32 7L27 8L26 13L25 8L20 7L25 6Z"/>',
+  '<path d="M5 31L12 19Q2 19 2 10Q11 11 13 17L18 9Q18 2 30 1Q30 10 19 10L15 17Q23 12 30 16Q23 24 14 19L7 31ZM14 22Q19 20 26 24Q20 29 14 22Z"/>'
+]
+const stocks=['#f4e5c7','#e8ce9f','#e8e5cf','#d3e1dd','#f2e9d4','#d9c59e','#efdbd0','#f7edd6','#d1d5bd','#eacfa9']
+const rule='repeating-linear-gradient(transparent 0 21px,#658fa53b 21px 22px)'
+function makeSlip(p,i){
+  const el=document.createElement('button'),rnd=noise(5381+i*277)
+  el.type='button'
+  el.className='slip '+(['fold','','pin','','tape','','fold',''][i%8])
+  el.setAttribute('aria-label','细读《'+p.title+'》 · '+p.author)
+  const face=document.createElement('span')
+  face.className='paperFace'
+  const verse=document.createElement('span')
+  verse.className='verse';verse.textContent=p.quote
+  face.append(verse)
+  const scrap=document.createElement('span')
+  scrap.className='scrap';scrap.append(face);el.append(scrap)
+  const put=(k,v)=>face.style.setProperty('--'+k,v)
+  put('paper',stocks[i%stocks.length])
+  if(i%5===3)put('stocklines',rule)
+  if(i%4===1)put('smudge','linear-gradient(93deg,transparent 52%,#65340919 54%,#ffffff42 55%,transparent 58%)')
+  if(i%5===0)put('smudge','radial-gradient(ellipse at 91% 122%,transparent 29%,#a6672721 31%,transparent 33%)')
+  if(i%3===0)face.insertAdjacentHTML('beforeend','<svg class="motif" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">'+marks[(i/3)%marks.length]+'</svg>')
+  const tear=[]
+  for(let j=0;j<=44;j++)tear.push((100*j/44)+'% '+(rnd()*1.8)+'%')
+  for(let j=44;j>=0;j--)tear.push((100*j/44)+'% '+(100-rnd()*2.4)+'%')
+  put('edge','polygon('+tear.join(',')+')')
+  const card={el,verse,quote:p.quote}
+  attachGrip(card,()=>liftSlip(el,i))
+  slips.append(el)
+  cards.push(card)
+}
+let layoutWidth=0
+function scatter(animate=false){
+  const width=slips.clientWidth
+  if(!width)return
+  stopMotion()
+  layoutWidth=width
+  const rand=noise(45016+batch*951)
+  const columns=limit(Math.round(width/207),2,6),rows=Math.ceil(cards.length/columns)
+  const step=(width-20)/columns,rise=limit(step*.49,87,109),height=rows*rise+76
+  const order=cards.slice()
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(rand()*(i+1))
+    ;[order[i],order[j]]=[order[j],order[i]]
+  }
+  slips.style.height=height+'px'
+  order.forEach((card,n)=>{
+    const {el,quote}=card
+    const col=n%columns,row=Math.floor(n/columns)
+    const w=Math.round(step*(1.12+rand()*.33))
+    const pt=limit(w/15,12,18)
+    const h=Math.max(99+rand()*32,pt*(quote.length>28?8.3:7.1))
+    const a=(rand()-.5)*(n%4===0?43:27)
+    const x=limit(10+step*(col+.5+(rand()-.5)*.35),w*.48,width-w*.48)
+    const y=38+rise*(row+.5+(rand()-.5)*.37)
+    const s=el.style
+    Object.assign(card,{x,y,w,h,angle:a*Math.PI/180})
+    s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px';s.zIndex=Math.floor(rand()*60)+1
+    s.setProperty('--turn',a+'deg')
+    s.setProperty('--pt',pt+'px')
+    s.setProperty('--nudge',limit(x,w*.56+4,width-w*.56-4)-x+'px')
+    s.setProperty('--lift',limit(y-8,h*.58+6,height-h*.58-6)-y+'px')
+    if(animate&&!reduced.matches){
+      for(const anim of el.getAnimations())anim.cancel()
+      el.animate([
+        {transform:'translate(-50%,-50%) translate('+(width*.44-x)*.78+'px,'+(-y-45)+'px) rotate('+(a*3)+'deg) scale(.67)',opacity:0},
+        {opacity:1,offset:.3},
+        {transform:'translate(-50%,-50%) translateY(6px) rotate('+(a-2)+'deg)',offset:.81},
+        {transform:'translate(-50%,-50%) rotate('+a+'deg)'}
+      ],{duration:470+rand()*200,delay:40+rand()*210,fill:'backwards',easing:'cubic-bezier(.2,.68,.26,1)'})
+    }
+  })
+}
+const watchDrawer=new ResizeObserver(()=>{if(!drawer.inert&&layoutWidth!==slips.clientWidth)scatter()})
+function toggleDrawer(open){
+  if(open&&!cards.length){
+    drawerGrain()
+    readings.forEach(makeSlip)
+    if(mingLoading)mingLoading.then(printSlips,printSlips)
+    else requestAnimationFrame(printSlips)
+    watchDrawer.observe(slips.parentElement)
+  }
+  cat.setAttribute('aria-expanded',String(open))
+  drawer.inert=!open
+  drawer.classList.toggle('open',open)
+  if(open){
+    slips.parentElement.scrollTop=0
+    scatter(true)
+    peek()
+  }else{stopMotion();cat.focus({preventScroll:true})}
+}
+cat.onclick=()=>toggleDrawer(drawer.inert)
+cat.onkeydown=e=>{
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)cat.onclick()}
+}
+$('reshuffle').onclick=()=>{batch++;slips.parentElement.scrollTop=0;scatter(true)}
+$('handle').onclick=$('closeDrawer').onclick=()=>toggleDrawer(false)
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!drawer.inert&&!document.querySelector('dialog[open]')&&!drag)toggleDrawer(false)
+})
+function liftSlip(el,i){
+  const p=readings[i],note=$('fullSlip')
+  selectedSlip=i
+  note.firstElementChild.style.cssText=el.querySelector('.paperFace').style.cssText
+  stamp($('excerpt'),i,true)
+  $('poemMeta').textContent=[p.place,p.orig?'节选试译':'节选',p.orig].filter(Boolean).join('　')
+  $('poemSource').textContent=p.author+'《'+p.title+'》 ↗'
+  $('poemSource').href=p.url
+  reading.showModal()
+  const a=el.getBoundingClientRect(),b=note.getBoundingClientRect()
+  const dx=a.left+a.width/2-b.left-b.width/2,dy=a.top+a.height/2-b.top-b.height/2
+  motion(note,[{transform:'translate('+dx+'px,'+dy+'px) rotate('+el.style.getPropertyValue('--turn')+') scale('+a.width/b.width+')'},{transform:'rotate(-1deg) scale(1.02)',offset:.82},{transform:'none'}],390)
+}
+$('putBack').onclick=()=>reading.close()
+reading.onclick=e=>{
+  if(e.target!==reading)return
+  const r=reading.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reading.close()
+}
+let usePoem=i=>{
+  const target=active,{example,text,x,y}=target
+  $('example').value=String(i)
+  $('example').dispatchEvent(new Event('change'))
+  notify('已换入当前段落',()=>{
+    if(!blocks.includes(target))return
+    Object.assign(target,{example,text,x,y})
+    typeset(target);selectBlock(target)
+  })
+}
+$('typesetPoem').onclick=()=>{
+  reading.close();toggleDrawer(false)
+  usePoem(selectedSlip)
+  art.focus({preventScroll:true})
+  window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
+}
 </script>
 </html>
