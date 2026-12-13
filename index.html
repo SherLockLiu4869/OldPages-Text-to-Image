@@ -170,7 +170,6 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
 #mingName{overflow-wrap:anywhere}
 #loadLocal{color:var(--red);font-size:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #art{transform-origin:50% 45%}
-#reader:focus-visible{outline-offset:0}
 @media(min-width:1500px){.bookCat{width:300px}}
 @media(max-width:1120px){.bookCat{width:240px}.texture,.texture .stack{gap:5px}#random,#shuffle{padding-inline:4px}.actions{gap:9px}}
 @media(max-width:970px){.texture small{display:none}#fonts{gap:5px}.bookCat{width:211px}#reset span{display:none}#reset{margin-right:3px}h2{font-size:18px}#fonts .thumb{height:42px}}
@@ -196,13 +195,43 @@ button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,backgro
 #transparent:checked::before{content:"";display:block;width:4px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:translate(4px,1px) rotate(42deg)}
 .clearPaper:has(:checked){color:var(--red)}
 #example{width:clamp(110px,10vw,150px);text-overflow:ellipsis}
+#uploadPhoto,#removePhoto{color:var(--red);font-size:13px;white-space:nowrap}
+#uploadPhoto{display:flex;align-items:center;gap:5px;text-decoration:underline;text-underline-offset:4px}
+#uploadPhoto:hover,#removePhoto:hover{color:var(--ink)}
+#photoTools{margin-top:11px;padding:7px 0;border-block:1px dashed #afa690;gap:8px}
+#photo{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:12px}
+#photoThumb{width:48px;height:35px;box-sizing:content-box;border:2px solid #fffaf0;box-shadow:0 1px 3px #33211270;transform:rotate(-3deg);transition:transform .2s}
+#photo:hover canvas{transform:rotate(0) translateY(-2px)}
+#photoName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#photo[aria-pressed=true]{color:var(--red);font-weight:600}
+#photo[aria-pressed=true] canvas{outline:1px solid var(--red)}
+#photoFit{font-size:12px}
+#edition,#slipEdition{font-size:13px;min-height:30px;line-height:1.35;padding:4px 24px 4px 8px;cursor:pointer}
+#edition{margin-right:auto;border-color:transparent;background-color:transparent;color:var(--red)}
+#edition:hover{background-color:#f0e6ce}
+footer{flex-wrap:wrap;row-gap:4px}
+footer .stack{margin-left:auto}
+#flow{display:flex;border:1px solid #7c7363;border-radius:2px;background:#fffaee;box-shadow:1px 1px #998c76}
+#flow button{padding:5px 8px;font-size:12px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+#flow button:before{content:"";width:10px;height:10px;background:linear-gradient(currentColor 0 0) left bottom/7px 2px no-repeat,linear-gradient(currentColor 0 0) left center/10px 2px no-repeat,linear-gradient(currentColor 0 0) left top/10px 2px no-repeat}
+#vertical:before{transform:rotate(90deg)}
+#flow button:hover{color:var(--red)}
+#flow button[aria-pressed=true]{color:#fffaee;background:var(--ink)}
+#columns{margin-top:11px;border-bottom:1px dashed #b5a78c;padding-bottom:7px;font-size:13px;color:#675948}
+#columnOrder{display:flex;gap:9px}
+#columnOrder button{padding:5px 6px;letter-spacing:.03em}
+#columnOrder button:hover,#columnOrder [aria-pressed=true]{color:var(--red)}
+#columnOrder [aria-pressed=true]{font-weight:600;box-shadow:inset 0 -2px var(--red)}
+@media(max-width:380px){#flow button{padding:5px}footer{column-gap:4px}#edition{padding-left:2px}}
 @media(max-width:760px){.actions{gap:12px}.actions .btn{font-size:13px}}
 @media(max-width:660px){.actions .btn,.clearPaper{font-size:12px;min-height:32px}.clearPaper{gap:4px}}
 
 /* 猫和纸条共用一个开关，指尖碰到任一处都能拉开抽屉。 */
 header{margin-bottom:0;z-index:2}
 h1{flex-shrink:0}
-#reader{display:flex;align-items:center;align-self:flex-end;min-width:0;margin:0 auto -1px;padding:0 4px 0 0;color:var(--ink)}
+#reader{display:flex;align-items:center;align-self:flex-end;min-width:0;margin:0 auto -1px;padding:0 4px 0 0;color:var(--ink);outline:none;-webkit-tap-highlight-color:transparent}
+#reader:focus-visible .invitation:after{background-color:#ffda86}
+#reader:focus-visible .invitation{text-decoration:underline;text-underline-offset:3px}
 .teaser{display:flex;align-items:center;flex:none;gap:7px;padding:5px 0 9px;transition:transform .32s ease}
 .curvedArrow{width:43px;color:var(--red);transform:rotate(-9deg);transition:transform .35s ease}
 .invitation{display:grid;place-items:center;position:relative;transform:rotate(-4deg);font:600 16px/1.5 var(--serif);white-space:nowrap;width:9.4em;height:4em}
@@ -249,6 +278,9 @@ h1{flex-shrink:0}
 .drawerFront:after,#handle:after{left:auto;right:11px;transform:rotate(60deg)}
 .drawerFront button{color:inherit;font:600 14px var(--serif);letter-spacing:.06em;text-shadow:0 1px 2px #231507;min-height:40px}
 .drawerFront button:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
+#progress{margin:0 auto 0 12px;font:italic 14px Georgia,serif;letter-spacing:.08em;color:#ffe9bf}
+#reshuffle span{display:inline-block;font:18px Georgia,serif;transition:transform .45s}
+#reshuffle:hover span{transform:rotate(180deg)}
 #handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:140px;padding:0;min-height:0;height:29px;border:1px solid #362319;border-radius:5px;background:linear-gradient(100deg,#654628,#cfab6a 22%,#95703e 48%,#b09051 83%,#705033);box-shadow:inset 0 1px 1px #f4d795,0 2px 4px #1609009e,0 1px #24150d}
 #handle span{display:block;position:absolute;inset:5px 22px -1px;border-radius:32px 32px 4px 4px / 20px 20px 2px 2px;box-shadow:inset 0 2px 2px #f3d89f,0 7px 6px #21120bc7,0 3px #382512;background:linear-gradient(#775330,#daba78 47%,#977345 74%,#4a3119 96%);border:1px solid #49311f;transition:transform .2s ease}
 #handle:hover span{transform:translateY(-2px)}
@@ -290,6 +322,10 @@ h1{flex-shrink:0}
 #reading button{white-space:nowrap}
 #poemMeta{font:italic 15px Georgia,var(--serif)}
 #poemSource{text-decoration:none;font:500 16px/1.7 var(--serif)}
+#slipEdition{margin-left:auto;border-color:#fff4df8c;background-color:#fffaeb;color:var(--ink)}
+#fullSlip .paperFace{flex-direction:column}
+#sourceVerse{position:relative;text-align:center;margin:0;font:italic clamp(16px,3.2vw,23px)/1.47 Georgia,OPMing,serif;white-space:pre-line;color:#493729;mask-image:var(--scuff)}
+#sourceVerse:has(+ #excerpt:not([hidden])):after{content:"";display:block;width:58px;border-bottom:1px solid #99462f;margin:20px auto}
 #poemSource:hover,#reading button:hover{text-decoration:underline;text-underline-offset:4px}
 #typesetPoem{font-weight:600;white-space:nowrap}
 #fullSlip{height:auto;filter:drop-shadow(0 16px 20px #09060061);--motif:44px}
@@ -301,6 +337,67 @@ h1{flex-shrink:0}
  .drawerFront button{font-size:12px}#handle{width:100px;height:25px}#handle span{inset:5px 18px 0}.lining{max-height:59svh}
  .motif{width:16px}.slip.pin .scrap:after{width:8px;height:22px}.slip.tape .scrap:after{height:12px}
  #poemMeta,#poemSource,#reading button{font-size:13px}#fullSlip .paperFace{padding:33px 18px}
+ .readingFoot:has(#slipEdition:not([hidden])){display:grid;grid-template-columns:1fr auto;padding:7px 0 0;row-gap:5px}
+ .readingFoot #poemSource{grid-column:1/-1}
+ #slipEdition{margin:0;justify-self:start}
+ #sourceVerse:has(+ #excerpt:not([hidden])):after{margin:14px auto}
+}
+@media(max-width:490px){
+ .drawerFront{padding-inline:19px}
+ #progress{margin:0;position:absolute;left:22px;bottom:5px;font-size:11px}
+ #reshuffle{padding:0 0 11px 2px}
+ #reshuffle span{font-size:14px}
+}
+@media(max-height:660px){
+ #reading{overflow:auto;max-height:96svh}
+ #fullSlip .paperFace{padding:18px}
+}
+
+/* 画纸下方管图层，字色跟随段落。 */
+#inkPicker{margin-top:14px;gap:8px;font-size:13px}
+#swatches{gap:clamp(6px,.7vw,11px)}
+#swatches button,#chooseInk input{border:1px solid #25190435;border-radius:50%;height:20px;width:20px;padding:0;cursor:pointer}
+#swatches button:hover{transform:translateY(-2px)}
+#swatches button[aria-pressed=true]{box-shadow:0 0 0 2px #fffaef,0 0 0 3px var(--red)}
+#chooseInk{position:relative;display:flex;align-items:center;gap:6px;color:var(--red);cursor:pointer;font-size:12px}
+#chooseInk input{appearance:none;background:conic-gradient(#ab4227,#d4a945,#659368,#416a95,#9f657b,#ab4227);padding:4px;height:23px;width:23px;margin:0}
+#chooseInk input::-webkit-color-swatch-wrapper{padding:0}
+#chooseInk input::-webkit-color-swatch{border:1px solid #fff9ea;border-radius:50%}
+#chooseInk input::-moz-color-swatch{border:1px solid #fff9ea;border-radius:50%}
+#example{width:clamp(135px,17vw,240px)}
+#layerShelf{border-top:1px dashed #afa690;padding:14px 20px}
+#layerShelf h2{font-size:17px}
+#layerShelf button{font-size:13px;white-space:nowrap}
+#add,#addPicture,#addNote{padding:5px 12px;border:1px solid var(--ink);border-radius:2px}
+#addPicture,#addNote{background:#fffaef;box-shadow:2px 2px var(--ink)}
+#addPicture:hover,#addNote:hover{background:#f6dfa9;color:var(--ink)}
+#addPicture:active,#addNote:active{box-shadow:none;transform:translate(2px,2px)}
+#tabs{padding:3px 3px 8px 1px;margin-top:10px}
+#tabs button{max-width:48%;overflow:hidden;text-overflow:ellipsis}
+#layerOptions{flex-wrap:wrap;font-size:13px;row-gap:5px;margin:5px 0}
+#layerOptions .stack{margin-left:auto}
+#notePaper{font-size:12px;height:29px}
+#deleteLayer,#straighten,#zoomValue{color:var(--red)}
+#transformTools{display:flex;flex-wrap:wrap;gap:8px 6%;margin-top:12px;font-size:13px;color:var(--muted)}
+#transformTools>.stack{flex:1 1 185px;min-width:0;white-space:nowrap}
+#transformTools>.stack:first-child{flex:1.4 1 255px}
+#transformTools input[type=number]{width:51px;height:28px}
+#transformTools label{gap:3px}
+#zoomValue{min-width:40px;text-align:right}
+#turn{background:linear-gradient(#998a72,#998a72) center/1px 10px no-repeat,linear-gradient(to right,#d1c8b7,#a28968,#d1c8b7) center/100% 3px no-repeat}
+#turn,#zoom{flex:1;min-width:50px}
+@media(max-width:720px){#layerShelf{padding:12px 13px}#layerShelf button{font-size:12px}#layerShelf h2{font-size:16px}}
+@media(max-width:450px){
+ #layerShelf .stack{gap:6px}#layerShelf .row{gap:6px}#layerShelf h2{gap:4px}
+ #add,#addPicture,#addNote{padding:6px 8px}
+ #example{width:145px}
+ #swatches{gap:8px}
+}
+@media(max-width:360px){
+ #add,#addPicture,#addNote{padding:6px 5px}
+ #inkPicker,#swatches{gap:6px}
+ #swatches button{width:18px;height:18px}
+ #example{width:124px}
 }
 </style>
 <main>
@@ -375,7 +472,8 @@ h1{flex-shrink:0}
     <div class="drawerBox">
       <div class="lining"><div id="slips"></div></div>
       <div class="drawerFront">
-        <button id="reshuffle">再翻一翻</button>
+        <button id="reshuffle">换一叠 <span aria-hidden="true">↻</span></button>
+        <span id="progress" role="status"></span>
         <button id="handle" aria-label="合上抽屉"><span></span></button>
         <button id="closeDrawer">收起 ↑</button>
       </div>
@@ -387,9 +485,13 @@ h1{flex-shrink:0}
     <span id="poemMeta"></span>
     <button id="putBack" aria-label="放回纸笺" autofocus>放回 ×</button>
   </div>
-  <div id="fullSlip"><div class="paperFace"><p id="excerpt"></p></div></div>
+  <div id="fullSlip"><div class="paperFace">
+    <p id="sourceVerse" hidden></p>
+    <p id="excerpt"></p>
+  </div></div>
   <div class="readingFoot">
     <a id="poemSource" target="_blank" rel="noopener noreferrer"></a>
+    <select id="slipEdition" aria-label="纸笺对照方式" hidden></select>
     <button id="typesetPoem">排到纸上 →</button>
   </div>
 </dialog>
@@ -407,22 +509,62 @@ h1{flex-shrink:0}
   <div class="controls"><span class="dim">宽</span><input type="number" id="width" aria-label="纸张宽度" min="128" max="4096" value="1320"><span class="dim">×</span><span class="dim">高</span><input type="number" id="height" aria-label="纸张高度" min="128" max="4096" value="465"><small>px</small></div>
 </div>
 <div id="stage"><canvas width="1320" height="465" id="art" aria-label="在画纸上拖动正文" tabindex="0"></canvas><div id="box" hidden aria-hidden="true"></div>
-<div id="trash" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h16M7 5V2h6v3M4 5l1 13h10l1-13M8 8v7m4-7v7"/></svg><span>拖到这里删除本段</span></div></div>
+<div id="trash" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h16M7 5V2h6v3M4 5l1 13h10l1-13M8 8v7m4-7v7"/></svg><span>拖到这里删除图层</span></div></div>
 <div class="row" id="place">
-  <span id="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M6 9l-3 3 3 3m3 3 3 3 3-3m3-9 3 3-3 3"/></svg>拖动文字调整位置，双击空白处添加</span>
-  <div class="controls"><label>X<input type="number" id="x" min="0" aria-label="正文左边距"></label><label>Y<input type="number" id="y" min="0" aria-label="正文上边距"></label>
+  <span id="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M6 9l-3 3 3 3m3 3 3 3 3-3m3-9 3 3-3 3"/></svg>拖动图层调整位置，双击空白处添加文字</span>
+  <div class="controls"><label>X<input type="number" id="x" min="0" aria-label="图层左边距"></label><label>Y<input type="number" id="y" min="0" aria-label="图层上边距"></label>
   <button id="center"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 9h18M9 0v18"/><rect x="3" y="3" width="12" height="12" rx="1"/></svg>居中</button></div>
+</div>
+<div id="layerShelf">
+  <div class="row">
+    <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>图层</h2>
+    <div class="stack">
+      <button id="add">＋ 文字</button>
+      <button id="addNote" title="给当前文字加一张可移动的纸笺">＋ 纸笺</button>
+      <button id="addPicture" title="从本机添加可移动的图片">＋ 图片</button>
+      <input id="pictureFile" type="file" hidden accept="image/png,image/jpeg,image/webp,image/avif,image/heic,image/heif">
+    </div>
+  </div>
+  <nav id="tabs" aria-label="图层，按从底到顶排列"></nav>
+  <div class="row" id="layerOptions" hidden>
+    <select id="notePaper" aria-label="当前段落的纸笺"><option value="">纯文字</option></select>
+    <div class="stack">
+      <button id="lower" title="下移一层">↓ 下移</button>
+      <button id="raise" title="上移一层">↑ 上移</button>
+      <button id="deleteLayer">删除图层</button>
+    </div>
+  </div>
+  <div id="transformTools">
+    <div class="stack"><label for="turn">旋转</label><input type="range" id="turn" min="-180" max="180" value="0">
+      <label class="stack"><input type="number" aria-label="旋转角度" id="angle" min="-180" max="180" value="0">°</label>
+      <button id="straighten">回正</button>
+    </div>
+    <div class="stack"><label for="zoom">缩放</label><input type="range" id="zoom" title="根据画幅和角度自动限制最大比例，避免裁切" min="10" max="150" value="100"><output for="zoom" id="zoomValue"></output></div>
+  </div>
 </div>
 </div>
 <div id="msg" role="status"></div>
 <div class="writing"><div class="row copyhead"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 15 17 3l4 4-12 12-6 2 2-6Zm9-9 4 4M5 15l4 4M13 21h8"/></svg><label for="copy">文字编辑</label></h2>
-<div class="stack"><select id="example" aria-label="替换当前段落"><option value="">自写文字</option></select><button id="add">＋ 添加文本</button></div></div>
-<nav id="tabs" aria-label="文本段落"></nav>
+<div class="stack"><select id="example" aria-label="替换当前段落"><option value="">自写文字</option></select></div></div>
 <textarea id="copy" placeholder="写下你的句子，回车换行。" spellcheck="false" rows="3"></textarea>
-<footer><small id="count"></small><div class="stack"><button id="clear">清空本段</button><button id="remove">删除本段</button></div></footer></div>
+<footer><small id="count"></small>
+<select id="edition" aria-label="外文诗排版" hidden>
+  <option value="zh">仅译文</option>
+  <option value="both">原文＋译文</option>
+  <option value="original">仅原文</option>
+</select>
+<div class="stack"><button id="clear">清空本段</button><button id="remove">删除本段</button></div></footer></div>
 </div>
 <aside>
-<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5m-18 4 9 5 9-5"/></svg>纸张与底纹</h2></div><div class="options" id="papers"></div>
+<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5m-18 4 9 5 9-5"/></svg>纸张与底纹</h2>
+<button id="uploadPhoto" title="只在本机读取，不上传到服务器">上传背景图</button>
+<input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/heic,image/heif" hidden></div>
+<div class="options" id="papers"></div>
+<div id="photoTools" class="row" hidden>
+  <button id="photo" aria-pressed="false" aria-label="使用上传的背景图"><canvas id="photoThumb" width="100" height="72" aria-hidden="true"></canvas><span id="photoName"></span></button>
+  <select id="photoFit" aria-label="背景图显示方式"><option value="cover">居中铺满</option><option value="contain">完整显示</option></select>
+  <button id="removePhoto" aria-label="移除背景图">移除</button>
+</div>
 <div class="row texture">
   <label><input id="texture" type="checkbox" role="switch">底纹 <small>可多选</small></label>
   <div class="stack"><button id="random" title="随机选一种底纹">随机一款</button>
@@ -431,12 +573,28 @@ h1{flex-shrink:0}
 </div>
 <div id="patterns" role="group" aria-label="选择叠加的底纹"></div>
 <div id="depths"></div></section>
-<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg>字体排印 <small id="current"></small></h2></div><div class="options" id="fonts"></div>
+<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg>字体排印 <small id="current"></small></h2>
+<div id="flow" role="group" aria-label="当前段落排版方向">
+  <button id="horizontal" aria-pressed="true">横排</button>
+  <button id="vertical" aria-pressed="false" title="从上往下，从右往左">竖排</button>
+</div></div>
+<div class="row" id="columns" hidden>
+  <span>列序</span>
+  <div id="columnOrder" role="group" aria-label="竖排列序">
+    <button id="rtl" aria-pressed="true">← 从右往左</button>
+    <button id="ltr" aria-pressed="false">从左往右 →</button>
+  </div>
+</div>
+<div class="options" id="fonts"></div>
 <div id="mingNote" hidden><span id="mingName" role="status"></span><button id="loadLocal" title="仅在此页使用自己的字体文件，不上传">载入本机字体</button><input type="file" id="localFont" accept=".ttf,.otf,.woff,.woff2" hidden></div>
 <div class="metrics">
 <label>字号<input id="sizePx" type="number" min="10" max="400" value="53"></label>
 <label>字距<input id="track" type="number" min="-100" max="180" value="-4"></label>
-<label>行高<input id="lead" type="number" min="10" max="800" value="72"></label>
+<label><span id="leadLabel">行高</span><input id="lead" type="number" min="10" max="800" value="72"></label>
+</div>
+<div class="row" id="inkPicker"><span>墨色</span>
+  <div class="stack" id="swatches" role="group" aria-label="当前文字颜色"></div>
+  <label id="chooseInk"><input type="color" id="inkColor" aria-label="自选文字颜色" value="#080808">自选</label>
 </div></section>
 <section>
 <div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2c-2 4-7 9-7 13a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8 15q0 3 3 4"/></svg>油墨效果</h2></div>
@@ -461,246 +619,366 @@ h1{flex-shrink:0}
 <dialog id="manualCopy"><div class="row"><span>浏览器未允许直接复制。请右键或长按图片，选择复制。</span><button onclick="this.closest('dialog').close()">关闭</button></div><img alt="可复制的原尺寸图片"></dialog>
 <script>
 const readings=[
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "事物",
-    "orig": "Las cosas",
-    "quote": "一本书，书页间一朵枯萎的紫罗兰，\n纪念着一个无疑难忘、却已被遗忘的下午。",
-    "url": "https://cvc.cervantes.es/actcult/borges/elementos/04a.htm"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "雨",
-    "orig": "La lluvia",
-    "quote": "下雨这件事，\n无疑发生在过去。",
-    "url": "https://cervantesvirtual.com/obra-visor/homenaje-a-jorge-luis-borges--0/html/ffbd3264-82b1-11df-acc7-002185ce6064_35.html"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "正直的人",
-    "orig": "Los justos",
-    "quote": "把这一页排得很好的那个排字工，\n也许并不喜欢这一页。",
-    "url": "https://www.antologiapoetica.com.ar/los-justos-jorge-luis-borges/"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "致一只猫",
-    "orig": "A un gato",
-    "quote": "你活在另一重时间里。\n那一方天地，如梦一般封闭，\n而你是它的主人。",
-    "url": "https://poemas.uned.es/poema/a-un-gato-jorge-luis-borges/"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "告别",
-    "orig": "Despedida",
-    "quote": "在我和我爱的人之间，\n将立起三百个夜晚，像三百堵墙。",
-    "url": "https://repositorio.colmex.mx/downloads/0k225b35p?locale=es#page=121"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "界限",
-    "orig": "Límites",
-    "quote": "这些伸向落日深处的街道，\n有一条（我不知道是哪一条），\n我已经走过了最后一次。",
-    "url": "https://palaciolibertad.gob.ar/wp-content/uploads/2019/12/Dossier_Jornadas-Borges-2021.pdf#page=22"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "缺席",
-    "orig": "Ausencia",
-    "quote": "你离开后，多少地方变得多余，\n毫无意义，像白昼里的灯。",
-    "url": "https://www.shigeku.org/shiku/ws/ww/borges.htm"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "受威胁的人",
-    "orig": "El amenazado",
-    "quote": "和你在一起，或不和你在一起，\n是我丈量时间的尺度。",
-    "url": "https://www.academiaecuatorianadelalengua.org/poema-del-dia-el-amenazado-jorge-luis-borges/"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "我的书",
-    "orig": "Mis libros",
-    "quote": "我的书（它们不知道我存在）\n和我这张脸一样，都是我的一部分。",
-    "url": "https://blog.autoreseditores.com/mundo-del-libro/arte/mis-libros-jorge-luis-borges/"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "街道",
-    "orig": "Las calles",
-    "quote": "布宜诺斯艾利斯的街道，\n早已成了我的血肉。",
-    "url": "https://www.argentina.gob.ar/node/359451"
-  },
-  {
-    "place": "阿根廷",
-    "author": "博尔赫斯",
-    "title": "关于天赐的诗",
-    "orig": "Poema de los dones",
-    "quote": "我曾把天堂想象成\n一座图书馆的模样。",
-    "url": "https://posgrado.derecho.unam.mx/Revistas/Aletheia_y_Palinoros2023.pdf#page=98"
-  },
-  {
-    "place": "秘鲁",
-    "author": "巴列霍",
-    "title": "白石上的黑石",
-    "orig": "Piedra negra sobre una piedra blanca",
-    "quote": "我将死在巴黎的一场大雨里，\n那一天，我已经有了回忆。",
-    "url": "https://poemas.uned.es/poema/piedra-negra-sobre-una-piedra-blanca-cesar-vallejo/"
-  },
-  {
-    "place": "阿根廷",
-    "author": "皮萨尼克",
-    "title": "笼子",
-    "orig": "La jaula",
-    "quote": "外面有太阳。\n我穿上一身灰烬。",
-    "url": "https://repositorio-cea.sociales.unc.edu.ar/bitstream/handle/123456789/721/El%20Gran%20Drag%C3%B3n%20Rojo%20N%C2%B0%2012%20-%20marca%20de%20agua.pdf?isAllowed=y&sequence=1#page=1"
-  },
-  {
-    "place": "乌拉圭",
-    "author": "贝内德蒂",
-    "title": "战术与战略",
-    "orig": "Táctica y estrategia",
-    "quote": "我的战术，\n是留在你的记忆里。",
-    "url": "https://dialnet.unirioja.es/descarga/articulo/5228477.pdf#page=8"
-  },
-  {
-    "place": "乌拉圭",
-    "author": "伊德娅·维拉里尼奥",
-    "title": "不再",
-    "orig": "Ya no",
-    "quote": "你永远不会知道我曾是谁，\n也不会知道别人为什么爱过我。",
-    "url": "https://www.cultura.gob.ar/centenario-de-idea-vilarino-9386/"
-  },
-  {
-    "place": "墨西哥",
-    "author": "帕斯",
-    "title": "两个身体",
-    "orig": "Dos cuerpos",
-    "quote": "两具身体，面对着面，\n有时是两道浪，\n而夜是海洋。",
-    "url": "https://repositorio.minedu.gob.pe/bitstream/handle/20.500.12799/7564/Antolog%C3%ADa%20literaria%203.pdf?isAllowed=y&sequence=1#page=177"
-  },
-  {
-    "place": "智利",
-    "author": "聂鲁达",
-    "title": "一百首爱的十四行诗·十七",
-    "orig": "Cien sonetos de amor · XVII",
-    "quote": "我爱你，不知是怎样爱上的，\n不知何时，也不知从何处开始。",
-    "url": "https://ciudadseva.com/texto/cien-sonetos-de-amor-017/"
-  },
-  {
-    "place": "智利",
-    "author": "加夫列拉·米斯特拉尔",
-    "title": "把手给我",
-    "orig": "Dame la mano",
-    "quote": "我们将像一朵花，\n像一朵花，仅此而已……",
-    "url": "https://www.gabrielamistral.uchile.cl/poesia/ternura/rondas/Dame.html"
-  },
-  {
-    "place": "智利",
-    "author": "维多夫罗",
-    "title": "诗艺",
-    "orig": "Arte poética",
-    "quote": "让诗句像一把钥匙，\n打开一千扇门。",
-    "url": "https://scalar.usc.edu/works/literalia/arte-potica-1916.10"
-  },
-  {
-    "place": "中国",
-    "author": "徐志摩",
-    "title": "偶然",
-    "orig": "",
-    "quote": "我是天空里的一片云，\n偶尔投影在你的波心——",
-    "url": "https://zh.wikisource.org/wiki/%E5%81%B6%E7%84%B6"
-  },
-  {
-    "place": "中国",
-    "author": "戴望舒",
-    "title": "雨巷",
-    "orig": "",
-    "quote": "她飘过\n像梦一般地，\n像梦一般地凄惋迷茫。",
-    "url": "https://zh.wikisource.org/wiki/%E9%9B%A8%E5%B7%B7"
-  },
-  {
-    "place": "中国",
-    "author": "林徽因",
-    "title": "你是人间的四月天",
-    "orig": "",
-    "quote": "黄昏吹着风的软，星子在\n无意中闪，细雨点洒在花前。",
-    "url": "https://zh.wikisource.org/zh/%E4%BD%A0%E6%98%AF%E4%BA%BA%E9%96%93%E7%9A%84%E5%9B%9B%E6%9C%88%E5%A4%A9%E2%80%94%E2%80%94%E4%B8%80%E5%8F%A5%E6%84%9B%E7%9A%84%E8%AE%9A%E9%A0%8C"
-  },
-  {
-    "place": "中国",
-    "author": "卞之琳",
-    "title": "断章",
-    "orig": "",
-    "quote": "明月装饰了你的窗子，\n你装饰了别人的梦。",
-    "url": "https://www.shigeku.org/xlib/xd/zgsg/bianzhilin.htm"
-  },
-  {
-    "place": "中国",
-    "author": "刘半农",
-    "title": "教我如何不想她",
-    "orig": "",
-    "quote": "月光恋爱着海洋，\n海洋恋爱着月光。",
-    "url": "https://zh.wikisource.org/zh-hans/%E6%95%99%E6%88%91%E5%A6%82%E4%BD%95%E4%B8%8D%E6%83%B3%E5%A5%B9"
-  },
-  {
-    "place": "中国",
-    "author": "李商隐",
-    "title": "夜雨寄北",
-    "orig": "",
-    "quote": "何当共剪西窗烛，\n却话巴山夜雨时。",
-    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%9C%E9%9B%A8%E5%AF%84%E5%8C%97"
-  },
-  {
-    "place": "中国",
-    "author": "纳兰性德",
-    "title": "浣溪沙·谁念西风独自凉",
-    "orig": "",
-    "quote": "赌书消得泼茶香，\n当时只道是寻常。",
-    "url": "https://zh.wikisource.org/zh-hans/%E6%B5%A3%E6%BA%AA%E6%B2%99_%28%E8%AA%B0%E5%BF%B5%E8%A5%BF%E9%A2%A8%E7%8D%A8%E8%87%AA%E6%B6%BC%29"
-  },
-  {
-    "place": "奥地利",
-    "author": "里尔克",
-    "title": "秋日",
-    "orig": "Herbsttag",
-    "quote": "此刻独自一人的，还将独自很久，\n会醒着，读书，写很长的信。",
-    "url": "https://de.wikisource.org/wiki/Herbsttag"
-  },
-  {
-    "place": "爱尔兰",
-    "author": "叶芝",
-    "title": "当你老了",
-    "orig": "When You Are Old",
-    "quote": "当你老了，头发花白，睡意沉沉，\n在炉火旁打盹时，取下这本书。",
-    "url": "https://www.poetryfoundation.org/poems/43283/when-you-are-old"
-  },
-  {
-    "place": "印度",
-    "author": "泰戈尔",
-    "title": "飞鸟集·一",
-    "orig": "Stray Birds · 1",
-    "quote": "夏天的飞鸟来我窗前唱歌，\n又飞走了。",
-    "url": "https://www.gutenberg.org/files/6524/6524-h/6524-h.htm"
-  },
-  {
-    "place": "美国",
-    "author": "狄金森",
-    "title": "没有一艘船能像一本书",
-    "orig": "There is no Frigate like a Book (1263)",
-    "quote": "没有一艘船能像一本书，\n载我们去遥远的异乡。",
-    "url": "https://poets.org/poem/there-no-frigate-book-1263"
-  }
+  {"place":"阿根廷","author":"博尔赫斯","title":"事物","orig":"Las cosas","quote":"一本书，书页间一朵枯萎的紫罗兰，\n纪念着一个无疑难忘、却已被遗忘的下午。","url":"https://cvc.cervantes.es/actcult/borges/elementos/04a.htm","original":"Un libro y en sus páginas la ajada\nVioleta, monumento de una tarde\nSin duda inolvidable y ya olvidada,"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"雨","orig":"La lluvia","quote":"下雨这件事，\n无疑发生在过去。","url":"https://cervantesvirtual.com/obra-visor/homenaje-a-jorge-luis-borges--0/html/ffbd3264-82b1-11df-acc7-002185ce6064_35.html","original":"La lluvia es una cosa\nQue sin duda sucede en el pasado."},
+  {"place":"阿根廷","author":"博尔赫斯","title":"正直的人","orig":"Los justos","quote":"把这一页排得很好的那个排字工，\n也许并不喜欢这一页。","url":"https://www.antologiapoetica.com.ar/los-justos-jorge-luis-borges/","original":"Un tipógrafo que compone bien esta página,\nque tal vez no le agrada."},
+  {"place":"阿根廷","author":"博尔赫斯","title":"致一只猫","orig":"A un gato","quote":"你活在另一重时间里。\n那一方天地，如梦一般封闭，\n而你是它的主人。","url":"https://poemas.uned.es/poema/a-un-gato-jorge-luis-borges/","original":"En otro tiempo estás. Eres el dueño\nDe un ámbito cerrado como un sueño."},
+  {"place":"阿根廷","author":"博尔赫斯","title":"告别","orig":"Despedida","quote":"在我和我爱的人之间，\n将立起三百个夜晚，像三百堵墙。","url":"https://admin.poesi.as/jlb0133.htm","original":"Entre mi amor y yo han de levantarse\ntrescientas noches como trescientas paredes"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"界限","orig":"Límites","quote":"这些伸向落日深处的街道，\n有一条（我不知道是哪一条），\n我已经走过了最后一次。","url":"https://palaciolibertad.gob.ar/wp-content/uploads/2019/12/Dossier_Jornadas-Borges-2021.pdf#page=22","original":"De estas calles que ahondan el poniente,\nUna habrá (no sé cuál) que he recorrido\nYa por última vez"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"缺席","orig":"Ausencia","quote":"你离开后，多少地方变得多余，\n毫无意义，像白昼里的灯。","url":"https://www.shigeku.org/shiku/ws/ww/borges.htm","original":"Desde que te alejaste,\ncuántos lugares se han tornado vanos\ny sin sentido, iguales a luces en el día."},
+  {"place":"阿根廷","author":"博尔赫斯","title":"受威胁的人","orig":"El amenazado","quote":"和你在一起，或不和你在一起，\n是我丈量时间的尺度。","url":"https://milan.cervantes.es/imagenes/dossier%20jorge%20luis%20borges.pdf#page=2","original":"Estar contigo o no estar contigo\nes la medida de mi tiempo."},
+  {"place":"阿根廷","author":"博尔赫斯","title":"我的书","orig":"Mis libros","quote":"我的书（它们不知道我存在）\n和我这张脸一样，都是我的一部分。","url":"https://blog.autoreseditores.com/mundo-del-libro/arte/mis-libros-jorge-luis-borges/","original":"Mis libros (que no saben que yo existo)\nson tan parte de mí como este rostro"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"街道","orig":"Las calles","quote":"布宜诺斯艾利斯的街道，\n早已成了我的血肉。","url":"https://www.argentina.gob.ar/node/359451","original":"Las calles de Buenos Aires\nya son mi entraña."},
+  {"place":"阿根廷","author":"博尔赫斯","title":"关于天赐的诗","orig":"Poema de los dones","quote":"我曾把天堂想象成\n一座图书馆的模样。","url":"https://linguistica.inah.gob.mx/img/admin/pdf/1717608685.PDF#page=2","original":"yo, que me figuraba el Paraíso\nbajo la especie de una biblioteca."},
+  {"place":"秘鲁","author":"巴列霍","title":"白石上的黑石","orig":"Piedra negra sobre una piedra blanca","quote":"我将死在巴黎的一场大雨里，\n那一天，我已经有了回忆。","url":"https://poemas.uned.es/poema/piedra-negra-sobre-una-piedra-blanca-cesar-vallejo/","original":"Me moriré en París con aguacero,\nun día del cual tengo ya el recuerdo."},
+  {"place":"阿根廷","author":"皮萨尼克","title":"笼子","orig":"La jaula","quote":"外面有太阳。\n我穿上一身灰烬。","url":"https://repositorio-cea.sociales.unc.edu.ar/bitstream/handle/123456789/721/El%20Gran%20Drag%C3%B3n%20Rojo%20N%C2%B0%2012%20-%20marca%20de%20agua.pdf?isAllowed=y&sequence=1#page=1","original":"Afuera hay sol.\nYo me visto de cenizas."},
+  {"place":"乌拉圭","author":"贝内德蒂","title":"战术与战略","orig":"Táctica y estrategia","quote":"我的战术，\n是留在你的记忆里。","url":"https://www.fhce.edu.uy/images/comunicacion/Noticias/2020/setiembre/textos_Benedetti_para_videitos.pdf#page=5","original":"mi táctica es\nquedarme en tu recuerdo"},
+  {"place":"乌拉圭","author":"伊德娅·维拉里尼奥","title":"不再","orig":"Ya no","quote":"你永远不会知道我曾是谁，\n也不会知道别人为什么爱过我。","url":"https://www.cultura.gob.ar/centenario-de-idea-vilarino-9386/","original":"nunca sabrás quién fui\npor qué me amaron otros."},
+  {"place":"墨西哥","author":"帕斯","title":"两个身体","orig":"Dos cuerpos","quote":"两具身体，面对着面，\n有时是两道浪，\n而夜是海洋。","url":"https://repositorio.minedu.gob.pe/bitstream/handle/20.500.12799/7564/Antolog%C3%ADa%20literaria%203.pdf?isAllowed=y&sequence=1#page=177","original":"Dos cuerpos frente a frente\nson a veces dos olas\ny la noche es océano."},
+  {"place":"智利","author":"聂鲁达","title":"一百首爱的十四行诗·十七","orig":"Cien sonetos de amor · XVII","quote":"我爱你，不知是怎样爱上的，\n不知何时，也不知从何处开始。","url":"https://ciudadseva.com/texto/cien-sonetos-de-amor-017/","original":"Te amo sin saber cómo, ni cuándo, ni de dónde,"},
+  {"place":"智利","author":"加夫列拉·米斯特拉尔","title":"把手给我","orig":"Dame la mano","quote":"我们将像一朵花，\n像一朵花，仅此而已……","url":"https://www.gabrielamistral.uchile.cl/poesia/ternura/rondas/Dame.html","original":"Como una sola flor seremos,\ncomo una flor, y nada más..."},
+  {"place":"智利","author":"维多夫罗","title":"诗艺","orig":"Arte poética","quote":"让诗句像一把钥匙，\n打开一千扇门。","url":"https://scalar.usc.edu/works/literalia/arte-potica-1916.10","original":"Que el verso sea como una llave\nQue abra mil puertas."},
+  {"place":"中国","author":"徐志摩","title":"偶然","orig":"","quote":"我是天空里的一片云，\n偶尔投影在你的波心——","url":"https://zh.wikisource.org/wiki/%E5%81%B6%E7%84%B6"},
+  {"place":"中国","author":"戴望舒","title":"雨巷","orig":"","quote":"她飘过\n像梦一般地，\n像梦一般地凄惋迷茫。","url":"https://zh.wikisource.org/wiki/%E9%9B%A8%E5%B7%B7"},
+  {"place":"中国","author":"林徽因","title":"你是人间的四月天","orig":"","quote":"黄昏吹着风的软，星子在\n无意中闪，细雨点洒在花前。","url":"https://zh.wikisource.org/zh/%E4%BD%A0%E6%98%AF%E4%BA%BA%E9%96%93%E7%9A%84%E5%9B%9B%E6%9C%88%E5%A4%A9%E2%80%94%E2%80%94%E4%B8%80%E5%8F%A5%E6%84%9B%E7%9A%84%E8%AE%9A%E9%A0%8C"},
+  {"place":"中国","author":"卞之琳","title":"断章","orig":"","quote":"明月装饰了你的窗子，\n你装饰了别人的梦。","url":"https://www.shigeku.org/xlib/xd/zgsg/bianzhilin.htm"},
+  {"place":"中国","author":"刘半农","title":"教我如何不想她","orig":"","quote":"月光恋爱着海洋，\n海洋恋爱着月光。","url":"https://zh.wikisource.org/zh-hans/%E6%95%99%E6%88%91%E5%A6%82%E4%BD%95%E4%B8%8D%E6%83%B3%E5%A5%B9"},
+  {"place":"中国","author":"李商隐","title":"夜雨寄北","orig":"","quote":"何当共剪西窗烛，\n却话巴山夜雨时。","url":"https://zh.wikisource.org/zh-hans/%E5%A4%9C%E9%9B%A8%E5%AF%84%E5%8C%97"},
+  {"place":"中国","author":"纳兰性德","title":"浣溪沙·谁念西风独自凉","orig":"","quote":"赌书消得泼茶香，\n当时只道是寻常。","url":"https://zh.wikisource.org/zh-hans/%E6%B5%A3%E6%BA%AA%E6%B2%99_%28%E8%AA%B0%E5%BF%B5%E8%A5%BF%E9%A2%A8%E7%8D%A8%E8%87%AA%E6%B6%BC%29"},
+  {"place":"奥地利","author":"里尔克","title":"秋日","orig":"Herbsttag","quote":"此刻独自一人的，还将独自很久，\n会醒着，读书，写很长的信。","url":"https://de.wikisource.org/wiki/Herbsttag","original":"Wer jetzt allein ist wird es lange bleiben,\nwird wachen, lesen, lange Briefe schreiben"},
+  {"place":"爱尔兰","author":"叶芝","title":"当你老了","orig":"When You Are Old","quote":"当你老了，头发花白，睡意沉沉，\n在炉火旁打盹时，取下这本书。","url":"https://www.poetryfoundation.org/poems/43283/when-you-are-old","original":"When you are old and grey and full of sleep,\nAnd nodding by the fire, take down this book,"},
+  {"place":"印度","author":"泰戈尔","title":"飞鸟集·一","orig":"Stray Birds · 1","quote":"夏天的飞鸟来我窗前唱歌，\n又飞走了。","url":"https://www.gutenberg.org/files/6524/6524-h/6524-h.htm","original":"Stray birds of summer come to my window\nto sing and fly away."},
+  {"place":"美国","author":"狄金森","title":"没有一艘船能像一本书","orig":"There is no Frigate like a Book (1263)","quote":"没有一艘船能像一本书，\n载我们去遥远的异乡。","url":"https://poets.org/poem/there-no-frigate-book-1263","original":"There is no Frigate like a Book\nTo take us Lands away,"},
+  {"place":"阿根廷","author":"斯托尔尼","title":"赤裸的灵魂","orig":"Alma desnuda","original":"Soy un alma desnuda en estos versos,\nAlma desnuda que angustiada y sola\nVa dejando sus pétalos dispersos.","quote":"在这些诗行里，我是一颗赤裸的灵魂，\n焦灼，孤单，一路散落自己的花瓣。","url":"https://www.poemas-del-alma.com/alma-desnuda.htm"},
+  {"place":"阿根廷","author":"斯托尔尼","title":"两个词","orig":"Dos palabras","original":"Esta noche al oído me has dicho dos palabras\nComunes.","quote":"今夜你在我耳边说了两个词，\n两个寻常的词。","url":"https://www.poemas-del-alma.com/dos-palabras.htm"},
+  {"place":"阿根廷","author":"斯托尔尼","title":"遗失的爱抚","orig":"La caricia perdida","original":"la caricia que vaga sin destino ni objeto,\nla caricia perdida ¿quién la recogerá?","quote":"那漫无目的、四处游荡的爱抚，\n那遗失的爱抚，谁会把它拾起？","url":"https://www.poemas-del-alma.com/la-caricia-perdida.htm"},
+  {"place":"阿根廷","author":"斯托尔尼","title":"你的温柔","orig":"Tu dulzura","original":"Camino lentamente por la senda de acacias,\nme perfuman las manos sus pétalos de nieve,","quote":"我沿着金合欢小径慢慢走，\n雪白的花瓣熏香了我的双手。","url":"https://www.poemas-del-alma.com/tu-dulzura.htm"},
+  {"place":"阿根廷","author":"斯托尔尼","title":"一支铅笔","orig":"Un lápiz","original":"Por diez centavos lo compré en la esquina\ny vendiómelo un ángel desgarbado;","quote":"我在街角花十分钱买下它，\n卖给我的是个瘦长笨拙的天使。","url":"https://www.poemas-del-alma.com/un-lapiz.htm"},
+  {"place":"秘鲁","author":"巴列霍","title":"爱筵","orig":"Ágape","original":"Hoy no ha venido nadie a preguntar;\nni me han pedido en esta tarde nada.","quote":"今天没有人来问过什么，\n这一下午，也没人向我要过什么。","url":"https://www.poemas-del-alma.com/agape.htm"},
+  {"place":"秘鲁","author":"巴列霍","title":"在那个角落","orig":"En el rincón aquel","original":"En el rincón aquel, donde dormimos juntos\ntantas noches, ahora me he sentado\na caminar.","quote":"在那个我们一起睡过许多夜的角落，\n如今我坐下来，散步。","url":"https://www.poemas-del-alma.com/en-el-rincon-aquel.htm"},
+  {"place":"秘鲁","author":"巴列霍","title":"渣滓","orig":"Heces","original":"Esta tarde llueve, llueve mucho. ¡Y no","quote":"今天下午下雨，\n雨下得很大。","url":"https://www.poemas-del-alma.com/heces.htm"},
+  {"place":"秘鲁","author":"巴列霍","title":"黑色的使者","orig":"Los heraldos negros","original":"Hay golpes en la vida, tan fuertes... ¡Yo no sé!","quote":"生活中有些打击，如此沉重……\n我说不清！","url":"https://www.poemas-del-alma.com/los-heraldos-negros.htm"},
+  {"place":"尼加拉瓜","author":"鲁文·达里奥","title":"致玛格丽塔","orig":"A Margarita Debayle","original":"Margarita está linda la mar,\ny el viento,\nlleva esencia sutil de azahar;","quote":"玛格丽塔，海真美，\n风里带着淡淡的橙花香。","url":"https://www.poemas-del-alma.com/a-margarita-debayle.htm"},
+  {"place":"尼加拉瓜","author":"鲁文·达里奥","title":"春天的秋歌","orig":"Canción de otoño en primavera","original":"Cuando quiero llorar, no lloro...\ny a veces lloro sin querer...","quote":"想哭的时候我哭不出来，\n有时不想哭，眼泪却流了下来。","url":"https://www.poemas-del-alma.com/cancion-de-otono-en.htm"},
+  {"place":"尼加拉瓜","author":"鲁文·达里奥","title":"海螺","orig":"Caracol","original":"En la playa he encontrado un caracol de oro\nmacizo y recamado de las perlas más finas;","quote":"我在海滩拾到一只纯金的海螺，\n上面缀着最细美的珍珠。","url":"https://www.poemas-del-alma.com/caracol.htm"},
+  {"place":"尼加拉瓜","author":"鲁文·达里奥","title":"冬日","orig":"De invierno","original":"En invernales horas, mirad a Carolina.\nMedio apelotonada, descansa en el sillón,","quote":"冬日里，看看卡罗琳娜，\n她微微蜷着身子，歇在扶手椅里。","url":"https://www.poemas-del-alma.com/de-invierno.htm"},
+  {"place":"尼加拉瓜","author":"鲁文·达里奥","title":"命数","orig":"Lo fatal","original":"Dichoso el árbol, que es apenas sensitivo,\ny más la piedra dura porque esa ya no siente,","quote":"树是幸福的，它几乎没有知觉，\n坚石更幸福，它已无所感。","url":"https://www.poemas-del-alma.com/lo-fatal.htm"},
+  {"place":"尼加拉瓜","author":"鲁文·达里奥","title":"夜曲","orig":"Nocturno","original":"Diluir mi tristeza\nen un vino de noche\nen el maravilloso cristal de las tinieblas...","quote":"把我的忧伤稀释在一杯夜酒里，\n在黑暗那奇妙的水晶杯中……","url":"https://www.poemas-del-alma.com/nocturno-dario.htm"},
+  {"place":"墨西哥","author":"阿马多·内尔沃","title":"初吻","orig":"El primer beso","original":"«Hasta mañana», susurraste;\nyo te miré a los ojos un instante\ny tú cerraste sin pensar los ojos","quote":"“明天见。”你轻声说。\n我看了一眼你的眼睛，\n你便不由自主地闭上了眼睛。","url":"https://www.poemas-del-alma.com/el-primer-beso.htm"},
+  {"place":"墨西哥","author":"阿马多·内尔沃","title":"安然","orig":"En paz","original":"Amé, fui amado, el sol acarició mi faz.\n¡Vida, nada me debes! ¡Vida, estamos en paz!","quote":"我爱过，也被人爱过。阳光抚过我的脸。\n生命啊，你不欠我什么了。我们两清了！","url":"https://www.poemas-del-alma.com/en-paz.htm"},
+  {"place":"墨西哥","author":"阿马多·内尔沃","title":"那扇门","orig":"La puerta","original":"Por esa puerta huyó, diciendo: «¡Nunca!»\nPor esa puerta ha de volver un día...","quote":"从那扇门逃走时，她说：“永不！”\n有一天，她也会从那扇门回来……","url":"https://www.poemas-del-alma.com/la-puerta.htm"},
+  {"place":"古巴","author":"何塞·马蒂","title":"两个祖国","orig":"Dos patrias","original":"Dos patrias tengo yo: Cuba y la noche.\n¿O son una las dos?","quote":"我有两个祖国，古巴和夜。\n又或者，这两个原是一个？","url":"https://www.poemas-del-alma.com/dos-patrias.htm"},
+  {"place":"古巴","author":"何塞·马蒂","title":"睁眼做梦","orig":"Sueño despierto","original":"Yo sueño con los ojos\nAbiertos, y de día\nY noche siempre sueño.","quote":"我睁着眼睛做梦，\n白天，夜里，我总在做梦。","url":"https://www.poemas-del-alma.com/sueno-despierto.htm"},
+  {"place":"哥伦比亚","author":"何塞·亚松森·席尔瓦","title":"夜曲之三","orig":"Nocturno III","original":"Una noche\nuna noche toda llena de perfumes, de murmullos y de música de alas,","quote":"一个夜晚，\n满是芬芳、低语和翅膀的乐声。","url":"https://www.poemas-del-alma.com/jose-asuncion-silva-una-noche.htm"},
+  {"place":"智利","author":"维多夫罗","title":"离别","orig":"Depart","original":"La barca se alejaba\nSobre las olas cóncavas","quote":"小船渐渐远去，\n在凹下去的波浪上。","url":"https://www.poemas-del-alma.com/vicente-huidobro-depart.htm"},
+  {"place":"智利","author":"维多夫罗","title":"夜","orig":"Noche","original":"Sobre la nieve se oye resbalar la noche\nLa canción caía de los árboles","quote":"听得见夜在雪上滑行，\n歌声从树上落下来。","url":"https://www.poemas-del-alma.com/vicente-huidobro-noche.htm"},
+  {"place":"智利","author":"加夫列拉·米斯特拉尔","title":"事物","orig":"Cosas","original":"Amo las cosas que nunca tuve\ncon las otras que ya no tengo.","quote":"我爱我从未拥有的事物，\n也爱那些我已不再拥有的。","url":"https://www.poemas-del-alma.com/cosas-mistral.htm"},
+  {"place":"智利","author":"加夫列拉·米斯特拉尔","title":"拾得","orig":"Hallazgo","original":"Me encontré a este niño cuando al campo iba:\ndormido lo he hallado en unas espigas...","quote":"我往田野去时，遇见了这孩子，\n发现他睡在麦穗丛中……","url":"https://www.poemas-del-alma.com/hallazgo.htm"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"致诗选中一位小诗人","orig":"A un poeta menor de la antología","original":"¿Dónde está la memoria de los días\nque fueron tuyos en la tierra, y tejieron\ndicha y dolor y fueron para ti el universo?","quote":"那些在人间属于你的日子，\n织出悲欢，曾是你的整个宇宙。\n对它们的记忆如今在哪里？","url":"https://www.poemas-del-alma.com/a-un-poeta-menor.htm"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"棋","orig":"Ajedrez","original":"Dios mueve al jugador, y éste, la pieza.","quote":"上帝移动棋手，\n棋手移动棋子。","url":"https://www.poemas-del-alma.com/ajedrez.htm"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"恋人","orig":"El enamorado","original":"Debo fingir que hay otros. Es mentira.\nSólo tú eres.","quote":"我得假装还有别人。那是谎话。\n只有你存在。","url":"https://www.poemas-del-alma.com/el-enamorado.htm"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"梦","orig":"El sueño","original":"¿Quién serás esta noche en el oscuro\nsueño, del otro lado de su muro?","quote":"今晚，在那堵墙的另一边，\n在幽暗的梦里，你会是谁？","url":"https://www.poemas-del-alma.com/el-sueno.htm"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"礼赞阴影","orig":"Elogio de la sombra","original":"La vejez (tal es el nombre que los otros le dan)\npuede ser el tiempo de nuestra dicha.","quote":"晚年（别人这样称呼它），\n也许正是我们幸福的时光。","url":"https://www.poemas-del-alma.com/elogio-de-la-sombra.htm"},
+  {"place":"阿根廷","author":"博尔赫斯","title":"星期六","orig":"Sábados","original":"Afuera hay un ocaso, alhaja oscura\nengastada en el tiempo,","quote":"外面有一场日落，\n一颗镶嵌在时间里的暗色宝石。","url":"https://www.poemas-del-alma.com/sabados.htm"},
+  {"place":"智利","author":"聂鲁达","title":"岛上的风","orig":"El viento en la isla","original":"El viento es un caballo:\nóyelo cómo corre\npor el mar, por el cielo.","quote":"风是一匹马。\n听它怎样奔跑，\n在海上，在天上。","url":"https://www.poemas-del-alma.com/el-viento-en-la-isla.htm"},
+  {"place":"阿根廷","author":"皮萨尼克","title":"只是","orig":"Solamente","original":"ya comprendo la verdad\nestalla en mis deseos\ny en mis desdichas","quote":"现在我懂得了真相，\n它在我的渴望与不幸中迸裂。","url":"https://www.poemas-del-alma.com/alejandra-pizarnik-solamente.htm"},
+  {"place":"阿根廷","author":"科塔萨尔","title":"未来","orig":"El futuro","original":"No estarás en la calle,\nen el murmullo que brota de noche\nde los postes de alumbrado,","quote":"你不会在街上，不在夜里从路灯杆\n升起的低语里。","url":"https://www.poemas-del-alma.com/julio-cortazar-el-futuro.htm"},
+  {"place":"阿根廷","author":"科塔萨尔","title":"嘱托","orig":"Encargo","original":"No me des tregua, no me perdones nunca.","quote":"别让我喘息，\n永远别原谅我。","url":"https://www.poemas-del-alma.com/julio-cortazar-encargo.htm"},
+  {"place":"阿根廷","author":"科塔萨尔","title":"夜曲","orig":"Nocturno","original":"Hay una taza de leche, papeles, las once de la noche.","quote":"一杯牛奶，几张纸，\n夜里十一点。","url":"https://www.poemas-del-alma.com/julio-cortazar-nocturno.htm"},
+  {"place":"阿根廷","author":"科塔萨尔","title":"一个念头","orig":"Una idea","original":"Una idea incandescente se me vino esta mañana\nuna antorcha que flameaba en lo alto de mi mente","quote":"今天早晨，一个炽热的念头向我袭来，\n一支火把在我心智的高处燃烧。","url":"https://www.poemas-del-alma.com/julio-cortazar-una-idea.htm"},
+  {"place":"乌拉圭","author":"贝内德蒂","title":"漂流瓶","orig":"Botella al mar","original":"Pongo estos seis versos en mi botella al mar\ncon el secreto designio de que algún día\nllegue a una playa casi desierta","quote":"我把这六行诗装进漂流瓶，\n暗暗盼着有一天，\n它能漂到一处几乎无人的海滩。","url":"https://www.poemas-del-alma.com/botella-al-mar.htm"},
+  {"place":"乌拉圭","author":"贝内德蒂","title":"当我们还是孩子","orig":"Cuando éramos niños","original":"Cuando éramos niños\nlos viejos tenían como treinta\nun charco era un océano","quote":"我们小时候，\n老人差不多三十岁，\n一洼积水便是一片海洋。","url":"https://www.poemas-del-alma.com/mario-benedetti-cuando-eramos-ninios.htm"},
+  {"place":"乌拉圭","author":"贝内德蒂","title":"心境","orig":"Estados de ánimo","original":"Unas veces me siento como pobre colina\ny otras como montaña\nde cumbres repetidas.","quote":"有时我觉得自己是座小小的山丘，\n有时却是峰峦重叠的大山。","url":"https://www.poemas-del-alma.com/estados-de-animo.htm"},
+  {"place":"乌拉圭","author":"贝内德蒂","title":"我们约定吧","orig":"Hagamos un trato","original":"Compañera, usted sabe,\npuede contar conmigo","quote":"朋友，你知道，\n你可以指望我。","url":"https://www.poemas-del-alma.com/hagamos-un-trato.htm"},
+  {"place":"乌拉圭","author":"胡安娜·德·伊瓦武鲁","title":"甜蜜的奇迹","orig":"El dulce milagro","original":"¿Qué es esto? ¡Prodigio! Mis manos florecen.\nRosas, rosas, rosas a mis dedos crecen.","quote":"这是怎么了？奇迹啊！我的双手开花了。\n玫瑰，玫瑰，玫瑰从指间长出来。","url":"https://www.poemas-del-alma.com/juana-de-ibarbourou-el-dulce-milagro.htm"},
+  {"place":"乌拉圭","author":"胡安娜·德·伊瓦武鲁","title":"无花果树","orig":"La higuera","original":"Porque es áspera y fea,\nporque todas sus ramas son grises,\nyo le tengo piedad a la higuera.","quote":"因为它粗糙又丑，枝条全是灰的，\n我怜惜这棵无花果树。","url":"https://www.poemas-del-alma.com/juana-de-ibarbourou-la-higuera.htm"},
+  {"place":"乌拉圭","author":"胡安娜·德·伊瓦武鲁","title":"此刻","orig":"La hora","original":"Tómame ahora que aún es temprano\ny que llevo dalias nuevas en la mano.","quote":"现在就拥我入怀吧，趁天色还早，\n趁我手里还捧着新鲜的大丽花。","url":"https://www.poemas-del-alma.com/juana-de-ibarbourou-la-hora.htm"},
+  {"place":"西班牙","author":"安东尼奥·马查多","title":"行路人","orig":"Caminante no hay camino","original":"Caminante, no hay camino,\nse hace camino al andar.","quote":"行路人，原本没有路，\n路是一步一步走出来的。","url":"https://www.poemas-del-alma.com/antonio-machado-caminante-no-hay-camino.htm"},
+  {"place":"西班牙","author":"安东尼奥·马查多","title":"夏夜","orig":"Noche de verano","original":"Es una hermosa noche de verano. Tienen las altas casas\nabiertos los balcones\ndel viejo pueblo a la anchurosa plaza.","quote":"多美的夏夜。古镇的高楼\n向宽阔的广场敞开阳台。","url":"https://www.poemas-del-alma.com/noche-de-verano.htm"},
+  {"place":"西班牙","author":"加西亚·洛尔迦","title":"黎明","orig":"Alba","original":"Mi corazón oprimido Siente junto a la alborada\nEl dolor de sus amores\nY el sueño de las distancias.","quote":"我沉郁的心在黎明时分，\n感到爱情的痛楚，和远方的梦。","url":"https://www.poemas-del-alma.com/alba.htm"},
+  {"place":"西班牙","author":"加西亚·洛尔迦","title":"玫瑰之歌","orig":"Casida de la rosa","original":"La rosa no buscaba la aurora:\nCasi eterna en su ramo\nbuscaba otra cosa.","quote":"玫瑰并不寻找黎明。\n它在枝头近乎永恒，\n寻找着别的什么。","url":"https://www.poemas-del-alma.com/casida-de-la-rosa.htm"},
+  {"place":"西班牙","author":"加西亚·洛尔迦","title":"告别","orig":"Despedida","original":"Si muero,\ndejad el balcón abierto.","quote":"如果我死了，\n请让阳台的门开着。","url":"https://www.poemas-del-alma.com/despedida-lorca.htm"},
+  {"place":"西班牙","author":"加西亚·洛尔迦","title":"寂静","orig":"El silencio","original":"Oye, hijo mío, el silencio.\nEs un silencio ondulado,","quote":"听，我的孩子，听这寂静。\n这是一片起伏的寂静，","url":"https://www.poemas-del-alma.com/el-silencio.htm"},
+  {"place":"西班牙","author":"贝克尔","title":"诗韵·五十三","orig":"Rima LIII","original":"Volverán las oscuras golondrinas\nen tu balcón sus nidos a colgar,","quote":"那些乌黑的燕子还会回来，\n在你的阳台上悬起它们的巢。","url":"https://www.poemas-del-alma.com/rima-liii.htm"},
+  {"place":"西班牙","author":"贝克尔","title":"诗韵·六十九","orig":"Rima LXIX","original":"Al brillar un relámpago nacemos,\ny aún dura su fulgor cuando morimos;","quote":"我们生于一道闪电，\n死时它的光还没有熄灭。","url":"https://www.poemas-del-alma.com/rima-lxix.htm"},
+  {"place":"西班牙","author":"贝克尔","title":"诗韵·二十一","orig":"Rima XXI","original":"¡Qué es poesía! ¿Y tú me lo preguntas?\nPoesía... eres tú.","quote":"什么是诗？你竟来问我？\n诗……就是你。","url":"https://www.poemas-del-alma.com/rima-xxi.htm"},
+  {"place":"西班牙","author":"贝克尔","title":"诗韵·二十三","orig":"Rima XXIII","original":"Por una mirada, un mundo;\npor una sonrisa, un cielo;","quote":"为一个眼神，给你一个世界；\n为一个微笑，给你一片天空。","url":"https://www.poemas-del-alma.com/rima-xxiii.htm"},
+  {"place":"爱尔兰","author":"叶芝","title":"茵尼斯弗里湖岛","orig":"The Lake Isle of Innisfree","original":"I hear lake water lapping with low sounds by the shore;","quote":"我听见湖水轻轻拍岸，\n低声，复又低声。","url":"https://poets.org/poem/lake-isle-innisfree"},
+  {"place":"爱尔兰","author":"叶芝","title":"他想要天上的锦缎","orig":"Aedh Wishes for the Cloths of Heaven","original":"I have spread my dreams under your feet;\nTread softly because you tread on my dreams.","quote":"我把梦铺在了你脚下，\n请轻些走，你踩着的是我的梦。","url":"https://poets.org/poem/aedh-wishes-cloths-heaven"},
+  {"place":"爱尔兰","author":"叶芝","title":"库尔庄园的野天鹅","orig":"The Wild Swans at Coole","original":"The trees are in their autumn beauty,\nThe woodland paths are dry,","quote":"树木正有着秋日的美，\n林间小径干爽。","url":"https://poets.org/poem/wild-swans-coole"},
+  {"place":"美国","author":"狄金森","title":"希望是长着羽毛的东西","orig":"Hope is the thing with feathers","original":"Hope is the thing with feathers\nThat perches in the soul,","quote":"希望是长着羽毛的东西，\n栖息在灵魂深处。","url":"https://poets.org/poem/hope-thing-feathers-254"},
+  {"place":"美国","author":"狄金森","title":"我住在可能里","orig":"I dwell in Possibility","original":"I dwell in Possibility\nA fairer house than Prose,","quote":"我住在可能里，\n一座比散文更美的房子。","url":"https://poets.org/poem/i-dwell-possibility-30"},
+  {"place":"美国","author":"狄金森","title":"灵魂挑选自己的伴侣","orig":"The Soul selects her own Society","original":"The Soul selects her own Society —\nThen — shuts the Door —","quote":"灵魂挑选了自己的伴侣，\n随即，关上了门。","url":"https://poets.org/poem/soul-selects-her-own-society-303"},
+  {"place":"美国","author":"惠特曼","title":"晴朗的午夜","orig":"A Clear Midnight","original":"This is thy hour O Soul, thy free flight into the wordless,","quote":"这是你的时辰，灵魂啊，\n你自由飞入无言之境。","url":"https://poets.org/poem/clear-midnight"},
+  {"place":"美国","author":"惠特曼","title":"听博学的天文学家讲课时","orig":"When I Heard the Learn’d Astronomer","original":"In the mystical moist night-air, and from time to time,\nLook’d up in perfect silence at the stars.","quote":"在神秘而潮湿的夜气里，\n我不时抬头，在一片寂静中看星星。","url":"https://poets.org/poem/when-i-heard-learnd-astronomer"},
+  {"place":"美国","author":"惠特曼","title":"一只静默而耐心的蜘蛛","orig":"A Noiseless Patient Spider","original":"It launch'd forth filament, filament, filament, out of itself,","quote":"它从身体里抛出丝线，\n一根，一根，又一根。","url":"https://poets.org/poem/noiseless-patient-spider"},
+  {"place":"美国","author":"惠特曼","title":"致陌生人","orig":"To a Stranger","original":"I have somewhere surely lived a life of joy with you,","quote":"我一定在什么地方，\n和你快活地过了一生。","url":"https://poets.org/poem/stranger"},
+  {"place":"英国","author":"克里斯蒂娜·罗塞蒂","title":"记住我","orig":"Remember","original":"Remember me when I am gone away,\nGone far away into the silent land;","quote":"等我走了，请记住我，\n等我走远，走进那片寂静的国土。","url":"https://poets.org/poem/remember"},
+  {"place":"英国","author":"克里斯蒂娜·罗塞蒂","title":"歌","orig":"Song","original":"When I am dead, my dearest,\nSing no sad songs for me;","quote":"等我死去，亲爱的，\n请别为我唱悲伤的歌。","url":"https://poets.org/poem/song-when-i-am-dead-my-dearest"},
+  {"place":"英国","author":"克里斯蒂娜·罗塞蒂","title":"回声","orig":"Echo","original":"Come to me in the silence of the night;\nCome in the speaking silence of a dream;","quote":"在夜的寂静里来找我，\n在梦中那会说话的寂静里来。","url":"https://poets.org/poem/echo"},
+  {"place":"英国","author":"克里斯蒂娜·罗塞蒂","title":"谁见过风","orig":"Who Has Seen the Wind?","original":"But when the leaves hang trembling,\nThe wind is passing through.","quote":"可是当悬垂的叶子颤抖，\n便有风从其间穿过。","url":"https://poets.org/poem/who-has-seen-wind"},
+  {"place":"英国","author":"济慈","title":"明亮的星","orig":"Bright Star","original":"Bright star! would I were steadfast as thou art—","quote":"明亮的星啊，\n但愿我能像你一样恒久——","url":"https://poets.org/poem/bright-star"},
+  {"place":"英国","author":"济慈","title":"秋颂","orig":"To Autumn","original":"Season of mists and mellow fruitfulness,\nClose bosom-friend of the maturing sun;","quote":"雾与果实醇熟的季节，\n你与渐熟的太阳知心。","url":"https://poets.org/poem/autumn"},
+  {"place":"英国","author":"布莱克","title":"天真的预兆","orig":"Auguries of Innocence","original":"To see a World in a Grain of Sand\nAnd a Heaven in a Wild Flower","quote":"在一粒沙里看见一个世界，\n在一朵野花里看见一座天堂。","url":"https://poets.org/poem/auguries-innocence"},
+  {"place":"英国","author":"布莱克","title":"病玫瑰","orig":"The Sick Rose","original":"O Rose, thou art sick:\nThe invisible worm,\nThat flies in the night","quote":"玫瑰啊，你病了。\n那只看不见的虫，在夜里飞行。","url":"https://poets.org/poem/sick-rose"},
+  {"place":"英国","author":"华兹华斯","title":"我独自漫游，像一朵云","orig":"I Wandered Lonely as a Cloud","original":"They flash upon that inward eye\nWhich is the bliss of solitude,","quote":"它们在我心眼里闪亮，\n那是独处的幸福。","url":"https://poets.org/poem/i-wandered-lonely-cloud"},
+  {"place":"美国","author":"弗罗斯特","title":"雪夜林边小驻","orig":"Stopping by Woods on a Snowy Evening","original":"The woods are lovely, dark and deep.\nBut I have promises to keep,","quote":"树林可爱，幽暗而深邃。\n可我还有约定要守。","url":"https://poets.org/poem/stopping-woods-snowy-evening"},
+  {"place":"美国","author":"弗罗斯特","title":"美好难留","orig":"Nothing Gold Can Stay","original":"Nature’s first green is gold,\nHer hardest hue to hold.","quote":"大自然最初的绿是金色，\n是她最难留住的颜色。","url":"https://poets.org/poem/nothing-gold-can-stay"},
+  {"place":"美国","author":"弗罗斯特","title":"未走的路","orig":"The Road Not Taken","original":"Two roads diverged in a yellow wood,\nAnd sorry I could not travel both","quote":"金黄的树林里分出两条小路，\n遗憾的是，我不能两条都走。","url":"https://poets.org/poem/road-not-taken"},
+  {"place":"美国","author":"蒂斯代尔","title":"将有柔雨","orig":"There Will Come Soft Rains","original":"There will come soft rains and the smell of the ground,\nAnd swallows circling with their shimmering sound;","quote":"会有柔雨，会有泥土的气味，\n会有燕子盘旋，鸣声闪闪。","url":"https://poets.org/poem/there-will-come-soft-rains"},
+  {"place":"美国","author":"蒂斯代尔","title":"交换","orig":"Barter","original":"Life has loveliness to sell,\nMusic like a curve of gold,","quote":"生活在出售美好的事物，\n譬如音乐，像一道金色的弧线。","url":"https://poets.org/poem/barter"},
+  {"place":"美国","author":"米莱","title":"第一枚无花果","orig":"First Fig","original":"My candle burns at both ends;\nIt will not last the night;","quote":"我的蜡烛两头都燃着，\n撑不过这一夜。","url":"https://poets.org/poem/first-fig"},
+  {"place":"美国","author":"米莱","title":"十四行诗·四十三","orig":"What Lips My Lips Have Kissed, and Where, and Why","original":"but the rain\nIs full of ghosts tonight, that tap and sigh\nUpon the glass and listen for reply,","quote":"可今夜雨中满是幽灵，\n它们轻叩玻璃，叹息着，\n侧耳等一个回答。","url":"https://poets.org/poem/what-lips-my-lips-have-kissed-and-where-and-why-sonnet-xliii"},
+  {"place":"美国","author":"爱伦·坡","title":"梦中之梦","orig":"A Dream Within a Dream","original":"Is all that we see or seem\nBut a dream within a dream?","quote":"我们所见的、看似的一切，\n难道都只是梦里的一场梦？","url":"https://poets.org/poem/dream-within-dream"},
+  {"place":"美国","author":"兰斯顿·休斯","title":"梦","orig":"Dreams","original":"Hold fast to dreams\nFor when dreams go\nLife is a barren field Frozen with snow.","quote":"紧紧抓住梦。梦一旦离开，\n生活便是雪里冻硬的荒田。","url":"https://poets.org/poem/dreams"},
+  {"place":"美国","author":"邓巴","title":"我们戴着面具","orig":"We Wear the Mask","original":"We wear the mask that grins and lies,\nIt hides our cheeks and shades our eyes,—","quote":"我们戴着那张咧嘴笑、说着谎的面具，\n它遮住我们的脸颊，掩住眼睛。","url":"https://poets.org/poem/we-wear-mask"},
+  {"place":"英国","author":"莎士比亚","title":"十四行诗·十八","orig":"Sonnet 18","original":"Shall I compare thee to a summer’s day?\nThou art more lovely and more temperate.","quote":"我可否把你比作夏日的一天？\n你比它更可爱，也更温和。","url":"https://poets.org/poem/shall-i-compare-thee-summers-day-sonnet-18"},
+  {"place":"英国","author":"莎士比亚","title":"十四行诗·七十三","orig":"Sonnet 73","original":"When yellow leaves, or none, or few, do hang\nUpon those boughs which shake against the cold,","quote":"黄叶，或许已一片不剩，或许还有几片，\n挂在迎寒颤抖的枝头。","url":"https://poets.org/poem/time-year-thou-mayst-me-behold-sonnet-73"},
+  {"place":"英国","author":"莎士比亚","title":"十四行诗·一一六","orig":"Sonnet 116","original":"O, no! it is an ever-fixed mark,\nThat looks on tempests and is never shaken;","quote":"哦，不！爱是永远矗立的航标，\n它望着风暴，从不动摇。","url":"https://poets.org/poem/let-me-not-marriage-true-minds-sonnet-116"},
+  {"place":"英国","author":"伊丽莎白·勃朗宁","title":"我怎样爱你","orig":"How Do I Love Thee? (Sonnet 43)","original":"How do I love thee? Let me count the ways.","quote":"我怎样爱你？\n让我一一数给你听。","url":"https://poets.org/poem/how-do-i-love-thee-sonnet-43"},
+  {"place":"爱尔兰","author":"王尔德","title":"安魂曲","orig":"Requiescat","original":"Speak gently, she can hear\nThe daisies grow.","quote":"轻声说吧，\n她听得见雏菊生长。","url":"https://poets.org/poem/requiescat-1"},
+  {"place":"中国","author":"徐志摩","title":"沪杭车中","orig":"","quote":"催催催！是车轮还是光阴？\n催老了秋容，催老了人生！","url":"https://zh.wikisource.org/zh-hans/%E6%BB%AC%E6%9D%AD%E8%BB%8A%E4%B8%AD"},
+  {"place":"中国","author":"徐志摩","title":"月下雷峰影片","orig":"","quote":"我送你一个雷峰塔顶，\n明月泻影在眠熟的波心。","url":"https://zh.wikisource.org/zh-hans/%E6%9C%88%E4%B8%8B%E9%9B%B7%E5%B3%B0%E5%BD%B1%E7%89%87"},
+  {"place":"中国","author":"徐志摩","title":"难得","orig":"","quote":"更是难得，无言的相对，\n一双寂寞的灵魂！","url":"https://zh.wikisource.org/zh-hans/%E9%9B%A3%E5%BE%97"},
+  {"place":"中国","author":"徐志摩","title":"沙扬娜拉","orig":"","quote":"最是那一低头的温柔，\n像一朵水莲花不胜凉风的娇羞，","url":"https://zh.wikisource.org/zh-hans/%E6%B2%99%E6%8F%9A%E5%A8%9C%E6%8B%89"},
+  {"place":"中国","author":"徐志摩","title":"雪花的快乐","orig":"","quote":"假如我是一朵雪花，\n翩翩的在半空里潇洒，","url":"https://zh.wikisource.org/zh-hans/%E9%9B%AA%E8%8A%B1%E7%9A%84%E5%BF%AB%E6%A8%82"},
+  {"place":"中国","author":"徐志摩","title":"翡冷翠的一夜","orig":"","quote":"爱，你永远是我头顶的一颗明星：\n要是不幸死了，我就变一个萤火，","url":"https://zh.wikisource.org/zh-hans/%E7%BF%A1%E5%86%B7%E7%BF%A0%E7%9A%84%E4%B8%80%E5%A4%9C"},
+  {"place":"中国","author":"徐志摩","title":"半夜深巷琵琶","orig":"","quote":"又被它从睡梦中惊醒，\n深夜里的琵琶！","url":"https://zh.wikisource.org/zh-hans/%E5%8D%8A%E5%A4%9C%E6%B7%B1%E5%B7%B7%E7%90%B5%E7%90%B6"},
+  {"place":"中国","author":"徐志摩","title":"渺小","orig":"","quote":"阳光描出我的渺小，\n小草在我的脚下。","url":"https://zh.wikisource.org/zh-hans/%E6%B8%BA%E5%B0%8F"},
+  {"place":"中国","author":"徐志摩","title":"再别康桥","orig":"","quote":"满载一船星辉，\n在星辉斑斓里放歌。","url":"https://zh.wikisource.org/zh-hans/%E5%86%8D%E5%88%A5%E5%BA%B7%E6%A9%8B"},
+  {"place":"中国","author":"徐志摩","title":"两个月亮","orig":"","quote":"我望见有两个月亮：\n一般的样，不同的相。","url":"https://zh.wikisource.org/zh-hans/%E5%85%A9%E5%80%8B%E6%9C%88%E4%BA%AE"},
+  {"place":"中国","author":"徐志摩","title":"我不知道风是在那一个方向吹","orig":"","quote":"我是在梦中，\n在梦的轻波里依洄。","url":"https://zh.wikisource.org/zh-hans/%E6%88%91%E4%B8%8D%E7%9F%A5%E9%81%93%E9%A2%A8%E6%98%AF%E5%9C%A8%E9%82%A3%E4%B8%80%E5%80%8B%E6%96%B9%E5%90%91%E5%90%B9"},
+  {"place":"中国","author":"徐志摩","title":"云游","orig":"","quote":"在天的那方或地的那角，\n你的愉快是无拦阻的逍遥。","url":"https://zh.wikisource.org/zh-hans/%E9%9B%B2%E9%81%8A"},
+  {"place":"中国","author":"林徽因","title":"笑","orig":"","quote":"笑的是她的眼睛，口唇，\n和唇边浑圆的漩涡。","url":"https://zh.wikisource.org/zh-hans/%E7%AC%91"},
+  {"place":"中国","author":"林徽因","title":"深夜里听到的乐声","orig":"","quote":"这一定又是你的手指，\n轻弹着，\n在这深夜，稠密的悲思。","url":"https://zh.wikisource.org/zh-hans/%E6%B7%B1%E5%A4%9C%E8%A3%8F%E8%81%BD%E5%88%B0%E7%9A%84%E6%A8%82%E8%81%B2"},
+  {"place":"中国","author":"林徽因","title":"情愿","orig":"","quote":"我情愿化成一片落叶，\n让风吹雨打到处飘零；","url":"https://zh.wikisource.org/zh-hans/%E6%83%85%E9%A1%98"},
+  {"place":"中国","author":"林徽因","title":"仍然","orig":"","quote":"我说花儿，这正是春的捉弄人，\n来偷取人们的痴情！","url":"https://zh.wikisource.org/zh-hans/%E4%BB%8D%E7%84%B6"},
+  {"place":"中国","author":"林徽因","title":"深笑","orig":"","quote":"是谁笑得好花儿开了一朵？\n那样轻盈，不惊起谁。","url":"https://zh.wikisource.org/zh-hans/%E6%B7%B1%E7%AC%91"},
+  {"place":"中国","author":"林徽因","title":"记忆","orig":"","quote":"湖上风吹过，头发乱了，或是\n水面皱起像鱼鳞的锦。","url":"https://zh.wikisource.org/zh-hans/%E8%A8%98%E6%86%B6"},
+  {"place":"中国","author":"林徽因","title":"静坐","orig":"","quote":"冬有冬的来意，\n寒冷像花，——\n花有花香，冬有回忆一把。","url":"https://zh.wikisource.org/zh-hans/%E9%9D%9C%E5%9D%90_(%E6%9E%97%E5%BE%BD%E5%9B%A0)"},
+  {"place":"中国","author":"林徽因","title":"时间","orig":"","quote":"辽远里，剩下灰色的长空一片\n透彻的寂寞，你忍听冷风独语？","url":"https://zh.wikisource.org/zh-hans/%E6%99%82%E9%96%93"},
+  {"place":"中国","author":"林徽因","title":"八月的忧愁","orig":"","quote":"从没有人说过八月什么话，\n夏天过去了，也不到秋天。","url":"https://zh.wikisource.org/zh-hans/%E5%85%AB%E6%9C%88%E7%9A%84%E6%86%82%E6%84%81"},
+  {"place":"中国","author":"林徽因","title":"雨后天","orig":"","quote":"我爱这雨后天，\n这平原的青草一片！","url":"https://zh.wikisource.org/zh-hans/%E9%9B%A8%E5%BE%8C%E5%A4%A9"},
+  {"place":"中国","author":"林徽因","title":"莲灯","orig":"","quote":"荧荧虽则单是那一剪光，\n我也要它骄傲的捧出辉煌。","url":"https://zh.wikisource.org/zh-hans/%E8%93%AE%E7%87%88"},
+  {"place":"中国","author":"林徽因","title":"忆","orig":"","quote":"心在转，你曾说过的\n几句话，白鸽似的盘旋。","url":"https://zh.wikisource.org/zh-hans/%E6%86%B6"},
+  {"place":"中国","author":"林徽因","title":"别丢掉","orig":"","quote":"别丢掉\n这一把过往的热情，","url":"https://zh.wikisource.org/zh-hans/%E5%88%A5%E4%B8%9F%E6%8E%89"},
+  {"place":"中国","author":"林徽因","title":"昼梦","orig":"","quote":"盘盘丝络\n一半失落在梦外。","url":"https://zh.wikisource.org/zh-hans/%E6%99%9D%E5%A4%A2%EF%BC%88%E6%9E%97%E5%BE%BD%E5%9B%A0%EF%BC%89"},
+  {"place":"中国","author":"林徽因","title":"微光","orig":"","quote":"小屋，静守住这微光，\n缺乏着生活上需要的各样。","url":"https://zh.wikisource.org/zh-hans/%E5%BE%AE%E5%85%89"},
+  {"place":"中国","author":"闻一多","title":"也许","orig":"","quote":"也许你真是哭得太累，\n也许，也许你要睡一睡；","url":"https://zh.wikisource.org/zh-hans/%E4%B9%9F%E8%A8%B1"},
+  {"author":"元稹","title":"行宫","quote":"白头宫女在，\n闲坐说玄宗。","url":"https://www.gushiwen.cn/shiwenv_45c396367f59.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"相思","quote":"愿君多采撷，\n此物最相思。","url":"https://www.gushiwen.cn/shiwenv_f324eea45183.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"杂诗三首·其二","quote":"来日绮窗前，\n寒梅著花未？","url":"https://www.gushiwen.cn/shiwenv_8d889937d1fe.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"鹿柴","quote":"返景入深林，\n复照青苔上。","url":"https://www.gushiwen.cn/shiwenv_e9b1a8b4def0.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"竹里馆","quote":"深林人不知，\n明月来相照。","url":"https://www.gushiwen.cn/shiwenv_4809b5e7a16a.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"山中送别","quote":"春草明年绿，\n王孙归不归？","url":"https://www.gushiwen.cn/shiwenv_6368d3d62fcd.aspx","place":"中国","orig":""},
+  {"author":"白居易","title":"问刘十九","quote":"晚来天欲雪，\n能饮一杯无？","url":"https://www.gushiwen.cn/shiwenv_d09fef17613b.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"登乐游原","quote":"夕阳无限好，\n只是近黄昏。","url":"https://www.gushiwen.cn/shiwenv_ee9af27de9f2.aspx","place":"中国","orig":""},
+  {"author":"宋之问","title":"渡汉江","quote":"近乡情更怯，\n不敢问来人。","url":"https://www.gushiwen.cn/shiwenv_4f7e2f94ec4a.aspx","place":"中国","orig":""},
+  {"author":"孟浩然","title":"宿建德江","quote":"野旷天低树，\n江清月近人。","url":"https://www.gushiwen.cn/shiwenv_63d3ff8f6b61.aspx","place":"中国","orig":""},
+  {"author":"柳宗元","title":"江雪","quote":"孤舟蓑笠翁，\n独钓寒江雪。","url":"https://www.gushiwen.cn/shiwenv_58313be2d918.aspx","place":"中国","orig":""},
+  {"author":"韦应物","title":"秋夜寄邱员外","quote":"空山松子落，\n幽人应未眠。","url":"https://www.gushiwen.cn/shiwenv_0f23fdb7b5f9.aspx","place":"中国","orig":""},
+  {"author":"祖咏","title":"终南望余雪","quote":"林表明霁色，\n城中增暮寒。","url":"https://www.gushiwen.cn/shiwenv_038457ce8c4e.aspx","place":"中国","orig":""},
+  {"author":"贾岛","title":"寻隐者不遇","quote":"只在此山中，\n云深不知处。","url":"https://www.gushiwen.cn/shiwenv_40954072f541.aspx","place":"中国","orig":""},
+  {"author":"刘长卿","title":"送灵澈上人","quote":"荷笠带斜阳，\n青山独归远。","url":"https://www.gushiwen.cn/shiwenv_214bea9d63ff.aspx","place":"中国","orig":""},
+  {"author":"王昌龄","title":"闺怨","quote":"忽见陌头杨柳色，\n悔教夫婿觅封侯。","url":"https://www.gushiwen.cn/shiwenv_bea0a298570b.aspx","place":"中国","orig":""},
+  {"author":"岑参","title":"逢入京使","quote":"马上相逢无纸笔，\n凭君传语报平安。","url":"https://www.gushiwen.cn/shiwenv_10d21c96ba71.aspx","place":"中国","orig":""},
+  {"author":"李白","title":"黄鹤楼送孟浩然之广陵","quote":"孤帆远影碧空尽，\n唯见长江天际流。","url":"https://www.gushiwen.cn/shiwenv_d3f231047aef.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"嫦娥","quote":"云母屏风烛影深，\n长河渐落晓星沉。","url":"https://www.gushiwen.cn/shiwenv_caef25db347c.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"寄令狐郎中","quote":"嵩云秦树久离居，\n双鲤迢迢一纸书。","url":"https://www.gushiwen.cn/shiwenv_4107b7fe1053.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"江南逢李龟年","quote":"正是江南好风景，\n落花时节又逢君。","url":"https://www.gushiwen.cn/shiwenv_514b8bc0ee4f.aspx","place":"中国","orig":""},
+  {"author":"杜牧","title":"赠别二首·其二","quote":"蜡烛有心还惜别，\n替人垂泪到天明。","url":"https://www.gushiwen.cn/shiwenv_b4fbe7244670.aspx","place":"中国","orig":""},
+  {"author":"杜牧","title":"寄扬州韩绰判官","quote":"二十四桥明月夜，\n玉人何处教吹箫？","url":"https://www.gushiwen.cn/shiwenv_24dacc9084c8.aspx","place":"中国","orig":""},
+  {"author":"杜牧","title":"遣怀","quote":"十年一觉扬州梦，\n赢得青楼薄幸名。","url":"https://www.gushiwen.cn/shiwenv_42e12feb4ebb.aspx","place":"中国","orig":""},
+  {"author":"杜牧","title":"秋夕","quote":"天阶夜色凉如水，\n卧看牵牛织女星。","url":"https://www.gushiwen.cn/shiwenv_bbe4155bdc90.aspx","place":"中国","orig":""},
+  {"author":"韦庄","title":"台城","quote":"无情最是台城柳，\n依旧烟笼十里堤。","url":"https://www.gushiwen.cn/shiwenv_c9b69ba048ed.aspx","place":"中国","orig":""},
+  {"author":"韦应物","title":"滁州西涧","quote":"春潮带雨晚来急，\n野渡无人舟自横。","url":"https://www.gushiwen.cn/shiwenv_f6bd6356c843.aspx","place":"中国","orig":""},
+  {"author":"张泌","title":"寄人","quote":"多情只有春庭月，\n犹为离人照落花。","url":"https://www.gushiwen.cn/shiwenv_eb3a53d949c4.aspx","place":"中国","orig":""},
+  {"author":"张祜","title":"题金陵渡","quote":"潮落夜江斜月里，\n两三星火是瓜洲。","url":"https://www.gushiwen.cn/shiwenv_0bd46ccf1b16.aspx","place":"中国","orig":""},
+  {"author":"张继","title":"枫桥夜泊","quote":"姑苏城外寒山寺，\n夜半钟声到客船。","url":"https://www.gushiwen.cn/shiwenv_6fb73f607ad3.aspx","place":"中国","orig":""},
+  {"author":"贺知章","title":"回乡偶书","quote":"儿童相见不相识，\n笑问客从何处来。","url":"https://www.gushiwen.cn/shiwenv_f459f8ed8d23.aspx","place":"中国","orig":""},
+  {"author":"刘方平","title":"月夜","quote":"今夜偏知春气暖，\n虫声新透绿窗纱。","url":"https://www.gushiwen.cn/shiwenv_cb396f21ec13.aspx","place":"中国","orig":""},
+  {"author":"刘禹锡","title":"乌衣巷","quote":"旧时王谢堂前燕，\n飞入寻常百姓家。","url":"https://www.gushiwen.cn/shiwenv_8b671db8c10d.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"终南别业","quote":"行到水穷处，\n坐看云起时。","url":"https://www.gushiwen.cn/shiwenv_cd7027786b98.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"酬张少府","quote":"松风吹解带，\n山月照弹琴。","url":"https://www.gushiwen.cn/shiwenv_aedaa001525c.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"山居秋暝","quote":"空山新雨后，\n天气晚来秋。","url":"https://www.gushiwen.cn/shiwenv_44ba4afb80db.aspx","place":"中国","orig":""},
+  {"author":"王湾","title":"次北固山下","quote":"海日生残夜，\n江春入旧年。","url":"https://www.gushiwen.cn/shiwenv_720b46d38537.aspx","place":"中国","orig":""},
+  {"author":"司空曙","title":"云阳馆与韩绅宿别","quote":"乍见翻疑梦，\n相悲各问年。","url":"https://www.gushiwen.cn/shiwenv_ee15f96f22e5.aspx","place":"中国","orig":""},
+  {"author":"李白","title":"送友人","quote":"浮云游子意，\n落日故人情。","url":"https://www.gushiwen.cn/shiwenv_c348339f28fd.aspx","place":"中国","orig":""},
+  {"author":"李益","title":"喜见外弟又言别","quote":"问姓惊初见，\n称名忆旧容。","url":"https://www.gushiwen.cn/shiwenv_97ae866bedf5.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"旅夜书怀","quote":"星垂平野阔，\n月涌大江流。","url":"https://www.gushiwen.cn/shiwenv_30bf1f03b349.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"月夜忆舍弟","quote":"露从今夜白，\n月是故乡明。","url":"https://www.gushiwen.cn/shiwenv_ad6f7cfa10c2.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"天末怀李白","quote":"凉风起天末，\n君子意如何。","url":"https://www.gushiwen.cn/shiwenv_38418ed36981.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"月夜","quote":"香雾云鬟湿，\n清辉玉臂寒。","url":"https://www.gushiwen.cn/shiwenv_1e8a3b873f28.aspx","place":"中国","orig":""},
+  {"author":"杜牧","title":"旅宿","quote":"寒灯思旧事，\n断雁警愁眠。","url":"https://www.gushiwen.cn/shiwenv_0cf45663f32a.aspx","place":"中国","orig":""},
+  {"author":"孟浩然","title":"过故人庄","quote":"待到重阳日，\n还来就菊花。","url":"https://www.gushiwen.cn/shiwenv_4a0d548bebb3.aspx","place":"中国","orig":""},
+  {"author":"韦应物","title":"淮上喜会梁州故人","quote":"浮云一别后，\n流水十年间。","url":"https://www.gushiwen.cn/shiwenv_43e1c0daacca.aspx","place":"中国","orig":""},
+  {"author":"马戴","title":"灞上秋居","quote":"落叶他乡树，\n寒灯独夜人。","url":"https://www.gushiwen.cn/shiwenv_5d0d8b3c1111.aspx","place":"中国","orig":""},
+  {"author":"张九龄","title":"望月怀远","quote":"灭烛怜光满，\n披衣觉露滋。","url":"https://www.gushiwen.cn/shiwenv_7cc200edc65e.aspx","place":"中国","orig":""},
+  {"author":"卢纶","title":"李端公","quote":"路出寒云外，\n人归暮雪时。","url":"https://www.gushiwen.cn/shiwenv_fdae6ac54db6.aspx","place":"中国","orig":""},
+  {"author":"元稹","title":"遣悲怀三首·其二","quote":"衣裳已施行看尽，\n针线犹存未忍开。","url":"https://www.gushiwen.cn/shiwenv_8d7eab9265d3.aspx","place":"中国","orig":""},
+  {"author":"元稹","title":"遣悲怀三首·其三","quote":"惟将终夜长开眼，\n报答平生未展眉。","url":"https://www.gushiwen.cn/shiwenv_fe89b7670e0a.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"积雨辋川庄作","quote":"漠漠水田飞白鹭，\n阴阴夏木啭黄鹂。","url":"https://www.gushiwen.cn/shiwenv_61ac7e419655.aspx","place":"中国","orig":""},
+  {"author":"白居易","title":"望月有感","quote":"共看明月应垂泪，\n一夜乡心五处同。","url":"https://www.gushiwen.cn/shiwenv_5dfc1bd59fed.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"无题·相见时难别亦难","quote":"相见时难别亦难，\n东风无力百花残。","url":"https://www.gushiwen.cn/shiwenv_1a4c484f9364.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"无题·来是空言去绝踪","quote":"梦为远别啼难唤，\n书被催成墨未浓。","url":"https://www.gushiwen.cn/shiwenv_f3143cabad12.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"无题二首·其一","quote":"昨夜星辰昨夜风，\n画楼西畔桂堂东。","url":"https://www.gushiwen.cn/shiwenv_05c6c4ccf634.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"春雨","quote":"红楼隔雨相望冷，\n珠箔飘灯独自归。","url":"https://www.gushiwen.cn/shiwenv_9ae72ef063c3.aspx","place":"中国","orig":""},
+  {"author":"李商隐","title":"锦瑟","quote":"此情可待成追忆，\n只是当时已惘然。","url":"https://www.gushiwen.cn/shiwenv_1921957e6e83.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"登高","quote":"无边落木萧萧下，\n不尽长江滚滚来。","url":"https://www.gushiwen.cn/shiwenv_eeb217f8cb2d.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"客至","quote":"花径不曾缘客扫，\n蓬门今始为君开。","url":"https://www.gushiwen.cn/shiwenv_2dfd92e6cd5b.aspx","place":"中国","orig":""},
+  {"author":"韦应物","title":"寄李儋元锡","quote":"去年花里逢君别，\n今日花开又一年。","url":"https://www.gushiwen.cn/shiwenv_98475ddd5a1a.aspx","place":"中国","orig":""},
+  {"author":"崔颢","title":"黄鹤楼","quote":"黄鹤一去不复返，\n白云千载空悠悠。","url":"https://www.gushiwen.cn/shiwenv_b0d3f72465ef.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"送别","quote":"但去莫复问，\n白云无尽时。","url":"https://www.gushiwen.cn/shiwenv_dc090c40cab3.aspx","place":"中国","orig":""},
+  {"author":"李白","title":"月下独酌·其一","quote":"举杯邀明月，\n对影成三人。","url":"https://www.gushiwen.cn/shiwenv_3185407c5519.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"梦李白二首·其一","quote":"故人入我梦，\n明我长相忆。","url":"https://www.gushiwen.cn/shiwenv_46c874845670.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"梦李白二首·其二","quote":"三夜频梦君，\n情亲见君意。","url":"https://www.gushiwen.cn/shiwenv_12c487f7a589.aspx","place":"中国","orig":""},
+  {"author":"杜甫","title":"赠卫八处士","quote":"今夕复何夕，\n共此灯烛光。","url":"https://www.gushiwen.cn/shiwenv_9670cc44eef4.aspx","place":"中国","orig":""},
+  {"author":"孟浩然","title":"夏日南亭怀辛大","quote":"荷风送香气，\n竹露滴清响。","url":"https://www.gushiwen.cn/shiwenv_9306064f2630.aspx","place":"中国","orig":""},
+  {"author":"韦应物","title":"寄全椒山中道士","quote":"欲持一瓢酒，\n远慰风雨夕。","url":"https://www.gushiwen.cn/shiwenv_bde0a1fcff27.aspx","place":"中国","orig":""},
+  {"author":"白居易","title":"长恨歌","quote":"行宫见月伤心色，\n夜雨闻铃肠断声。","url":"https://www.gushiwen.cn/shiwenv_09d31b73b44d.aspx","place":"中国","orig":""},
+  {"author":"白居易","title":"琵琶行","quote":"去来江口守空船，\n绕船月明江水寒。","url":"https://www.gushiwen.cn/shiwenv_0581b0ba8bb4.aspx","place":"中国","orig":""},
+  {"author":"岑参","title":"白雪歌送武判官归京","quote":"山回路转不见君，\n雪上空留马行处。","url":"https://www.gushiwen.cn/shiwenv_444df93c9bdf.aspx","place":"中国","orig":""},
+  {"author":"柳宗元","title":"渔翁","quote":"烟销日出不见人，\n欸乃一声山水绿。","url":"https://www.gushiwen.cn/shiwenv_3aba195e605d.aspx","place":"中国","orig":""},
+  {"author":"王维","title":"送元二使安西","quote":"渭城朝雨浥轻尘，\n客舍青青柳色新。","url":"https://www.gushiwen.cn/shiwenv_12a2295aa76b.aspx","place":"中国","orig":""},
+  {"author":"李白","title":"长干行·其一","quote":"郎骑竹马来，\n绕床弄青梅。","url":"https://www.gushiwen.cn/shiwenv_2d0368e3fb76.aspx","place":"中国","orig":""},
+  {"author":"李白","title":"子夜吴歌·秋歌","quote":"长安一片月，\n万户捣衣声。","url":"https://www.gushiwen.cn/shiwenv_ed5d95fe49c7.aspx","place":"中国","orig":""},
+  {"author":"李益","title":"江南曲","quote":"早知潮有信，\n嫁与弄潮儿。","url":"https://www.gushiwen.cn/shiwenv_01536e4b8dfb.aspx","place":"中国","orig":""},
+  {"author":"崔颢","title":"长干曲四首·其一","quote":"停船暂借问，\n或恐是同乡。","url":"https://www.gushiwen.cn/shiwenv_e2464f9806b5.aspx","place":"中国","orig":""},
+  {"author":"李白","title":"三五七言","quote":"相思相见知何日？\n此时此夜难为情！","url":"https://www.gushiwen.cn/shiwenv_169ff9fbafcb.aspx","place":"中国","orig":""},
+  {"author":"张志和","title":"渔歌子·西塞山前白鹭飞","quote":"青箬笠，绿蓑衣，\n斜风细雨不须归。","url":"https://www.gushiwen.cn/shiwenv_ee72baa043c8.aspx","place":"中国","orig":""},
+  {"author":"白居易","title":"长相思·汴水流","quote":"思悠悠，恨悠悠，\n恨到归时方始休。","url":"https://www.gushiwen.cn/shiwenv_10ff29925d73.aspx","place":"中国","orig":""},
+  {"author":"白居易","title":"花非花","quote":"来如春梦几多时？\n去似朝云无觅处。","url":"https://www.gushiwen.cn/shiwenv_4ee40a0c2d3d.aspx","place":"中国","orig":""},
+  {"author":"白居易","title":"浪淘沙·借问江潮与海水","quote":"相恨不如潮有信，\n相思始觉海非深。","url":"https://www.gushiwen.cn/shiwenv_139c20ac3fb8.aspx","place":"中国","orig":""},
+  {"author":"皇甫松","title":"梦江南·兰烬落","quote":"闲梦江南梅熟日，\n夜船吹笛雨萧萧。","url":"https://www.gushiwen.cn/shiwenv_6ab7448b812a.aspx","place":"中国","orig":""},
+  {"author":"温庭筠","title":"望江南·梳洗罢","quote":"过尽千帆皆不是，\n斜晖脉脉水悠悠。","url":"https://www.gushiwen.cn/shiwenv_6e0fcfd7a813.aspx","place":"中国","orig":""},
+  {"author":"温庭筠","title":"菩萨蛮·小山重叠金明灭","quote":"照花前后镜，\n花面交相映。","url":"https://www.gushiwen.cn/shiwenv_91843a09f605.aspx","place":"中国","orig":""},
+  {"author":"韦庄","title":"菩萨蛮·红楼别夜堪惆怅","quote":"残月出门时，\n美人和泪辞。","url":"https://www.gushiwen.cn/shiwenv_bfdc62faea89.aspx","place":"中国","orig":""},
+  {"author":"韦庄","title":"菩萨蛮·人人尽说江南好","quote":"春水碧于天，\n画船听雨眠。","url":"https://www.gushiwen.cn/shiwenv_74ecdd7f533b.aspx","place":"中国","orig":""},
+  {"author":"韦庄","title":"女冠子·四月十七","quote":"除却天边月，\n没人知。","url":"https://www.gushiwen.cn/shiwenv_c5239fb584d8.aspx","place":"中国","orig":""},
+  {"author":"韦庄","title":"女冠子·昨夜夜半","quote":"昨夜夜半，\n枕上分明梦见，语多时。","url":"https://www.gushiwen.cn/shiwenv_601258557784.aspx","place":"中国","orig":""},
+  {"author":"韦庄","title":"思帝乡·春日游","quote":"陌上谁家年少，\n足风流。","url":"https://www.gushiwen.cn/shiwenv_06b7f46f1f4d.aspx","place":"中国","orig":""},
+  {"author":"冯延巳","title":"谒金门·风乍起","quote":"风乍起，\n吹皱一池春水。","url":"https://www.gushiwen.cn/shiwenv_b4afebbe4c4c.aspx","place":"中国","orig":""},
+  {"author":"冯延巳","title":"清平乐·雨晴烟晚","quote":"砌下落花风起，\n罗衣特地春寒。","url":"https://www.gushiwen.cn/shiwenv_061e048de1cd.aspx","place":"中国","orig":""},
+  {"author":"冯延巳","title":"长命女·春日宴","quote":"三愿如同梁上燕，\n岁岁长相见。","url":"https://www.gushiwen.cn/shiwenv_f4af51f1f7ef.aspx","place":"中国","orig":""},
+  {"author":"李璟","title":"摊破浣溪沙·手卷真珠上玉钩","quote":"青鸟不传云外信，\n丁香空结雨中愁。","url":"https://www.gushiwen.cn/shiwenv_86776be674db.aspx","place":"中国","orig":""},
+  {"author":"李煜","title":"虞美人·春花秋月何时了","quote":"雕栏玉砌应犹在，\n只是朱颜改。","url":"https://www.gushiwen.cn/shiwenv_3574610d74e0.aspx","place":"中国","orig":""},
+  {"author":"李煜","title":"相见欢·无言独上西楼","quote":"剪不断，理还乱，\n是离愁。","url":"https://www.gushiwen.cn/shiwenv_804144e6b0dd.aspx","place":"中国","orig":""},
+  {"author":"李煜","title":"相见欢·林花谢了春红","quote":"林花谢了春红，\n太匆匆。","url":"https://www.gushiwen.cn/shiwenv_2dcf6f7cfbbc.aspx","place":"中国","orig":""},
+  {"author":"李煜","title":"浪淘沙令·帘外雨潺潺","quote":"梦里不知身是客，\n一晌贪欢。","url":"https://www.gushiwen.cn/shiwenv_07be0fb0e7a4.aspx","place":"中国","orig":""},
+  {"author":"李煜","title":"清平乐·别来春半","quote":"砌下落梅如雪乱，\n拂了一身还满。","url":"https://www.gushiwen.cn/shiwenv_825b9a76cf06.aspx","place":"中国","orig":""},
+  {"author":"林逋","title":"长相思·吴山青","quote":"君泪盈，妾泪盈，\n罗带同心结未成，江边潮已平。","url":"https://www.gushiwen.cn/shiwenv_f2da3d53a0ea.aspx","place":"中国","orig":""},
+  {"author":"范仲淹","title":"苏幕遮·怀旧","quote":"明月楼高休独倚，\n酒入愁肠，化作相思泪。","url":"https://www.gushiwen.cn/shiwenv_0bfac067dd8e.aspx","place":"中国","orig":""},
+  {"author":"柳永","title":"蝶恋花·伫倚危楼风细细","quote":"衣带渐宽终不悔，\n为伊消得人憔悴。","url":"https://www.gushiwen.cn/shiwenv_3264b4f8f750.aspx","place":"中国","orig":""},
+  {"author":"柳永","title":"雨霖铃·寒蝉凄切","quote":"今宵酒醒何处？\n杨柳岸，晓风残月。","url":"https://www.gushiwen.cn/shiwenv_4d795944b856.aspx","place":"中国","orig":""},
+  {"author":"柳永","title":"八声甘州·对潇潇暮雨洒江天","quote":"唯有长江水，\n无语东流。","url":"https://www.gushiwen.cn/shiwenv_b087946a7ba7.aspx","place":"中国","orig":""},
+  {"author":"张先","title":"天仙子·水调数声持酒听","quote":"沙上并禽池上暝，\n云破月来花弄影。","url":"https://www.gushiwen.cn/shiwenv_16f02efc5087.aspx","place":"中国","orig":""},
+  {"author":"晏殊","title":"浣溪沙·一曲新词酒一杯","quote":"无可奈何花落去，\n似曾相识燕归来。","url":"https://www.gushiwen.cn/shiwenv_eda29e11ff49.aspx","place":"中国","orig":""},
+  {"author":"晏殊","title":"浣溪沙·一向年光有限身","quote":"落花风雨更伤春，\n不如怜取眼前人。","url":"https://www.gushiwen.cn/shiwenv_dccceec50326.aspx","place":"中国","orig":""},
+  {"author":"晏殊","title":"清平乐·红笺小字","quote":"鸿雁在云鱼在水，\n惆怅此情难寄。","url":"https://www.gushiwen.cn/shiwenv_4ad35453c395.aspx","place":"中国","orig":""},
+  {"author":"晏殊","title":"蝶恋花·槛菊愁烟兰泣露","quote":"昨夜西风凋碧树，\n独上高楼，望尽天涯路。","url":"https://www.gushiwen.cn/shiwenv_902b7c60788a.aspx","place":"中国","orig":""},
+  {"author":"宋祁","title":"玉楼春·春景","quote":"为君持酒劝斜阳，\n且向花间留晚照。","url":"https://www.gushiwen.cn/shiwenv_6e5fbd00cfc1.aspx","place":"中国","orig":""},
+  {"author":"欧阳修","title":"踏莎行·离别","quote":"平芜尽处是春山，\n行人更在春山外。","url":"https://www.gushiwen.cn/shiwenv_a6ac390bd248.aspx","place":"中国","orig":""},
+  {"author":"欧阳修","title":"浪淘沙·把酒祝东风","quote":"今年花胜去年红。\n可惜明年花更好，知与谁同？","url":"https://www.gushiwen.cn/shiwenv_3f09584ea709.aspx","place":"中国","orig":""},
+  {"author":"王观","title":"卜算子·送鲍浩然之浙东","quote":"水是眼波横，\n山是眉峰聚。","url":"https://www.gushiwen.cn/shiwenv_ee1bd6238d4a.aspx","place":"中国","orig":""},
+  {"author":"晏几道","title":"临江仙·梦后楼台高锁","quote":"落花人独立，\n微雨燕双飞。","url":"https://www.gushiwen.cn/shiwenv_47c89d71e6be.aspx","place":"中国","orig":""},
+  {"author":"晏几道","title":"清平乐·留人不住","quote":"渡头杨柳青青，\n枝枝叶叶离情。","url":"https://www.gushiwen.cn/shiwenv_b1092a25a924.aspx","place":"中国","orig":""},
+  {"author":"晏几道","title":"鹧鸪天·佳会","quote":"今宵剩把银釭照，\n犹恐相逢是梦中。","url":"https://www.gushiwen.cn/shiwenv_7563acbe99e7.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"水龙吟·次韵章质夫杨花词","quote":"细看来、不是杨花，\n点点是离人泪。","url":"https://www.gushiwen.cn/shiwenv_61aafc0a47a9.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"水调歌头·明月几时有","quote":"但愿人长久，\n千里共婵娟。","url":"https://www.gushiwen.cn/shiwenv_632c5beb84eb.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"西江月·中秋和子由","quote":"世事一场大梦，\n人生几度秋凉？","url":"https://www.gushiwen.cn/shiwenv_4d2028af6aed.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"临江仙·夜归临皋","quote":"小舟从此逝，\n江海寄余生。","url":"https://www.gushiwen.cn/shiwenv_334152b6ba49.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"定风波·莫听穿林打叶声","quote":"回首向来萧瑟处，归去，\n也无风雨也无晴。","url":"https://www.gushiwen.cn/shiwenv_6b30455fdd3c.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"卜算子·黄州定慧院寓居作","quote":"拣尽寒枝不肯栖，\n寂寞沙洲冷。","url":"https://www.gushiwen.cn/shiwenv_c1a07129a6d3.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"江城子·乙卯正月二十日夜记梦","quote":"夜来幽梦忽还乡，\n小轩窗，正梳妆。","url":"https://www.gushiwen.cn/shiwenv_567fcf6ffefb.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"蝶恋花·春景","quote":"枝上柳绵吹又少。\n天涯何处无芳草。","url":"https://www.gushiwen.cn/shiwenv_69a11cbab0b4.aspx","place":"中国","orig":""},
+  {"author":"李之仪","title":"卜算子·我住长江头","quote":"日日思君不见君，\n共饮长江水。","url":"https://www.gushiwen.cn/shiwenv_d096804a25ff.aspx","place":"中国","orig":""},
+  {"author":"黄庭坚","title":"清平乐·春归何处","quote":"春无踪迹谁知？\n除非问取黄鹂。","url":"https://www.gushiwen.cn/shiwenv_315cf2d8892b.aspx","place":"中国","orig":""},
+  {"author":"秦观","title":"八六子·倚危亭","quote":"夜月一帘幽梦，\n春风十里柔情。","url":"https://www.gushiwen.cn/shiwenv_225cb1230cb7.aspx","place":"中国","orig":""},
+  {"author":"秦观","title":"江城子·西城杨柳弄春柔","quote":"便作春江都是泪，\n流不尽，许多愁。","url":"https://www.gushiwen.cn/shiwenv_cf1f67cae9d7.aspx","place":"中国","orig":""},
+  {"author":"秦观","title":"鹊桥仙·纤云弄巧","quote":"柔情似水，佳期如梦，\n忍顾鹊桥归路！","url":"https://www.gushiwen.cn/shiwenv_e83cadaaf394.aspx","place":"中国","orig":""},
+  {"author":"秦观","title":"踏莎行·郴州旅舍","quote":"郴江幸自绕郴山，\n为谁流下潇湘去。","url":"https://www.gushiwen.cn/shiwenv_e4e857b69f7b.aspx","place":"中国","orig":""},
+  {"author":"秦观","title":"浣溪沙·漠漠轻寒上小楼","quote":"自在飞花轻似梦，\n无边丝雨细如愁。","url":"https://www.gushiwen.cn/shiwenv_8cd9a96daaa4.aspx","place":"中国","orig":""},
+  {"author":"贺铸","title":"鹧鸪天·重过阊门万事非","quote":"空床卧听南窗雨，\n谁复挑灯夜补衣。","url":"https://www.gushiwen.cn/shiwenv_5b5e301c1b9b.aspx","place":"中国","orig":""},
+  {"author":"贺铸","title":"青玉案·凌波不过横塘路","quote":"一川烟草，满城风絮，\n梅子黄时雨。","url":"https://www.gushiwen.cn/shiwenv_9da2f1321a19.aspx","place":"中国","orig":""},
+  {"author":"周邦彦","title":"苏幕遮·燎沉香","quote":"小楫轻舟，\n梦入芙蓉浦。","url":"https://www.gushiwen.cn/shiwenv_faf9dc70bff2.aspx","place":"中国","orig":""},
+  {"author":"周邦彦","title":"少年游·并刀如水","quote":"马滑霜浓，不如休去，\n直是少人行！","url":"https://www.gushiwen.cn/shiwenv_2738530cf5cf.aspx","place":"中国","orig":""},
+  {"author":"周邦彦","title":"蝶恋花·秋思","quote":"楼上阑干横斗柄，\n露寒人远鸡相应。","url":"https://www.gushiwen.cn/shiwenv_d25b6a65d197.aspx","place":"中国","orig":""},
+  {"author":"朱敦儒","title":"鹧鸪天·西都作","quote":"玉楼金阙慵归去，\n且插梅花醉洛阳。","url":"https://www.gushiwen.cn/shiwenv_bf60e3183d5b.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"一剪梅·红藕香残玉簟秋","quote":"云中谁寄锦书来？\n雁字回时，月满西楼。","url":"https://www.gushiwen.cn/shiwenv_b7f6fef5bb0b.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"如梦令·常记溪亭日暮","quote":"兴尽晚回舟，\n误入藕花深处。","url":"https://www.gushiwen.cn/shiwenv_3e33bfbb8f79.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"如梦令·昨夜雨疏风骤","quote":"知否，知否？\n应是绿肥红瘦。","url":"https://www.gushiwen.cn/shiwenv_3ffd5d0653a9.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"清平乐·年年雪里","quote":"年年雪里，\n常插梅花醉。","url":"https://www.gushiwen.cn/shiwenv_8482e9aeff67.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"醉花阴·薄雾浓云愁永昼","quote":"莫道不销魂，帘卷西风，\n人比黄花瘦。","url":"https://www.gushiwen.cn/shiwenv_324219410b89.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"武陵春·春晚","quote":"物是人非事事休，\n欲语泪先流。","url":"https://www.gushiwen.cn/shiwenv_cd236de1e210.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"点绛唇·蹴罢秋千","quote":"和羞走，倚门回首，\n却把青梅嗅。","url":"https://www.gushiwen.cn/shiwenv_633fa0fc3e8e.aspx","place":"中国","orig":""},
+  {"author":"李清照","title":"声声慢·寻寻觅觅","quote":"梧桐更兼细雨，\n到黄昏、点点滴滴。","url":"https://www.gushiwen.cn/shiwenv_f82821b9d569.aspx","place":"中国","orig":""},
+  {"author":"吕本中","title":"采桑子·别情","quote":"南北东西，南北东西，\n只有相随无别离。","url":"https://www.gushiwen.cn/shiwenv_97cbaf7a1964.aspx","place":"中国","orig":""},
+  {"author":"岳飞","title":"小重山·昨夜寒蛩不住鸣","quote":"欲将心事付瑶琴。\n知音少，弦断有谁听？","url":"https://www.gushiwen.cn/shiwenv_6c70f0fd42f9.aspx","place":"中国","orig":""},
+  {"author":"陆游","title":"钗头凤·红酥手","quote":"春如旧，人空瘦，\n泪痕红浥鲛绡透。","url":"https://www.gushiwen.cn/shiwenv_d5ac0bd52789.aspx","place":"中国","orig":""},
+  {"author":"陆游","title":"卜算子·咏梅","quote":"零落成泥碾作尘，\n只有香如故。","url":"https://www.gushiwen.cn/shiwenv_2523dc7baa84.aspx","place":"中国","orig":""},
+  {"author":"严蕊","title":"卜算子·不是爱风尘","quote":"不是爱风尘，\n似被前缘误。","url":"https://www.gushiwen.cn/shiwenv_b568dc26cdc9.aspx","place":"中国","orig":""},
+  {"author":"辛弃疾","title":"青玉案·元夕","quote":"众里寻他千百度。\n蓦然回首，那人却在，灯火阑珊处。","url":"https://www.gushiwen.cn/shiwenv_51aa3a553057.aspx","place":"中国","orig":""},
+  {"author":"辛弃疾","title":"清平乐·村居","quote":"最喜小儿亡赖，\n溪头卧剥莲蓬。","url":"https://www.gushiwen.cn/shiwenv_03e80e28a0c2.aspx","place":"中国","orig":""},
+  {"author":"辛弃疾","title":"清平乐·独宿博山王氏庵","quote":"布被秋宵梦觉，\n眼前万里江山。","url":"https://www.gushiwen.cn/shiwenv_a13c998a2fce.aspx","place":"中国","orig":""},
+  {"author":"辛弃疾","title":"西江月·夜行黄沙道中","quote":"明月别枝惊鹊，\n清风半夜鸣蝉。","url":"https://www.gushiwen.cn/shiwenv_f090d65212f4.aspx","place":"中国","orig":""},
+  {"author":"辛弃疾","title":"贺新郎·甚矣吾衰矣","quote":"我见青山多妩媚，\n料青山见我应如是。","url":"https://www.gushiwen.cn/shiwenv_098e88b62d38.aspx","place":"中国","orig":""},
+  {"author":"辛弃疾","title":"丑奴儿·书博山道中壁","quote":"欲说还休。欲说还休，\n却道“天凉好个秋”！","url":"https://www.gushiwen.cn/shiwenv_2ee36eb2ccf7.aspx","place":"中国","orig":""},
+  {"author":"刘过","title":"唐多令·芦叶满汀洲","quote":"欲买桂花同载酒，\n终不似，少年游。","url":"https://www.gushiwen.cn/shiwenv_79730f08af17.aspx","place":"中国","orig":""},
+  {"author":"姜夔","title":"点绛唇·丁未冬过吴松作","quote":"数峰清苦。\n商略黄昏雨。","url":"https://www.gushiwen.cn/shiwenv_c0fd34be98b7.aspx","place":"中国","orig":""},
+  {"author":"姜夔","title":"扬州慢·淮左名都","quote":"二十四桥仍在，\n波心荡，冷月无声。","url":"https://www.gushiwen.cn/shiwenv_a8062138a414.aspx","place":"中国","orig":""},
+  {"author":"姜夔","title":"暗香·旧时月色","quote":"旧时月色，算几番照我，\n梅边吹笛？","url":"https://www.gushiwen.cn/shiwenv_167bcafbfe95.aspx","place":"中国","orig":""},
+  {"author":"蒋捷","title":"一剪梅·舟过吴江","quote":"流光容易把人抛，\n红了樱桃，绿了芭蕉。","url":"https://www.gushiwen.cn/shiwenv_382552f8064a.aspx","place":"中国","orig":""},
+  {"author":"蒋捷","title":"虞美人·听雨","quote":"而今听雨僧庐下，\n鬓已星星也。","url":"https://www.gushiwen.cn/shiwenv_10a63215ee69.aspx","place":"中国","orig":""},
+  {"author":"吴文英","title":"风入松·听风听雨过清明","quote":"黄蜂频扑秋千索，\n有当时、纤手香凝。","url":"https://www.gushiwen.cn/shiwenv_2e5a54cebbd6.aspx","place":"中国","orig":""},
+  {"author":"吴文英","title":"唐多令·惜别","quote":"何处合成愁。\n离人心上秋。","url":"https://www.gushiwen.cn/shiwenv_d06ebeb22bd3.aspx","place":"中国","orig":""},
+  {"author":"诗经","title":"木瓜","quote":"投我以木瓜，\n报之以琼琚。","url":"https://www.gushiwen.cn/shiwenv_478043ea449a.aspx","place":"中国","orig":""},
+  {"author":"诗经","title":"蒹葭","quote":"蒹葭苍苍，白露为霜。\n所谓伊人，在水一方。","url":"https://www.gushiwen.cn/shiwenv_15cd220102d6.aspx","place":"中国","orig":""},
+  {"author":"诗经","title":"采薇","quote":"昔我往矣，杨柳依依。\n今我来思，雨雪霏霏。","url":"https://www.gushiwen.cn/shiwenv_1fecfb7d6ac8.aspx","place":"中国","orig":""},
+  {"author":"刘彻","title":"秋风辞","quote":"秋风起兮白云飞，\n草木黄落兮雁南归。","url":"https://www.gushiwen.cn/shiwenv_515f5c1f245b.aspx","place":"中国","orig":""},
+  {"author":"佚名","title":"上邪","quote":"我欲与君相知，\n长命无绝衰。","url":"https://www.gushiwen.cn/shiwenv_4ef2774ed20a.aspx","place":"中国","orig":""},
+  {"author":"佚名","title":"明月何皎皎","quote":"明月何皎皎，\n照我罗床帏。","url":"https://www.gushiwen.cn/shiwenv_a7e1ebce8d01.aspx","place":"中国","orig":""},
+  {"author":"佚名","title":"行行重行行","quote":"相去万余里，\n各在天一涯。","url":"https://www.gushiwen.cn/shiwenv_cfa983aabd96.aspx","place":"中国","orig":""},
+  {"author":"佚名","title":"涉江采芙蓉","quote":"涉江采芙蓉，\n兰泽多芳草。","url":"https://www.gushiwen.cn/shiwenv_c72d94b49cc6.aspx","place":"中国","orig":""},
+  {"author":"佚名","title":"迢迢牵牛星","quote":"盈盈一水间，\n脉脉不得语。","url":"https://www.gushiwen.cn/shiwenv_7f09a756c9c0.aspx","place":"中国","orig":""},
+  {"author":"徐干","title":"室思","quote":"端坐而无为，\n仿佛君容光。","url":"https://www.gushiwen.cn/shiwenv_88ccf5cf1d59.aspx","place":"中国","orig":""},
+  {"author":"阮籍","title":"咏怀八十二首·其一","quote":"薄帷鉴明月，\n清风吹我襟。","url":"https://www.gushiwen.cn/shiwenv_7b8b53c74b60.aspx","place":"中国","orig":""},
+  {"author":"陶渊明","title":"归园田居·其一","quote":"暧暧远人村，\n依依墟里烟。","url":"https://www.gushiwen.cn/shiwenv_a537ff195683.aspx","place":"中国","orig":""},
+  {"author":"陶渊明","title":"归园田居·其三","quote":"晨兴理荒秽，\n带月荷锄归。","url":"https://www.gushiwen.cn/shiwenv_a9c118750a79.aspx","place":"中国","orig":""},
+  {"author":"陶渊明","title":"饮酒·其五","quote":"此中有真意，\n欲辨已忘言。","url":"https://www.gushiwen.cn/shiwenv_5b90a9bb5230.aspx","place":"中国","orig":""},
+  {"author":"陶渊明","title":"读山海经·其一","quote":"微雨从东来，\n好风与之俱。","url":"https://www.gushiwen.cn/shiwenv_e80463a9d45e.aspx","place":"中国","orig":""},
+  {"author":"陶渊明","title":"杂诗十二首·其一","quote":"人生无根蒂，\n飘如陌上尘。","url":"https://www.gushiwen.cn/shiwenv_404930bd804c.aspx","place":"中国","orig":""},
+  {"author":"陆凯","title":"赠范晔诗","quote":"江南无所有，\n聊赠一枝春。","url":"https://www.gushiwen.cn/shiwenv_cf482f8bf41e.aspx","place":"中国","orig":""},
+  {"author":"谢朓","title":"晚登三山还望京邑","quote":"余霞散成绮，\n澄江静如练。","url":"https://www.gushiwen.cn/shiwenv_ccb4d7a7d147.aspx","place":"中国","orig":""},
+  {"author":"吴均","title":"山中杂诗三首·其一","quote":"鸟向檐上飞，\n云从窗里出。","url":"https://www.gushiwen.cn/shiwenv_89748a423718.aspx","place":"中国","orig":""},
+  {"author":"王籍","title":"入若耶溪","quote":"蝉噪林逾静，\n鸟鸣山更幽。","url":"https://www.gushiwen.cn/shiwenv_3f7503246290.aspx","place":"中国","orig":""},
+  {"author":"庾信","title":"寄王琳","quote":"独下千行泪，\n开君万里书。","url":"https://www.gushiwen.cn/shiwenv_5304d5173010.aspx","place":"中国","orig":""},
+  {"author":"薛道衡","title":"人日思归","quote":"人归落雁后，\n思发在花前。","url":"https://www.gushiwen.cn/shiwenv_29252ac44d0f.aspx","place":"中国","orig":""},
+  {"author":"林逋","title":"山园小梅二首","quote":"疏影横斜水清浅，\n暗香浮动月黄昏。","url":"https://www.gushiwen.cn/shiwenv_e1339dc3ff03.aspx","place":"中国","orig":""},
+  {"author":"苏舜钦","title":"夏意","quote":"树阴满地日当午，\n梦觉流莺时一声。","url":"https://www.gushiwen.cn/shiwenv_5c37302541f1.aspx","place":"中国","orig":""},
+  {"author":"李觏","title":"乡思","quote":"人言落日是天涯，\n望极天涯不见家。","url":"https://www.gushiwen.cn/shiwenv_69c7960d910a.aspx","place":"中国","orig":""},
+  {"author":"王安石","title":"泊船瓜洲","quote":"春风又绿江南岸，\n明月何时照我还。","url":"https://www.gushiwen.cn/shiwenv_df14e6fd217b.aspx","place":"中国","orig":""},
+  {"author":"王安石","title":"夜直","quote":"春色恼人眠不得，\n月移花影上栏杆。","url":"https://www.gushiwen.cn/shiwenv_a233cb62c4be.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"和子由渑池怀旧","quote":"人生到处知何似，\n应似飞鸿踏雪泥。","url":"https://www.gushiwen.cn/shiwenv_31bc973d596d.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"赠刘景文","quote":"一年好景君须记，\n最是橙黄橘绿时。","url":"https://www.gushiwen.cn/shiwenv_c987db20a4d7.aspx","place":"中国","orig":""},
+  {"author":"苏轼","title":"海棠","quote":"只恐夜深花睡去，\n故烧高烛照红妆。","url":"https://www.gushiwen.cn/shiwenv_df5646346cac.aspx","place":"中国","orig":""},
+  {"author":"晁冲之","title":"春日","quote":"鹅鸭不知春去尽，\n争随流水趁桃花。","url":"https://www.gushiwen.cn/shiwenv_50b475cde3ac.aspx","place":"中国","orig":""},
+  {"author":"张耒","title":"夜坐","quote":"梧桐真不甘衰谢，\n数叶迎风尚有声。","url":"https://www.gushiwen.cn/shiwenv_5f1aa916c2fb.aspx","place":"中国","orig":""},
+  {"author":"徐俯","title":"春游湖","quote":"春雨断桥人不渡，\n小舟撑出柳阴来。","url":"https://www.gushiwen.cn/shiwenv_f36fc0991d66.aspx","place":"中国","orig":""},
+  {"author":"曾几","title":"三衢道中","quote":"绿阴不减来时路，\n添得黄鹂四五声。","url":"https://www.gushiwen.cn/shiwenv_fbbd80710c5e.aspx","place":"中国","orig":""},
+  {"author":"陈与义","title":"襄邑道中","quote":"卧看满天云不动，\n不知云与我俱东。","url":"https://www.gushiwen.cn/shiwenv_9a36e882c21f.aspx","place":"中国","orig":""},
+  {"author":"陆游","title":"临安春雨初霁","quote":"小楼一夜听春雨，\n深巷明朝卖杏花。","url":"https://www.gushiwen.cn/shiwenv_0ccd54b5b58a.aspx","place":"中国","orig":""},
+  {"author":"陆游","title":"剑门道中遇微雨","quote":"此身合是诗人未？\n细雨骑驴入剑门。","url":"https://www.gushiwen.cn/shiwenv_bf183dbd63bc.aspx","place":"中国","orig":""},
+  {"author":"范成大","title":"横塘","quote":"年年送客横塘路，\n细雨垂杨系画船。","url":"https://www.gushiwen.cn/shiwenv_1ddfa97c32c3.aspx","place":"中国","orig":""},
+  {"author":"杨万里","title":"小池","quote":"泉眼无声惜细流，\n树阴照水爱晴柔。","url":"https://www.gushiwen.cn/shiwenv_31dd7d07323c.aspx","place":"中国","orig":""},
+  {"author":"姜夔","title":"过垂虹","quote":"曲终过尽松陵路，\n回首烟波十四桥。","url":"https://www.gushiwen.cn/shiwenv_1bba73cc8c98.aspx","place":"中国","orig":""},
+  {"author":"赵师秀","title":"约客","quote":"有约不来过夜半，\n闲敲棋子落灯花。","url":"https://www.gushiwen.cn/shiwenv_c1537124e930.aspx","place":"中国","orig":""},
+  {"author":"叶绍翁","title":"游园不值","quote":"春色满园关不住，\n一枝红杏出墙来。","url":"https://www.gushiwen.cn/shiwenv_a31b957aba53.aspx","place":"中国","orig":""},
+  {"author":"杜耒","title":"寒夜","quote":"寒夜客来茶当酒，\n竹炉汤沸火初红。","url":"https://www.gushiwen.cn/shiwenv_f89e91962a3d.aspx","place":"中国","orig":""},
+  {"author":"袁凯","title":"京师得家书","quote":"江水三千里，家书十五行。\n行行无别语，只道早还乡。","url":"https://www.gushiwen.cn/shiwenv_fb4403a7a32d.aspx","place":"中国","orig":""},
+  {"author":"高启","title":"寻胡隐君","quote":"渡水复渡水，\n看花还看花。","url":"https://www.gushiwen.cn/shiwenv_fd1900eea689.aspx","place":"中国","orig":""},
+  {"author":"查慎行","title":"舟夜书所见","quote":"微微风簇浪，\n散作满河星。","url":"https://www.gushiwen.cn/shiwenv_d88e3533fc4a.aspx","place":"中国","orig":""},
+  {"author":"蒋士铨","title":"岁暮到家","quote":"见面怜清瘦，\n呼儿问苦辛。","url":"https://www.gushiwen.cn/shiwenv_9211704923ca.aspx","place":"中国","orig":""},
+  {"author":"龚自珍","title":"己亥杂诗·其五","quote":"落红不是无情物，\n化作春泥更护花。","url":"https://www.gushiwen.cn/shiwenv_d78d2dc95f06.aspx","place":"中国","orig":""}
 ]
 const poems=readings.map(p=>[p.title,p.quote]).concat([
   ["车窗",  "一九九九年的冬夜，你在起雾的车窗上写下\n二〇〇〇。回家的路上，满城的灯火都从\n那三个圆里经过。"],
@@ -710,7 +988,7 @@ const poems=readings.map(p=>[p.title,p.quote]).concat([
   ["照相馆","我把一整个夏天交给照相馆的姑娘。她撕下\n一张粉红色的纸条，说，礼拜三来取。"],
   ["电话簿","后来，我们各自搬过几次家。翻开旧电话簿，\n你我还隔着一道浅蓝的横线，做着邻居。"]
 ])
-// 所有纸纹均由确定性的多尺度噪声和短纤维绘制，没有外部图片或网络请求。
+// 内置纸纹由确定性的多尺度噪声和短纤维绘制，自选图片只从本机读取。
 const $=id=>document.getElementById(id)
 const limit=(v,lo,hi)=>Math.min(hi,Math.max(lo,v))
 const val=id=>Number($(id).value)
@@ -810,7 +1088,8 @@ function backPage(width=W,height=H){
   g.translate(c.width,0);g.scale(-1/s,1/s)
   g.font='700 61px "Songti SC",serif'
   g.fillStyle='#192128'
-  const rng=noise(391),sample=poems.map(p=>p[1]).join('').replaceAll('\n','')
+  // 默认底字沿用初版诗选和旧日片段，扩充诗库时保持纸面一致。
+  const rng=noise(391),sample=poems.slice(0,30).concat(poems.slice(readings.length)).map(p=>p[1]).join('').replaceAll('\n','')
   for(let j=0;j*123<height+30;j++){
     const n=24+rng()*88
     for(let i=n;i<width-66;i+=56){
@@ -879,8 +1158,17 @@ function resetTextures(){
     reseed(layer)
   }
 }
+let photo
+function paintPhoto(sheet,cover){
+  const {width:w,height:h}=sheet
+  const scale=(cover?Math.max:Math.min)(w/photo.width,h/photo.height)
+  const pw=photo.width*scale,ph=photo.height*scale,c=sheet.getContext('2d')
+  c.imageSmoothingQuality='high'
+  c.drawImage(photo,(w-pw)/2,(h-ph)/2,pw,ph)
+}
 function currentPaper(){
   const sheet=makePaper(paper,W,H)
+  if(photo&&$('photo').getAttribute('aria-pressed')==='true')paintPhoto(sheet,$('photoFit').value==='cover')
   barePaper=null
   for(const layer of textures)layer.pixels=null
   blendTextures(sheet)
@@ -1015,23 +1303,32 @@ function imprint(sheet,{kind,seed}){
 
 // 字模和纸张各画一次。拖动只改变合成位置，调缺墨不会重排正文。
 const meter=surface(1,1).getContext('2d')
+const verticalForms={'，':'︐','、':'︑','。':'︒','：':'︓','；':'︔','！':'︕','？':'︖','…':'︙','—':'︱','（':'︵','）':'︶','「':'﹁','」':'﹂','『':'﹃','』':'﹄','“':'﹁','”':'﹂','‘':'﹃','’':'﹄','《':'︽','》':'︾','〈':'︿','〉':'﹀','【':'︻','】':'︼'}
 function typeset(block,stock){
-  const {face,text,size,gap,lead}=block
+  const {face,text,size,gap,lead,vertical}=block
   const [,weight,font,stroke]=faces[face]
   const css=weight+' '+size+'px '+font
   meter.font=css
   const mid=meter.measureText('永')
   const baseline=(mid.actualBoundingBoxAscent-mid.actualBoundingBoxDescent)/2
   const pageW=stock?.width??W,pageH=stock?.height??H
-  const maxWidth=Math.max(size,pageW*.92)
+  const maxWidth=Math.max(size,(vertical?pageH:pageW)*.92)
   const lines=[]
   let row=[],width=0
   function put(){lines.push({row,width:Math.max(0,width-gap)});width=0;row=[]}
   for(const ch of text){
     if(ch==='\n'){put();continue}
-    const adv=ch<='\u00ff'?Math.max(size*.27,meter.measureText(ch).width):size
+    const latin=ch<='\u00ff'
+    const adv=latin?Math.max(size*.27,meter.measureText(ch).width):size
     if(row.length&&width+adv>maxWidth){
-      if('，。！？；、：）》”」』'.includes(ch)&&row.length>1){
+      const space=latin?row.findLastIndex(g=>g.ch===' '):-1
+      if(ch===' '){put();continue}
+      if(space>0){
+        const rest=row.splice(space)
+        width-=rest.reduce((n,g)=>n+g.adv+gap,0)
+        put()
+        row=rest.slice(1);width=row.reduce((n,g)=>n+g.adv+gap,0)
+      }else if('，。！？；、：）》”」』'.includes(ch)&&row.length>1){
         const prev=row.pop();width-=prev.adv+gap;put()
         row.push(prev);width=prev.adv+gap
       }else put()
@@ -1039,12 +1336,12 @@ function typeset(block,stock){
     row.push({ch,adv});width+=adv+gap
   }
   put()
-  const w=Math.ceil(lines.reduce((n,l)=>Math.max(n,l.width),size))
+  const span=Math.ceil(lines.reduce((n,l)=>Math.max(n,l.width),size))
   const needed=(lines.length-1)*lead+size
-  const h=Math.min(needed,pageH)
-  Object.assign(block,{w,h,lines:lines.length,overflow:w>pageW||needed>pageH})
+  const w=vertical?Math.min(needed,pageW):span,h=vertical?span:Math.min(needed,pageH)
+  Object.assign(block,{w,h,lines:lines.length,overflow:w>pageW||h>pageH||needed>(vertical?pageW:pageH)})
   if(!stock)confine(block)
-  if(w>pageW||!text){block.plate=null;block.layer=null;return}
+  if(w>pageW||h>pageH||!text){block.plate=null;block.layer=null;return}
   const S=w*h<1300000?3:w*h<3200000?2:1
   const mask=surface(w*S,h*S)
   const m=mask.getContext('2d',{willReadFrequently:true})
@@ -1052,29 +1349,34 @@ function typeset(block,stock){
   m.font=css;m.textAlign='center';m.lineJoin='round'
   const rng=noise(993)
   lines.forEach((line,i)=>{
-    if(i*lead>=h)return
+    if(i*lead>=(vertical?w:h))return
     let left=0
     for(const {ch,adv} of line.row){
       m.save()
-      m.translate(left+adv/2,size/2+lead*i)
+      if(vertical){
+        const x=size/2+lead*i
+        m.translate(block.ltr?x:w-x,left+adv/2)
+        if(ch<='\u00ff')m.rotate(Math.PI/2)
+      }else m.translate(left+adv/2,size/2+lead*i)
       m.rotate((rng()-.5)*.009)
       m.scale(size/53,size/53)
       m.lineWidth=stroke
-      if(face!==mingIndex&&ch==='，'){
+      if(!vertical&&face!==mingIndex&&ch==='，'){
         m.beginPath()
         m.moveTo(-6.4,8.6)
         m.bezierCurveTo(-3.8,6.1,.5,2.3,-2,1.4)
         m.bezierCurveTo(-9.3,-1.1,-5.8,-9.6,.2,-9.6)
         m.bezierCurveTo(10.4,-9.6,6.5,4,-3.9,10.1)
         m.closePath();m.fill()
-      }else if(face!==mingIndex&&ch==='。'){
+      }else if(!vertical&&face!==mingIndex&&ch==='。'){
         m.beginPath();m.ellipse(0,0,7.3,6.9,-.22,0,2*Math.PI)
         m.lineWidth=3.55;m.stroke()
       }else{
         m.scale(53/size,53/size)
         m.lineWidth=stroke*size/53
-        m.fillText(ch,0,baseline)
-        if(stroke)m.strokeText(ch,0,baseline)
+        const glyph=vertical?verticalForms[ch]||ch:ch
+        m.fillText(glyph,0,baseline)
+        if(stroke)m.strokeText(glyph,0,baseline)
       }
       m.restore()
       left+=adv+gap
@@ -1092,6 +1394,8 @@ function transfer(block,stock){
   const {alpha,S}=block.plate,{w,h}=block
   block.layer=surface(w,h)
   const ink=block.layer.getContext('2d'),a=ink.createImageData(w,h),p=a.data
+  const color=parseInt((block.color||'#080808').slice(1),16)
+  const red=color>>16,green=(color>>8)&255,blue=color&255
   const wear=(stock?.wear??val('wear'))/100,edge=(stock?.edge??val('edge'))/100
   const scale=limit(block.size/53,.47,2.2)
   const shift=edge*scale*S
@@ -1115,7 +1419,7 @@ function transfer(block,stock){
       const voids=.58*drop[k]+.5*dry[k]+.45*fleck[k]+.34*micro[k]+.22*pulp[k]+.18*grain[k]
       const hole=wear?limit(.5+(voids+.3*(1-coverage)-threshold)*1.95,0,1)*Math.min(1,wear*9):0
       const dark=8+2.6*grain[k]+1.5*strand[k]+wear*limit(9*voids+4,0,24)
-      p[pos]=dark;p[pos+1]=dark;p[pos+2]=dark-.6
+      p[pos]=red+(dark-8);p[pos+1]=green+(dark-8);p[pos+2]=blue+(dark-8)-.6
       p[pos+3]=255*coverage*(1-hole)
     }
   }
@@ -1128,23 +1432,26 @@ function transfer(block,stock){
   ink.putImageData(a,0,0)
 }
 function draw(){
-  if($('transparent').checked)ctx.clearRect(0,0,W,H)
+  const clear=$('transparent').checked
+  if(clear)ctx.clearRect(0,0,W,H)
   else{
     ctx.drawImage(base,0,0)
     ctx.globalAlpha=val('bleed')*.0078
     ctx.drawImage(reverse,0,0,W,H)
     ctx.globalAlpha=1
   }
-  for(const b of blocks)if(b.layer)ctx.drawImage(b.layer,b.x,b.y)
+  for(const b of layers())paintLayer(b,clear)
   outline()
 }
 function confine(b){
-  b.x=limit(Math.round(b.x),0,Math.max(0,W-b.w))
-  b.y=limit(Math.round(b.y),0,Math.max(0,H-b.h))
+  const {w,h}=bounds(b)
+  b.x=limit(Math.round(b.x),0,Math.max(0,Math.floor(W-w+1e-8)))
+  b.y=limit(Math.round(b.y),0,Math.max(0,Math.floor(H-h+1e-8)))
 }
 function move(nx,ny){
-  active.x=nx;active.y=ny;confine(active)
-  $('x').value=active.x;$('y').value=active.y
+  const b=selection()
+  b.x=nx;b.y=ny;confine(b)
+  $('x').value=b.x;$('y').value=b.y
   draw()
 }
 
@@ -1160,7 +1467,7 @@ function options(group,items){
       const thumb=makePaper(i,108,84)
       thumb.className='thumb'
       b.append(thumb)
-      b.onclick=()=>{paper=i;mark(group,i);base=currentPaper();draw()}
+      b.onclick=()=>selectPaper(i)
     }else{
       const sample=document.createElement('span')
       sample.className='thumb'
@@ -1176,6 +1483,49 @@ function options(group,items){
     $(group).append(b)
   })
   mark(group,0)
+}
+function selectPaper(index){
+  if(index>=0)paper=index
+  mark('papers',index)
+  $('photo').setAttribute('aria-pressed',index===-1)
+  layerHint()
+  base=currentPaper()
+  draw()
+}
+$('uploadPhoto').onclick=()=>$('photoFile').click()
+async function readPicture(file,button){
+  button.disabled=true
+  try{return await createImageBitmap(file)}
+  catch{notify('图片无法读取，请试试 JPG、PNG 或 WebP 图片')}
+  finally{button.disabled=false}
+}
+$('photoFile').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  e.target.value=''
+  const button=$('uploadPhoto')
+  const bitmap=await readPicture(file,button)
+  if(!bitmap)return
+  photo?.close()
+  photo=bitmap
+  const thumb=$('photoThumb')
+  thumb.getContext('2d').clearRect(0,0,thumb.width,thumb.height)
+  paintPhoto(thumb,true)
+  $('photoTools').hidden=false
+  $('photoName').textContent=$('photo').title=file.name
+  button.textContent='更换背景图'
+  $('photoFit').value='cover'
+  selectPaper(-1)
+  if($('transparent').checked)notify('背景图已载入，取消「透明底」即可预览')
+}
+$('photo').onclick=$('photoFit').onchange=()=>selectPaper(-1)
+$('removePhoto').onclick=()=>{
+  photo.close();photo=null
+  $('photoThumb').getContext('2d').clearRect(0,0,100,72)
+  $('photoName').textContent=$('photo').title=''
+  $('photoTools').hidden=true
+  $('uploadPhoto').textContent='上传背景图'
+  selectPaper(paper)
 }
 
 // 印在界面上的浅纸纹与墨点。导出始终只读取画布。
@@ -1269,10 +1619,179 @@ $('localFont').onchange=async()=>{
   }catch{notify('无法载入这个字体文件')}
 }
 
+// 文字和纸笺共用文字层，照片保留原图，只在合成时缩放。
+let topZ=0,picture=null
+const pictures=[]
+const selection=()=>picture||active
+const layers=()=>blocks.concat(pictures).sort((a,b)=>a.z-b.z)
+function bounds(b){
+  const r=b.angle*Math.PI/180,co=Math.cos(r),si=Math.sin(r)
+  const pad=b.note==null?0:Math.max(8,Math.round(b.size*.86))
+  const w=b.w+pad*2,h=b.h+pad*2
+  const rw=Math.abs(w*co)+Math.abs(h*si),rh=Math.abs(w*si)+Math.abs(h*co)
+  const fit=Math.min(W/rw,H/rh),k=Math.min(b.zoom/100,fit)
+  return {w:rw*k,h:rh*k,localW:w*k,localH:h*k,k,fit,r,co,si,pad}
+}
+function contains(b,p){
+  const a=bounds(b),dx=p.x-b.x-a.w/2,dy=p.y-b.y-a.h/2
+  return Math.abs(dx*a.co+dy*a.si)<=a.localW/2&&Math.abs(dy*a.co-dx*a.si)<=a.localH/2
+}
+function changeGeometry(b,update){
+  const before=bounds(b),cx=b.x+Math.round(before.w/2),cy=b.y+Math.round(before.h/2)
+  update()
+  const after=bounds(b)
+  b.x=cx-Math.round(after.w/2);b.y=cy-Math.round(after.h/2)
+  confine(b)
+}
+function noteSheet(b,pad){
+  const w=b.w+pad*2,h=b.h+pad*2
+  if(b.sheet?.width===w&&b.sheet.height===h&&b.sheet.paper===b.note)return b.sheet
+  const sheet=makePaper(b.note,w,h),g=sheet.getContext('2d')
+  const edge=new Path2D(),rand=noise(937+b.id*67)
+  edge.moveTo(0,1)
+  for(let x=0;x<w;x+=13)edge.lineTo(x,rand()*3)
+  edge.lineTo(w,1)
+  for(let x=w;x>0;x-=11)edge.lineTo(x,h-rand()*4)
+  edge.lineTo(0,h-1);edge.closePath()
+  g.globalCompositeOperation='destination-in';g.fill(edge)
+  sheet.paper=b.note
+  return b.sheet=sheet
+}
+function paintLayer(b,clear){
+  if(clear&&!b.layer)return
+  const a=bounds(b)
+  ctx.save()
+  ctx.translate(b.x+a.w/2,b.y+a.h/2)
+  ctx.rotate(a.r);ctx.scale(a.k,a.k)
+  if(!clear&&b.note!=null){
+    const sheet=noteSheet(b,a.pad)
+    ctx.save()
+    ctx.shadowColor='#26170866';ctx.shadowOffsetY=Math.max(2,W*.004);ctx.shadowBlur=Math.max(3,W*.009)
+    ctx.drawImage(sheet,-sheet.width/2,-sheet.height/2)
+    ctx.restore()
+    ctx.save()
+    ctx.globalAlpha=val('bleed')*.0078
+    ctx.drawImage(reverse,-sheet.width/2+2,-sheet.height/2+4,sheet.width-4,sheet.height-8)
+    ctx.restore()
+  }
+  if(b.image||b.layer)ctx.drawImage(b.image||b.layer,-b.w/2,-b.h/2,b.w,b.h)
+  ctx.restore()
+}
+function layerHint(){
+  $('hint').lastChild.textContent=picture?'拖动图片定位，点「上移」或「下移」调顺序':
+    active.note!=null?'拖动纸笺和文字，选「纯文字」去掉纸笺':
+    $('photo').getAttribute('aria-pressed')==='true'?'点「＋ 纸笺」给照片上的文字垫张纸':
+    '拖动图层调整位置，双击空白处添加文字'
+}
+function layerStatus(){
+  const b=selection(),order=layers(),i=order.indexOf(b)
+  layerHint()
+  $('x').value=b.x;$('y').value=b.y
+  $('turn').value=$('angle').value=b.angle
+  const maxZoom=Math.min(150,Math.ceil(bounds(b).fit*100-1e-8))
+  $('zoom').max=maxZoom;$('zoom').min=maxZoom<=10?1:10
+  $('zoom').value=b.zoom;$('zoomValue').value=$('zoom').value+'%'
+  for(const key of ['turn','zoom']){
+    const slider=$(key)
+    slider.style.setProperty('--level',(slider.value-slider.min)/(slider.max-slider.min)*100+'%')
+  }
+  $('layerOptions').hidden=order.length===1&&b.note==null
+  $('lower').parentElement.hidden=order.length===1
+  $('notePaper').hidden=!!picture
+  $('notePaper').value=b.note??''
+  $('lower').disabled=i===0
+  $('raise').disabled=i===order.length-1
+  $('deleteLayer').hidden=!picture&&blocks.length===1
+  const tab=$('tabs').children[i]
+  tab.textContent=tabTitle(b,i)
+  mark('tabs',i)
+  revealLayer()
+}
+function revealLayer(){
+  const nav=$('tabs'),tab=nav.querySelector('[aria-pressed=true]')
+  if(!tab||nav.scrollWidth<=nav.clientWidth)return
+  const row=nav.getBoundingClientRect(),item=tab.getBoundingClientRect()
+  if(item.left<row.left)nav.scrollLeft+=item.left-row.left-5
+  else if(item.right>row.right)nav.scrollLeft+=item.right-row.right+5
+}
+new ResizeObserver(revealLayer).observe($('tabs'))
+function pickLayer(b){
+  if(!b.image)return selectBlock(b)
+  picture=b;showBox=true
+  layerStatus();draw()
+  if($('transparent').checked)notify('取消「透明底」即可看到图片')
+}
+function transformLayer(key,value){
+  const b=selection()
+  changeGeometry(b,()=>{b[key]=value})
+  layerStatus();draw()
+}
+$('turn').oninput=()=>transformLayer('angle',val('turn'))
+$('angle').onchange=()=>transformLayer('angle',limit(val('angle'),-180,180))
+$('straighten').onclick=()=>transformLayer('angle',0)
+$('zoom').oninput=()=>transformLayer('zoom',val('zoom'))
+function reorder(step){
+  const order=layers(),b=selection(),other=order[order.indexOf(b)+step]
+  if(!other)return
+  ;[b.z,other.z]=[other.z,b.z]
+  tabs();pickLayer(b)
+}
+$('lower').onclick=()=>reorder(-1)
+$('raise').onclick=()=>reorder(1)
+function removeLayer(){
+  if(!picture)return deleteBlock()
+  const old=picture,i=pictures.indexOf(old)
+  pictures.splice(i,1)
+  tabs();selectBlock(active)
+  notify('已移除图片',()=>{pictures.splice(i,0,old);confine(old);tabs();pickLayer(old)})
+}
+$('deleteLayer').onclick=removeLayer
+for(const [i,p] of papers.entries())$('notePaper').append(new Option('纸笺 · '+p[0],i))
+function setNote(index){
+  changeGeometry(active,()=>{active.note=index;active.sheet=null})
+  tabs();selectBlock(active)
+  if(index!=null&&$('transparent').checked)notify('取消「透明底」即可看到纸笺')
+}
+$('notePaper').onchange=()=>setNote($('notePaper').value===''?null:val('notePaper'))
+$('addNote').onclick=()=>{
+  if(active.note!=null)addBlock()
+  active.z=++topZ
+  setNote(paper)
+}
+$('addPicture').onclick=()=>$('pictureFile').click()
+$('pictureFile').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  e.target.value=''
+  const image=await readPicture(file,$('addPicture'))
+  if(!image)return
+  const k=Math.min(W/image.width,H/image.height)
+  const item={image,name:file.name,w:image.width*k,h:image.height*k,x:0,y:0,angle:0,zoom:65,z:++topZ}
+  const a=bounds(item)
+  item.x=Math.round((W-a.w)/2);item.y=Math.round((H-a.h)/2)
+  pictures.push(item)
+  tabs();pickLayer(item)
+}
+const inks=[['墨黑','#080808'],['朱红','#a22f20'],['靛蓝','#203f66'],['松绿','#22503f'],['茶褐','#74462b'],['米白','#fff8e5']]
+function changeInk(color){
+  active.color=color
+  transfer(active)
+  selectBlock(active)
+}
+for(const [name,color] of inks){
+  const swatch=document.createElement('button')
+  swatch.title=name;swatch.setAttribute('aria-label',name)
+  swatch.style.backgroundColor=color
+  swatch.onclick=()=>changeInk(color)
+  $('swatches').append(swatch)
+}
+$('inkColor').oninput=e=>changeInk(e.target.value)
+
 let nextID=0, showBox=false
 function makeBlock(text,x,y,from){
   const {face,size,gap,lead}=from||{face:0,size:53,gap:-4,lead:72}
-  return {id:nextID++,text,x,y,face,size,gap,lead,example:'',draft:text}
+  return {id:nextID++,text,x,y,face,size,gap,lead,vertical:from?.vertical??false,ltr:from?.ltr??false,
+    color:from?.color||'#080808',angle:0,zoom:100,z:++topZ,note:null,example:'',draft:text}
 }
 function normalize(b){
   b.size=limit(Math.round(b.size),10,400)
@@ -1281,18 +1800,20 @@ function normalize(b){
 }
 function outline(){
   const box=$('box')
-  box.hidden=!showBox
-  if(!showBox)return
+  box.hidden=!showBox||!!picture&&$('transparent').checked
+  if(box.hidden)return
   const a=art.getBoundingClientRect(),r=$('stage').getBoundingClientRect()
+  const b=selection(),g=bounds(b)
   Object.assign(box.style,{
-    left:(a.left-r.left+active.x*a.width/W-2)+'px',
-    top:(a.top-r.top+active.y*a.height/H-2)+'px',
-    width:(Math.min(W,active.w)*a.width/W+4)+'px',
-    height:(active.h*a.height/H+4)+'px'
+    left:(a.left-r.left+(b.x+(g.w-g.localW)/2)*a.width/W-2)+'px',
+    top:(a.top-r.top+(b.y+(g.h-g.localH)/2)*a.height/H-2)+'px',
+    width:(g.localW*a.width/W+4)+'px',height:(g.localH*a.height/H+4)+'px',
+    transform:'rotate('+b.angle+'deg)'
   })
 }
 function tabTitle(b,i){
-  return String(i+1).padStart(2,'0')+'　'+(Array.from(b.text.trim().replace(/\s+/g,' ')).slice(0,7).join('')||'空白')
+  const name=b.image?'图片 · '+b.name:(b.note==null?'':'纸笺 · ')+(b.text.trim().replace(/\s+/g,' ')||'空白')
+  return String(i+1).padStart(2,'0')+'　'+Array.from(name).slice(0,11).join('')
 }
 function status(){
   showMing()
@@ -1301,10 +1822,18 @@ function status(){
   $('save').disabled=$('copyImage').disabled=bad>=0
   $('msg').textContent=bad<0?'':'第 '+(bad+1)+' 段超出纸张，请减小字号、缩短文字或增大纸张。'
   $('current').textContent='第 '+(index+1)+' 段'
-  $('count').textContent=Array.from(active.text.replaceAll('\n','')).length+' 字 · '+active.lines+' 行'
+  $('count').textContent=Array.from(active.text.replaceAll('\n','')).length+' 字 · '+active.lines+(active.vertical?' 列':' 行')
+  mark('flow',active.vertical?1:0)
+  $('columns').hidden=!active.vertical
+  mark('columnOrder',active.ltr?1:0)
+  $('leadLabel').textContent=active.vertical?'列距':'行高'
+  const p=readings[active.example]
+  $('edition').hidden=!p?.original
+  if(p?.original)$('edition').value=active.text===p.quote?'zh':active.text===p.original?'original':'both'
   art.setAttribute('aria-label',blocks.map(b=>b.text).join('\n')||'空白纸张')
-  $('tabs').children[index].textContent=tabTitle(active,index)
-  $('x').value=active.x;$('y').value=active.y
+  $('inkColor').value=active.color
+  mark('swatches',inks.findIndex(([,color])=>color===active.color))
+  layerStatus()
   $('track').min=-Math.floor(active.size*.32);$('lead').min=active.size
   $('sizePx').value=active.size;$('track').value=active.gap;$('lead').value=active.lead
   updateBack()
@@ -1316,23 +1845,18 @@ function redrawText(){
   status()
 }
 function selectBlock(b,visible=true){
-  active=b;showBox=visible&&blocks.length>1
+  picture=null;active=b;showBox=visible&&(blocks.length+pictures.length>1||b.note!=null)
   copy.value=b.text
   $('example').value=b.example
   mark('fonts',b.face)
-  mark('tabs',blocks.indexOf(b))
   status()
-  const tabs=$('tabs'),tab=tabs.children[blocks.indexOf(b)]
-  if(tab.offsetLeft-tabs.offsetLeft<tabs.scrollLeft||tab.offsetLeft-tabs.offsetLeft+tab.offsetWidth>tabs.scrollLeft+tabs.clientWidth){
-    tabs.scrollLeft=tab.offsetLeft-tabs.offsetLeft-6
-  }
 }
 function tabs(){
   const nav=$('tabs')
   nav.replaceChildren()
-  blocks.forEach((b,i)=>{
+  layers().forEach((b,i)=>{
     const el=document.createElement('button')
-    el.textContent=tabTitle(b,i);el.onclick=()=>selectBlock(b)
+    el.textContent=tabTitle(b,i);el.onclick=()=>pickLayer(b)
     nav.append(el)
   })
   $('remove').hidden=blocks.length===1
@@ -1344,7 +1868,7 @@ function addBlock(point){
     // 优先放在空白处，已有文字始终留在原位。
     outer:for(let ty=Math.round(H*.09);ty+b.h<=H;ty+=b.h+12){
       for(let tx=Math.round(W*.058);tx+b.w<=W;tx+=b.w+16){
-        if(blocks.every(a=>a.x>=tx+b.w+6||a.x+a.w+6<=tx||a.y>=ty+b.h+6||a.y+a.h+6<=ty)){
+        if(blocks.every(a=>a.x>=tx+b.w+6||a.x+bounds(a).w+6<=tx||a.y>=ty+b.h+6||a.y+bounds(a).h+6<=ty)){
           b.x=tx;b.y=ty;break outer
         }
       }
@@ -1366,15 +1890,25 @@ function resizePaper(w,h,reset=false){
   $('preset').value=Array.from($('preset').options).some(o=>o.value===key)?key:''
   art.width=W;art.height=H
   base=currentPaper();reverse=null
+  for(const img of pictures){
+    const k=Math.min(W/img.image.width,H/img.image.height)
+    img.w=img.image.width*k;img.h=img.image.height*k
+    img.x*=sx;img.y*=sy;confine(img)
+  }
   for(const b of blocks){
     b.x*=sx;b.y*=sy
     if(reset){
-      b.size=55;b.gap=1;b.lead=78;b.face=mingReady?mingIndex:0
+      b.size=55;b.gap=1;b.lead=78;b.face=mingReady?mingIndex:0;b.vertical=false;b.ltr=false;b.savedLead=null
+      b.angle=0;b.zoom=100;b.color='#080808'
       if(blocks.length===1){b.x=88;b.y=b.text.split('\n').length>2?146:181}
     }else{b.size*=sx;b.gap*=sx;b.lead*=sx}
+    if(b.savedLead)b.savedLead=Math.round(b.savedLead*sx)
     normalize(b);typeset(b)
+    if(reset&&readings[b.example]?.original&&b.text.endsWith('\n'+readings[b.example].quote))fitTranslation(b)
   }
+  const chosen=picture
   selectBlock(active,showBox)
+  if(chosen)pickLayer(chosen)
 }
 function sliderLabels(){
   for(const k of ['wear','edge','bleed']){
@@ -1385,6 +1919,7 @@ function sliderLabels(){
 function defaults(){
   for(const block of blocks)block.pendingFace=null
   paper=1;mark('papers',paper)
+  $('photo').setAttribute('aria-pressed',false)
   resetTextures()
   $('texture').checked=true
   for(const [kind,seed,depth] of [[0,4391,18],[4,10483,25]])Object.assign(textures[kind],{on:true,seed,depth})
@@ -1393,14 +1928,16 @@ function defaults(){
   resizePaper(1320,465,true)
 }
 options('papers',papers);options('fonts',faces)
-let group
+const authors=new Map()
 poems.forEach(([name],i)=>{
-  if(i===0||i===readings.length){
-    group=document.createElement('optgroup')
-    group.label=i===0?'诗选':'旧日片段'
+  const label=readings[i]?.author||'旧日片段'
+  if(!authors.has(label)){
+    const group=document.createElement('optgroup')
+    group.label=label
+    authors.set(label,group)
     $('example').append(group)
   }
-  group.append(new Option(name,i))
+  authors.get(label).append(new Option(name,i))
 })
 for(const list of $('example').querySelectorAll('optgroup'))$('backSource').append(list.cloneNode(true))
 $('backSource').onchange=()=>{
@@ -1411,12 +1948,52 @@ $('backSource').onchange=()=>{
   if(custom)$('backText').focus({preventScroll:true})
 }
 $('backText').oninput=()=>{updateBack();draw()}
-$('example').onchange=()=>{
-  active.example=$('example').value
-  active.text=active.example===''?active.draft:poems[Number(active.example)][1]
-  copy.value=active.text;redrawText()
+function fitTranslation(b){
+  if(b.vertical||b.h<=H*.87||b.lines<2)return
+  b.savedLead=b.lead
+  b.lead=Math.max(b.size,Math.floor((H*.87-b.size)/(b.lines-1)))
+  typeset(b)
+}
+function setExample(value,edition='zh'){
+  if(picture)selectBlock(active)
+  const p=readings[value],previous=active.h
+  const shift=edition!=='zh'||!$('edition').hidden&&active.text!==readings[active.example].quote
+  active.example=$('example').value=value
+  const quote=value===''?active.draft:poems[value][1]
+  active.text=edition==='both'?p.original+'\n'+quote:edition==='original'?p.original:quote
+  copy.value=active.text
+  const y=active.y
+  if(active.savedLead){active.lead=active.savedLead;active.savedLead=null}
+  typeset(active)
+  if(edition==='both')fitTranslation(active)
+  if(shift&&!active.vertical){
+    active.y=active.h>H*.8?(H-active.h)/2:y+(previous-active.h)/2
+    confine(active)
+  }
+  status()
+}
+$('example').onchange=()=>setExample($('example').value)
+$('edition').onchange=()=>setExample(active.example,$('edition').value)
+for(const button of $('columnOrder').children)button.onclick=()=>{
+  active.ltr=button.id==='ltr'
+  redrawText()
+}
+for(const button of $('flow').children)button.onclick=()=>{
+  const vertical=button.id==='vertical'
+  if(vertical===active.vertical)return
+  changeGeometry(active,()=>{
+    active.vertical=vertical
+    typeset(active)
+    if(!vertical&&!$('edition').hidden&&$('edition').value==='both')fitTranslation(active)
+  })
+  status();turnPage()
+}
+for(const panel of [document.querySelector('.writing'),$('fonts').closest('section')]){
+  panel.addEventListener('focusin',()=>{if(picture)selectBlock(active)})
+  panel.addEventListener('pointerdown',()=>{if(picture)selectBlock(active)})
 }
 copy.oninput=()=>{
+  active.savedLead=null
   active.example='';$('example').value=''
   active.draft=active.text=copy.value;redrawText()
 }
@@ -1446,7 +2023,8 @@ function deleteBlock(){
 $('remove').onclick=deleteBlock
 $('reset').onclick=defaults
 $('transparent').onchange=()=>{
-  draw()
+  if(picture&&$('transparent').checked)selectBlock(active)
+  else draw()
   notify($('transparent').checked?'透明底 · 复制和保存只保留文字':'已恢复纸张和底纹')
 }
 for(const id of ['width','height'])$(id).onchange=()=>resizePaper(val('width'),val('height'))
@@ -1458,11 +2036,12 @@ for(const el of document.querySelectorAll('input[type=number]')){
   el.onkeydown=e=>{if(e.key==='Enter')el.blur()}
 }
 for(const id of ['sizePx','track','lead'])$(id).onchange=()=>{
+  active.savedLead=null
   active.size=val('sizePx');active.gap=val('track');active.lead=val('lead')
   redrawText()
 }
 for(const id of ['x','y'])$(id).onchange=()=>move(val('x'),val('y'))
-$('center').onclick=()=>move((W-active.w)/2,(H-active.h)/2)
+$('center').onclick=()=>{const g=bounds(selection());move((W-g.w)/2,(H-g.h)/2)}
 let pending=0
 function reprint(){for(const b of blocks)transfer(b);draw();pending=0}
 for(const id of ['wear','edge','bleed'])$(id).oninput=()=>{
@@ -1489,15 +2068,13 @@ function pointAt(e){
   return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}
 }
 function hit(p){
-  const inside=b=>p.x>=b.x&&p.y>=b.y&&p.x<=b.x+b.w&&p.y<=b.y+b.h
-  if(showBox&&inside(active))return active
-  for(let i=blocks.length-1;i>=0;i--)if(inside(blocks[i]))return blocks[i]
+  return layers().reverse().find(b=>(!b.image||!$('transparent').checked)&&contains(b,p))
 }
 art.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary)return
   const p=pointAt(e),b=hit(p)
   if(!b){showBox=false;outline();return}
-  selectBlock(b)
+  pickLayer(b)
   drag={x:b.x-p.x,y:b.y-p.y,startX:b.x,startY:b.y,px:e.clientX,py:e.clientY}
   art.setPointerCapture(e.pointerId);art.classList.add('drag')
 }
@@ -1509,26 +2086,26 @@ art.onpointermove=e=>{
   trash.hidden=false
   const ready=overTrash(e)
   trash.classList.toggle('ready',ready)
-  trash.querySelector('span').textContent=ready?'松手删除本段':'拖到这里删除本段'
+  trash.querySelector('span').textContent=ready?'松手删除图层':'拖到这里删除图层'
   move(drag.x+p.x,drag.y+p.y)
 }
 art.onpointerup=e=>{
   if(!drag||!e.isPrimary)return
   const remove=overTrash(e)
   endDrag(remove)
-  if(remove)deleteBlock()
+  if(remove)removeLayer()
 }
 art.onlostpointercapture=()=>endDrag(true)
 art.onpointercancel=()=>endDrag(true)
 art.ondblclick=e=>{
   const p=pointAt(e)
   if(!hit(p))addBlock(p)
-  else{copy.focus();copy.select()}
+  else if(!picture){copy.focus();copy.select()}
 }
 art.onkeydown=e=>{
   if(e.key==='Escape'&&drag){endDrag(true);return}
   const shift={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key]
-  if(shift){e.preventDefault();const n=e.shiftKey?10:1;move(active.x+n*shift[0],active.y+n*shift[1])}
+  if(shift){e.preventDefault();const n=e.shiftKey?10:1,b=selection();move(b.x+n*shift[0],b.y+n*shift[1])}
 }
 function printPNG(){
   if(pending){cancelAnimationFrame(pending);reprint()}
@@ -1664,10 +2241,42 @@ function attachGrip(c,read){
   }
 }
 
-// 纸笺和抽屉只在第一次点猫时绘制。所有引文都来自静态的诗选。
+// 一叠只绘制当前的纸笺。每轮将相邻的诗分散到各叠，读完再洗牌。
 const drawer=$('drawer'),cat=$('reader'),slips=$('slips'),reading=$('reading')
-const cards=[]
-let batch=0,selectedSlip
+const stackCount=Math.ceil(readings.length/30),stackKey='oldpages:slips:'+readings.length
+let cards=[],stacks=[],batch=0,selectedSlip
+function deal(previous=[]){
+  const hands=Array.from({length:stackCount},()=>[])
+  for(let start=0;start<readings.length;start+=stackCount){
+    const row=readings.slice(start,start+stackCount).map((_,i)=>start+i)
+    for(let i=row.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1))
+      ;[row[i],row[j]]=[row[j],row[i]]
+    }
+    if(previous.includes(row[0]))row.push(row.shift())
+    row.forEach((id,i)=>hands[i].push(id))
+  }
+  return hands
+}
+function nextStack(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(stackKey))
+    if(Array.isArray(saved)&&saved.length&&saved.every(hand=>Array.isArray(hand)&&hand.length&&hand.every(i=>Number.isInteger(i)&&readings[i])))stacks=saved
+  }catch{}
+  if(!stacks.length)stacks=deal()
+  const ids=stacks.shift()
+  $('progress').textContent=(stackCount-stacks.length)+' / '+stackCount
+  if(!stacks.length)stacks=deal(ids)
+  try{localStorage.setItem(stackKey,JSON.stringify(stacks))}catch{}
+  stopMotion()
+  slips.replaceChildren()
+  cards=[]
+  ids.forEach(makeSlip)
+  batch++
+  slips.parentElement.scrollTop=0
+  scatter(true)
+  printSlips(cards)
+}
 function drawerGrain(){
   const tile=surface(380,238),g=tile.getContext('2d'),img=g.createImageData(tile.width,tile.height)
   for(const kind of ['wood','felt','fibres']){
@@ -1701,17 +2310,19 @@ function stamp(node,i,full=false){
   node.setAttribute('aria-label',quote)
   node.style.setProperty('--units',block.w/block.size)
 }
-function printSlips(){
+async function printSlips(sheet){
+  if(mingLoading)await mingLoading.catch(()=>{})
   let i=0
   function batchPrint(){
+    if(cards!==sheet||drawer.inert)return
     const start=performance.now()
     do{
-      stamp(cards[i].verse,i)
+      stamp(cards[i].verse,cards[i].index)
       i++
     }while(i<cards.length&&performance.now()-start<9)
     if(i<cards.length)requestAnimationFrame(batchPrint)
   }
-  batchPrint()
+  requestAnimationFrame(batchPrint)
 }
 const marks=[
   '<path d="M9 23Q6 17 13 14C14 8 21 10 22 16Q31 23 23 25L16 24Q11 27 9 23ZM6 17Q1 20 1 12C2 7 9 11 6 17ZM10 10C4 8 8 0 11 2S15 11 10 10ZM18 9C14 7 19-2 22 3Q23 10 18 9ZM24 15C21 11 29 5 30 10S26 17 24 15Z"/>',
@@ -1721,7 +2332,8 @@ const marks=[
 ]
 const stocks=['#f4e5c7','#e8ce9f','#e8e5cf','#d3e1dd','#f2e9d4','#d9c59e','#efdbd0','#f7edd6','#d1d5bd','#eacfa9']
 const rule='repeating-linear-gradient(transparent 0 21px,#658fa53b 21px 22px)'
-function makeSlip(p,i){
+function makeSlip(index,i){
+  const p=readings[index]
   const el=document.createElement('button'),rnd=noise(5381+i*277)
   el.type='button'
   el.className='slip '+(['fold','','pin','','tape','','fold',''][i%8])
@@ -1743,8 +2355,8 @@ function makeSlip(p,i){
   for(let j=0;j<=44;j++)tear.push((100*j/44)+'% '+(rnd()*1.8)+'%')
   for(let j=44;j>=0;j--)tear.push((100*j/44)+'% '+(100-rnd()*2.4)+'%')
   put('edge','polygon('+tear.join(',')+')')
-  const card={el,verse,quote:p.quote}
-  attachGrip(card,()=>liftSlip(el,i))
+  const card={el,verse,quote:p.quote,index}
+  attachGrip(card,()=>liftSlip(el,index))
   slips.append(el)
   cards.push(card)
 }
@@ -1794,9 +2406,6 @@ const watchDrawer=new ResizeObserver(()=>{if(!drawer.inert&&layoutWidth!==slips.
 function toggleDrawer(open){
   if(open&&!cards.length){
     drawerGrain()
-    readings.forEach(makeSlip)
-    if(mingLoading)mingLoading.then(printSlips,printSlips)
-    else requestAnimationFrame(printSlips)
     watchDrawer.observe(slips.parentElement)
   }
   cat.setAttribute('aria-expanded',String(open))
@@ -1804,22 +2413,32 @@ function toggleDrawer(open){
   drawer.inert=!open
   drawer.classList.toggle('open',open)
   if(open){
-    slips.parentElement.scrollTop=0
-    scatter(true)
+    nextStack()
     peek()
   }else{stopMotion();cat.focus({preventScroll:true})}
 }
 cat.onclick=()=>toggleDrawer(drawer.inert)
-$('reshuffle').onclick=()=>{batch++;slips.parentElement.scrollTop=0;scatter(true)}
+$('reshuffle').onclick=nextStack
 $('handle').onclick=$('closeDrawer').onclick=()=>toggleDrawer(false)
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!drawer.inert&&!document.querySelector('dialog[open]')&&!drag)toggleDrawer(false)
 })
+const slipEdition=$('slipEdition'),sourceVerse=$('sourceVerse')
+for(const option of $('edition').options)slipEdition.append(option.cloneNode(true))
+slipEdition.onchange=()=>{
+  sourceVerse.hidden=slipEdition.value==='zh'
+  $('excerpt').hidden=slipEdition.value==='original'
+  reading.setAttribute('aria-labelledby',sourceVerse.hidden?'excerpt':$('excerpt').hidden?'sourceVerse':'sourceVerse excerpt')
+}
 function liftSlip(el,i){
   const p=readings[i],note=$('fullSlip')
   selectedSlip=i
   note.firstElementChild.style.cssText=el.querySelector('.paperFace').style.cssText
   stamp($('excerpt'),i,true)
+  sourceVerse.textContent=p.original||''
+  slipEdition.hidden=!p.original
+  slipEdition.value=p.original?'both':'zh'
+  slipEdition.onchange()
   $('poemMeta').textContent=[p.place,p.orig?'节选试译':'节选',p.orig].filter(Boolean).join('　')
   $('poemSource').textContent=p.author+'《'+p.title+'》 ↗'
   $('poemSource').href=p.url
@@ -1834,19 +2453,19 @@ reading.onclick=e=>{
   const r=reading.getBoundingClientRect()
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reading.close()
 }
-let usePoem=i=>{
-  const target=active,{example,text,x,y}=target
-  $('example').value=String(i)
-  $('example').dispatchEvent(new Event('change'))
+let usePoem=(i,edition)=>{
+  const target=active,{example,text,x,y,lead,savedLead}=target
+  setExample(String(i),edition)
+  turnPage()
   notify('已换入当前段落',()=>{
     if(!blocks.includes(target))return
-    Object.assign(target,{example,text,x,y})
+    Object.assign(target,{example,text,x,y,lead,savedLead})
     typeset(target);selectBlock(target)
   })
 }
 $('typesetPoem').onclick=()=>{
   reading.close();toggleDrawer(false)
-  usePoem(selectedSlip)
+  usePoem(selectedSlip,slipEdition.value)
   art.focus({preventScroll:true})
   window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
 }
