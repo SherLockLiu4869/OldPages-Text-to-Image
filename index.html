@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旧页 · 书摘排印</title>
+<meta name="description" content="在纸上排一段喜欢的文字。自由组合纸纹、字体和油墨，复制或保存成图片。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2060%22%20fill%3D%22%23292f29%22%3E%20%3Ccircle%20cx%3D%2244%22%20cy%3D%2215%22%20r%3D%2212%22%20fill%3D%22%23b4442e%22%2F%3E%20%3Cpath%20d%3D%22M5%2017Q20%2017%2030%2032V51Q22%2039%205%2038Z%22%2F%3E%20%3Cpath%20d%3D%22M12%208Q28%2014%2031%2028Q23%2018%2012%2015Z%22%20fill%3D%22%23666953%22%2F%3E%20%3Cpath%20d%3D%22M33%2033Q41%2021%2059%2020V38Q44%2039%2033%2051Z%22%20fill%3D%22%23f7f4ea%22%20stroke%3D%22%23f7f4ea%22%20stroke-width%3D%224%22%2F%3E%20%3Cpath%20d%3D%22M33%2033Q41%2021%2059%2020V38Q44%2039%2033%2051Q40%2034%2054%2027Q40%2031%2033%2042Z%22%2F%3E%20%3Cpath%20d%3D%22M1%2041Q22%2041%2031%2055Q18%2046%201%2048ZM63%2041Q43%2041%2033%2055Q46%2046%2063%2048Z%22%2F%3E%20%3C%2Fsvg%3E">
+<style>
+:root{--ink:#292f29;--muted:#706e63;--rule:#dedbcf;--red:#a93b27;--cream:#faf8ef;--serif:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f1efe6;color:var(--ink);font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1480px,94%);margin:auto;padding-bottom:32px}
+header,.row,.stack,.controls,.actions,.btn,h1,h2,footer,#reset,#center,#hint,.texture label,#shuffle,#place label{display:flex;align-items:center}
+.row,footer,header{justify-content:space-between;gap:12px}
+.stack,.controls{gap:10px}
+header{position:relative;height:94px;border-bottom:1px solid #c5c1b4;margin-bottom:22px}
+h1{position:relative;gap:12px;margin:0;font-family:var(--serif)}
+h1 svg{width:58px;height:58px}
+h1 span{font-size:39px;font-weight:900;line-height:1;letter-spacing:.06em}
+h1 small{font-size:13px;writing-mode:vertical-rl;height:38px;line-height:1.1;letter-spacing:1px;border:1px solid var(--red);color:var(--red);padding:4px 3px;transform:rotate(-2deg);border-radius:3px}
+.hills{position:absolute;bottom:0;left:21%;width:min(43%,620px);max-height:86px;mask-image:linear-gradient(90deg,transparent,#000 11% 80%,transparent);pointer-events:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:5px 2px}
+button:disabled{opacity:.4;cursor:default}
+button:enabled:hover{color:var(--red)}
+:focus-visible{outline:2px solid #b96047;outline-offset:2px}
+input[type=number],select{border:1px solid #d8d4c8;border-radius:5px;background:#fffef9;height:32px;font-size:13px}
+select{padding:4px 7px}
+input[type=number]{width:62px;padding:3px;text-align:center;font-variant-numeric:tabular-nums;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+.actions{gap:12px;position:relative}
+.btn{justify-content:center;gap:8px;min-height:40px;border-radius:6px;padding:8px 18px;background:var(--ink);color:#fffdf6;font-weight:500}
+.btn:enabled:hover{background:#41493e;color:white}
+#reset{font-size:13px;color:var(--muted);gap:6px;margin-right:8px}
+#reset svg{width:15px}
+#copyImage{background:#fcfaf3;color:var(--ink);box-shadow:inset 0 0 0 1px #c8c4b7}
+#copyImage:enabled:hover{background:#fff}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,27vw,394px);align-items:start;gap:22px}
+.left,aside{min-width:0}
+.desk,.writing,aside{background:#fcfbf6;border:1px solid #dad6c9;box-shadow:0 3px 6px #463d2b05,0 1px 2px #463d2b06;border-radius:11px}
+#size,#place,.copyhead{padding:14px 20px}
+h2{margin:0;font:700 19px/1.35 var(--serif);letter-spacing:.06em;gap:9px;white-space:nowrap}
+h2 svg{color:var(--red)}
+small,.dim,#hint{font-size:13px;color:var(--muted);font-weight:400}
+#size .stack{gap:16px}
+#width,#height{width:72px}
+#stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:265px;padding:clamp(28px,3.1vw,48px);border-block:1px solid #d9d5c8;background-color:#e6e3d8;background-image:radial-gradient(#776b542d .8px,transparent .9px);background-size:9px 9px}
+#stage:before,#stage:after{content:"";pointer-events:none;position:absolute;inset:14px 15px auto;height:11px;background:linear-gradient(#908b79,#908b79) left 5px center/1px 11px,linear-gradient(#908b79,#908b79) left center/11px 1px,linear-gradient(#908b79,#908b79) right 5px center/1px 11px,linear-gradient(#908b79,#908b79) right center/11px 1px;background-repeat:no-repeat}
+#stage:after{top:auto;bottom:14px}
+#art{display:block;max-width:100%;max-height:54vh;width:auto;height:auto;box-shadow:0 12px 16px -7px #39312236,0 2px 3px #352b1c35;touch-action:none;user-select:none}
+#art.over{cursor:grab}#art.drag{cursor:grabbing}
+#box{position:absolute;pointer-events:none;outline:1px dashed #8e392b;box-shadow:0 0 0 1px #fffa,0 0 0 2px #fff6}
+#trash{position:absolute;top:calc(100% + 6px);left:10px;right:10px;height:49px;z-index:1;pointer-events:none;border:1px dashed var(--red);background:#fbf0ea;color:var(--red);border-radius:5px;display:flex;justify-content:center;align-items:center;gap:8px}
+#trash.ready{background:var(--red);color:white}
+#place{flex-wrap:wrap;gap:7px;padding-block:12px}
+#place label{gap:5px;color:var(--muted);font:italic 15px Georgia,serif}
+#place input{font:13px -apple-system,sans-serif;color:var(--ink)}
+#center,#hint{font-size:12px;gap:6px}
+#hint svg{width:16px}
+#center{font-size:13px;padding-inline:8px}
+#msg{color:var(--red);font-size:13px}
+#msg:not(:empty){margin-top:8px}
+.writing{margin-top:18px}
+#add{font-size:13px;font-weight:500;background:#f4e7de;color:var(--red);border-radius:5px;padding:6px 11px}
+#add:hover{background:#ecd7c9}
+#tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:2px 20px 11px}
+#tabs:has(:only-child){display:none}
+#tabs button,#patterns button{border-radius:4px;border:1px solid var(--rule);font-size:13px;background:#fffef9}
+#tabs button{flex-shrink:0;padding:5px 10px}
+#tabs [aria-pressed=true],#patterns [aria-pressed=true]{background:#f7ebe1;border-color:#bf7763;color:var(--red);font-weight:500}
+textarea{display:block;width:calc(100% - 40px);margin:0 20px;padding:10px 16px 10px 28px;min-height:131px;border:1px solid #e4dfd2;border-radius:5px;resize:vertical;font:19px/36px var(--serif);background:linear-gradient(to right,transparent 15px,#b54b3738 15px 16px,transparent 16px),repeating-linear-gradient(to bottom,#faf8f0 0 35px,#e6e3d9 35px 36px) 0 8px}
+footer{padding:9px 20px 12px}
+#clear,#remove{font-size:13px;color:var(--muted)}
+#remove,#clear:hover{color:var(--red)}
+aside{padding:0 21px}
+section{padding:18px 0 19px}
+section+section{border-top:1px solid var(--rule)}
+section i{font:italic 16px Georgia,serif;letter-spacing:.04em;color:#8a8372}
+#current{margin-left:3px;font:12px -apple-system,"PingFang SC",sans-serif;letter-spacing:0}
+.options,#patterns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px}
+.options button{display:flex;align-items:center;flex-direction:column;gap:7px;padding:2px 0;font-size:12px;white-space:nowrap}
+.thumb{width:100%;height:48px;display:grid;place-items:center;border-radius:4px;border:1px solid #46392320;background:#fffefa;line-height:1;color:var(--ink)}
+.options [aria-pressed=true] .thumb{outline:1.5px solid var(--red);outline-offset:2px}
+.options [aria-pressed=true]{color:var(--red);font-weight:600}
+.texture{margin-top:12px;font-size:13px}
+.texture label,#shuffle{gap:6px;cursor:pointer}
+.texture small{font-size:12px}
+#texture{appearance:none;position:relative;width:31px;height:18px;border-radius:12px;background:#bbb7a9;cursor:pointer;margin:0}
+#texture:before{content:'';position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:white}
+#texture:checked{background:var(--red)}
+#texture:checked:before{transform:translateX(13px)}
+#random,#shuffle{color:var(--red)}
+#shuffle:disabled{cursor:default}
+#patterns{margin-top:8px;gap:6px}
+#depths label,.slider{display:grid;grid-template-columns:36px minmax(0,1fr) 40px;gap:7px;align-items:center;font-size:13px;margin-top:9px;min-height:21px}
+.slider{grid-template-columns:60px minmax(0,1fr) 40px;margin-top:12px}
+.slider label{display:contents}
+.slider output{grid-column:3;grid-row:1}
+.slider input{grid-column:2;grid-row:1}
+output{font:13px/1.3 ui-monospace,monospace;text-align:right;color:var(--red)}
+input[type=range]{width:100%;min-width:0;cursor:pointer;appearance:none;background:linear-gradient(to right,var(--red) var(--level),#dedace var(--level)) center/100% 3px no-repeat;margin:0;height:20px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:var(--red);border-radius:50%;border:2px solid var(--cream);box-shadow:0 0 0 1px var(--red)}
+input[type=range]::-moz-range-thumb{background:var(--red);width:11px;height:11px;border:2px solid var(--cream);box-shadow:0 0 0 1px var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.metrics label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+.metrics input[type=number]{width:100%;min-width:0;font-size:14px;color:var(--ink)}
+#notice{position:fixed;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);background:#2b302b;color:white;border-radius:6px;padding:11px 17px;white-space:nowrap;box-shadow:0 3px 15px #0002}
+#undo{margin-left:16px;color:#ffdfaa;padding:0}
+dialog{border:1px solid var(--rule);border-radius:7px;color:var(--ink);background:var(--cream);width:min(92%,680px)}
+dialog::backdrop{background:#1c1d1a65}
+dialog img{display:block;margin:12px auto 0;max-width:100%;max-height:65vh}
+@media(max-width:1160px){.workspace{grid-template-columns:minmax(0,1fr) 326px;gap:15px}aside{padding:0 16px}.hills{width:37%;left:23%}#hint{max-width:159px}#size,#place,.copyhead{padding:12px 14px}#width,#height{width:56px}.controls{gap:6px}}
+@media(max-width:970px){.workspace{grid-template-columns:minmax(0,1fr) 300px}.texture,.texture .stack,#size .stack{gap:6px}#random,#shuffle{font-size:12px}#hint{font-size:11px}#place{padding-inline:10px}#size .controls{gap:4px}#width,#height{width:48px}.hills{width:31%;left:25%}.thumb{height:44px}}
+@media(max-width:880px){.workspace{display:block}aside{margin-top:15px;padding-inline:20px}header{height:78px;margin-bottom:16px}.hills{display:none}#stage{min-height:0}#hint{max-width:none}#art{max-height:46vh}.thumb{height:52px}#width,#height{width:64px}.texture,.texture .stack{gap:10px}}
+@media(max-width:640px){h1{gap:7px}h1 span{font-size:29px}h1 svg{width:42px}h1 small,#reset span{display:none}#reset{margin:0}#reset svg{width:18px}.actions{gap:10px}.btn{font-size:13px;min-height:36px;padding:7px 10px}#stage{padding:21px}#stage:before,#stage:after{inset:5px 5px auto;opacity:.65}#stage:after{top:auto;bottom:5px}#place{padding:9px 12px;gap:6px}#hint{width:100%;font-size:12px}.writing{margin-top:14px}textarea{width:calc(100% - 26px);margin-inline:13px;font-size:17px;padding-left:23px}#tabs,footer{padding-inline:13px}aside{padding-inline:15px}h2{font-size:17px;gap:6px}.stack{gap:6px}#add{padding:6px}#example{max-width:108px}}
+@media(max-width:510px){header{height:69px;margin-bottom:12px}.btn svg{display:none}#size{flex-wrap:wrap;gap:9px}#size .stack,#size .controls,#place .controls{width:100%;justify-content:space-between}#width,#height{max-width:118px;min-width:0;flex:1}input[type=number],#place input,.metrics input[type=number]{font-size:16px}#size .controls{gap:10px}#place input{width:60px}#art{max-height:40vh}.copyhead{gap:6px}.copyhead h2 svg{display:none}}
+@media(max-width:370px){h1 span{font-size:24px}h1 svg{width:33px}.actions{gap:6px}.btn{padding:6px}.texture,.texture .stack{gap:5px}.copyhead{padding-inline:10px}.copyhead h2{font-size:15px}#add{font-size:12px;padding-inline:3px}#example{max-width:90px}}
+</style>
+<main>
+<header>
+<h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60" fill="#292f29">
+  <circle cx="44" cy="15" r="12" fill="#b4442e"/>
+  <path d="M5 17Q20 17 30 32V51Q22 39 5 38Z"/>
+  <path d="M12 8Q28 14 31 28Q23 18 12 15Z" fill="#666953"/>
+  <path d="M33 33Q41 21 59 20V38Q44 39 33 51Z" fill="#f7f4ea" stroke="#f7f4ea" stroke-width="4"/>
+  <path d="M33 33Q41 21 59 20V38Q44 39 33 51Q40 34 54 27Q40 31 33 42Z"/>
+  <path d="M1 41Q22 41 31 55Q18 46 1 48ZM63 41Q43 41 33 55Q46 46 63 48Z"/>
+</svg><span>旧页</span><small>书摘排印</small></h1>
+<svg viewBox="0 0 620 89" class="hills" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#928c76" stop-opacity=".34"/><stop offset="1" stop-color="#928c76" stop-opacity="0"/></linearGradient>
+    <path id="ridge" d="M4 80 Q55 73 83 61L99 60L137 42L144 42L150 44L161 40L184 46L200 48L234 62L287 77L329 88H4Z"/>
+    <path id="peak" d="M73 87L140 71L191 57L202 50L221 48L240 39L252 32L262 30L275 24L290 29L310 34L318 39L328 42L337 41L350 46L358 47L380 57L421 64L467 84Z"/>
+  </defs>
+  <g fill="url(#mist)">
+    <use href="#peak"/>
+    <use href="#ridge"/>
+    <use href="#ridge" transform="translate(408 36) scale(.58 .61)"/>
+    <path d="M158 88L214 72L290 65L307 56L334 53L353 45L369 44L393 36L401 37L414 33L427 38L436 38L475 55L488 56L513 64L572 85Z"/>
+  </g>
+  <g stroke="#817c68" opacity=".48" stroke-width=".75">
+    <path d="M0 82Q64 74 99 64L110 59L140 48L162 51L183 57M127 68L199 48L218 47L267 27L276 26L296 32L305 40M316 63L330 57L356 51L382 41L394 41L416 35L431 40L442 41L476 55L486 54L503 62L538 72M110 78H236M90 82H172M408 78H562M357 74H473"/>
+  </g>
+  <g stroke="#514f43" stroke-linecap="round" stroke-width="1.45">
+    <path d="M395 14q6-1 9 4q2-5 9-6M422 21q4-1 7 3q2-4 6-4M374 24q4 0 6 3q1-3 5-4"/>
+  </g>
+</svg>
+<div class="actions"><button id="reset" aria-label="重置样式" title="重置样式"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg><span>重置样式</span></button>
+<button id="copyImage" class="btn" title="仅复制到剪贴板，不下载文件"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.5"/><path d="M13 5V2H2v11h3"/></svg>复制图片</button>
+<button id="save" class="btn"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>保存 PNG</button></div>
+</header>
+<div class="workspace">
+<div class="left">
+<div class="desk">
+<div class="row" id="size"><div class="stack">
+  <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3H5v4M16 3h3v4M5 17v4h3M19 17v4h-3M3 8h18v8H3z"/></svg>画幅</h2>
+  <select id="preset" aria-label="尺寸预设">
+    <option value="1320,465">书摘横幅</option><option value="1080,1080">方形 1∶1</option>
+    <option value="1080,1440">竖版 3∶4</option><option value="1080,1920">竖版 9∶16</option>
+    <option value="1440,1080">横版 4∶3</option><option value="1920,1080">横版 16∶9</option>
+    <option value="">自定义</option>
+  </select></div>
+  <div class="controls"><span class="dim">宽</span><input type="number" id="width" aria-label="纸张宽度" min="128" max="4096" value="1320"><span class="dim">×</span><span class="dim">高</span><input type="number" id="height" aria-label="纸张高度" min="128" max="4096" value="465"><small>px</small></div>
+</div>
+<div id="stage"><canvas width="1320" height="465" id="art" aria-label="在画纸上拖动正文" tabindex="0"></canvas><div id="box" hidden aria-hidden="true"></div>
+<div id="trash" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h16M7 5V2h6v3M4 5l1 13h10l1-13M8 8v7m4-7v7"/></svg><span>拖到这里删除本段</span></div></div>
+<div class="row" id="place">
+  <span id="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M6 9l-3 3 3 3m3 3 3 3 3-3m3-9 3 3-3 3"/></svg>拖动文字调整位置，双击空白处添加</span>
+  <div class="controls"><label>X<input type="number" id="x" min="0" aria-label="正文左边距"></label><label>Y<input type="number" id="y" min="0" aria-label="正文上边距"></label>
+  <button id="center"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 9h18M9 0v18"/><rect x="3" y="3" width="12" height="12" rx="1"/></svg>居中</button></div>
+</div>
+</div>
+<div id="msg" role="status"></div>
+<div class="writing"><div class="row copyhead"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 15 17 3l4 4-12 12-6 2 2-6Zm9-9 4 4M5 15l4 4M13 21h8"/></svg><label for="copy">文字编辑</label></h2>
+<div class="stack"><select id="example" aria-label="替换当前段落"><option value="">自写文字</option></select><button id="add">＋ 添加文本</button></div></div>
+<nav id="tabs" aria-label="文本段落"></nav>
+<textarea id="copy" placeholder="写下你的句子，回车换行。" spellcheck="false" rows="3"></textarea>
+<footer><small id="count"></small><div class="stack"><button id="clear">清空本段</button><button id="remove">删除本段</button></div></footer></div>
+</div>
+<aside>
+<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5m-18 4 9 5 9-5"/></svg>纸张与底纹</h2><i>01</i></div><div class="options" id="papers"></div>
+<div class="row texture">
+  <label><input id="texture" type="checkbox" role="switch">底纹 <small>可多选</small></label>
+  <div class="stack"><button id="random" title="随机选一种底纹">随机一款</button>
+    <button id="shuffle" disabled><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 8a7.2 7.2 0 1 0-.5 5M17 2v6h-6"/></svg>换一张</button>
+  </div>
+</div>
+<div id="patterns" role="group" aria-label="选择叠加的底纹"></div>
+<div id="depths"></div></section>
+<section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg>字体排印 <small id="current"></small></h2><i>02</i></div><div class="options" id="fonts"></div>
+<div class="metrics">
+<label>字号<input id="sizePx" type="number" min="10" max="400" value="53"></label>
+<label>字距<input id="track" type="number" min="-100" max="180" value="-4"></label>
+<label>行高<input id="lead" type="number" min="10" max="800" value="72"></label>
+</div></section>
+<section>
+<div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2c-2 4-7 9-7 13a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8 15q0 3 3 4"/></svg>油墨效果</h2><i>03</i></div>
+<div class="slider"><label for="wear">缺墨<output id="wearV"></output></label><input type="range" id="wear" min="0" max="100" value="33"></div>
+<div class="slider"><label for="edge">毛边<output id="edgeV"></output></label><input type="range" id="edge" min="0" max="100" value="27"></div>
+<div class="slider"><label for="bleed">纸背透印<output id="bleedV"></output></label><input type="range" id="bleed" min="0" max="100" value="32"></div>
+</section>
+</aside>
+</div>
+</main>
+<div role="status" id="notice" hidden><span></span><button id="undo" hidden>撤销</button></div>
+<dialog id="manualCopy"><div class="row"><span>浏览器未允许直接复制。请右键或长按图片，选择复制。</span><button onclick="this.closest('dialog').close()">关闭</button></div><img alt="可复制的原尺寸图片"></dialog>
+<script>
+const poems=[
+  ["车窗",  "一九九九年的冬夜，你在起雾的车窗上写下\n二〇〇〇。回家的路上，满城的灯火都从\n那三个圆里经过。"],
+  ["长途",  "长途电话的最后半分钟，你把听筒伸出窗外。\n那年，江南的梅雨只淋湿了我的左耳。"],
+  ["磁带",  "把磁带翻个面，夏天便又长了四十五分钟。\n你骑车载我，我们把一条河从头听到尾。"],
+  ["光盘",  "光盘在你手里微微一斜，一尾七色的鱼游过\n白墙，停在我的手背上。那是我第一次看见\n一首歌。"],
+  ["照相馆","我把一整个夏天交给照相馆的姑娘。她撕下\n一张粉红色的纸条，说，礼拜三来取。"],
+  ["电话簿","后来，我们各自搬过几次家。翻开旧电话簿，\n你我还隔着一道浅蓝的横线，做着邻居。"]
+]
+// 所有纸纹均由确定性的多尺度噪声和短纤维绘制，没有外部图片或网络请求。
+const $=id=>document.getElementById(id)
+const limit=(v,lo,hi)=>Math.min(hi,Math.max(lo,v))
+const val=id=>Number($(id).value)
+function surface(w,h){
+  const c=document.createElement('canvas')
+  c.width=w;c.height=h
+  return c
+}
+function noise(seed){
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+}
+const papers=[
+  ['旧书灰',[150,151,149],1,1],
+  ['米黄纸',[227,213,180],.71,1.6],
+  ['白宣纸',[241,238,228],.52,2.9],
+  ['牛皮纸',[193,155,111],1.13,3.5],
+  ['蓝信笺',[214,226,227],.61,.9]
+]
+const faces=[
+  ['铅印宋','400','STSong,"Songti SC",SimSun,serif',1.84],
+  ['细宋','400','"Songti SC","Songti TC",SimSun,serif',.16],
+  ['粗宋','900','"Songti SC","Songti TC",SimSun,serif',.12],
+  ['楷体','400','"Kaiti SC",STKaiti,KaiTi,"Kaiti TC",cursive',.82],
+  ['黑体','400','"Heiti SC","PingFang SC","Microsoft YaHei",sans-serif',.32]
+]
+const art=$('art'),ctx=art.getContext('2d'),copy=$('copy')
+let paper=0,W=1320,H=465
+let base,reverse,active
+const blocks=[]
+
+// 每一层有独立的横纵尺度。细粒、斜向纸毛、团状纸浆和照度互相叠加。
+const T=768,N=T*T
+function field(seed,dx,dy,slant=0){
+  const rnd=noise(seed),gw=Math.round(T/dx),gh=Math.round(T/dy)
+  const grid=Float32Array.from({length:gw*gh},()=>3.46*(rnd()-.5))
+  const map=new Float32Array(N)
+  for(let j=0;j<T;j++){
+    const v=j*gh/T,iy=Math.floor(v),fy=v-iy,top=iy*gw,bot=(iy+1)%gh*gw
+    for(let i=0;i<T;i++){
+      const u=((i+slant*j+T)*gw/T)%gw,ix=u|0,fx=u-ix,r=(ix+1)%gw
+      map[j*T+i]=1.45*((grid[top+ix]*(1-fx)+grid[top+r]*fx)*(1-fy)+(grid[bot+ix]*(1-fx)+grid[bot+r]*fx)*fy)
+    }
+  }
+  return map
+}
+const fleck=field(31,1.65,1.75), strand=field(15,2.35,4.75,.39)
+const pulp=field(17,8,10,-.14), cloud=field(62,61,74), grain=field(5,1,1)
+const drop=field(74,6.5,1.24,-.13), dry=field(576,2.6,2.1,-.41)
+const micro=field(310,1.36,1.44,-.6)
+function makePaper(type,w,h){
+  const sheet=surface(w,h),c=sheet.getContext('2d')
+  const [name,rgb,amount,fibers]=papers[type],rnd=noise(3212+type)
+  const image=c.createImageData(w,h),pixels=image.data
+  for(let j=0;j<h;j++){
+    const row=(j%T)*T
+    for(let i=0;i<w;i++){
+      const pos=(i+j*w)*4,k=row+i%T
+      const coarse=2.95*strand[k]+4.25*fleck[k]+1.45*pulp[k]+1.28*grain[k]+2.18*cloud[k]
+      const shade=5.3-8.4*j/h-3.1*i/w+2.4*Math.cos(i*.009+j*.0017)
+      let tone=(coarse+shade)*amount
+      if(type===1)tone+=2*pulp[k]+1.25*cloud[k]
+      if(type===2)tone+=1.12*pulp[k]+1.14*dry[k]
+      if(type===3)tone+=1.9*drop[k]+(rnd()<.004?-42*rnd():0)
+      if(type===4)tone+=.85*Math.sin(i*2.04)
+      pixels[pos]=rgb[0]+tone
+      pixels[pos+1]=rgb[1]+tone+.48*dry[k]
+      pixels[pos+2]=rgb[2]+tone+.66*strand[k]
+      pixels[pos+3]=255
+    }
+  }
+  c.putImageData(image,0,0)
+  c.lineCap='round'
+  for(let i=0;i<w*h*fibers/195;i++){
+    const x=rnd()*w,y=rnd()*h,angle=rnd()*6.28
+    const len=(1+Math.pow(rnd(),3)*10)*(type===2?2.2:1)
+    const dx=Math.sin(angle)*len,dy=Math.cos(angle)*len
+    c.strokeStyle=rnd()>.51?'#fffefa':'#372519'
+    c.globalAlpha=(.025+.142*rnd())*(type===3?1.4:1)
+    c.beginPath();c.moveTo(x,y)
+    c.lineWidth=.3+rnd()*.85
+    c.quadraticCurveTo(x+dx*.42+rnd()*2-1,y+dy*.49+rnd()*2-1,x+dx,y+dy)
+    c.stroke()
+  }
+  c.globalAlpha=1
+  if(type===4){
+    const gap=Math.max(16,w*72/1320)
+    c.fillStyle='rgba(46,93,125,.32)'
+    for(let sy=gap*.91;sy<h;sy+=gap)c.fillRect(0,sy,w,Math.max(.85,gap/60))
+    c.fillStyle='rgba(63,93,139,.32)';c.fillRect(w*.038,0,Math.max(1,w/950),h)
+  }
+  return sheet
+}
+// 在缩小的虚焦平面上作镜像排版，模拟从纸背透过的印字。
+function backPage(){
+  const s=7,c=surface(Math.ceil(W/s),Math.ceil(H/s)),g=c.getContext('2d')
+  g.translate(c.width,0);g.scale(-1/s,1/s)
+  g.font='700 61px "Songti SC",serif'
+  g.fillStyle='#192128'
+  const rng=noise(391),sample=poems.map(p=>p[1]).join('').replaceAll('\n','')
+  for(let j=0;j*123<H+30;j++){
+    const n=24+rng()*88
+    for(let i=n;i<W-66;i+=56){
+      const f=.5+.5*Math.sin(i*.0065+j*3.2)
+      g.globalAlpha=.24+.7*f*f
+      g.fillText(sample[Math.floor(rng()*sample.length)],i,54+123*j+rng()*5)
+    }
+  }
+  const soft=surface(Math.ceil(W/13),Math.ceil(H/13))
+  soft.getContext('2d').drawImage(c,0,0,soft.width,soft.height)
+  return soft
+}
+
+// 固定每层的纹理位置，只在用户要求更换时重新抽样。
+const textures=['折痕','水痕','布纹','帘纹','旧斑'].map((name,kind)=>({name,kind}))
+let barePaper
+function reseed(layer){
+  layer.seed=Math.floor(Math.random()*4294967296)
+  layer.pixels=null
+}
+function resetTextures(){
+  $('texture').checked=false
+  for(const layer of textures){
+    layer.on=false
+    layer.depth=50
+    reseed(layer)
+  }
+}
+function currentPaper(){
+  const sheet=makePaper(paper,W,H)
+  barePaper=null
+  for(const layer of textures)layer.pixels=null
+  blendTextures(sheet)
+  return sheet
+}
+// 缓存各层相对原纸的颜色变化。每次从原纸开始叠加，滑杆归零后不会留下残影。
+function blendTextures(sheet){
+  const c=sheet.getContext('2d')
+  const on=$('texture').checked
+  $('shuffle').disabled=!on
+  const shown=[]
+  for(const layer of textures){
+    const visible=on&&layer.on
+    layer.button.setAttribute('aria-pressed',visible)
+    layer.row.hidden=!visible
+    layer.input.value=layer.depth
+    layer.input.style.setProperty('--level',layer.depth+'%')
+    layer.output.value=layer.depth+'%'
+    if(!visible||!layer.depth)continue
+    if(!barePaper)barePaper=c.getImageData(0,0,W,H)
+    if(!layer.pixels){
+      c.putImageData(barePaper,0,0)
+      imprint(sheet,layer)
+      layer.pixels=c.getImageData(0,0,W,H).data
+    }
+    shown.push(layer)
+  }
+  if(!shown.length){
+    if(barePaper)c.putImageData(barePaper,0,0)
+    return
+  }
+  const mix=c.createImageData(W,H),out=mix.data,src=barePaper.data
+  for(let i=0;i<out.length;i+=4){
+    let r=src[i],g=src[i+1],b=src[i+2]
+    for(let j=0;j<shown.length;j++){
+      const layer=shown[j],p=layer.pixels,a=layer.depth/50
+      r+=(p[i]-src[i])*a
+      g+=(p[i+1]-src[i+1])*a
+      b+=(p[i+2]-src[i+2])*a
+    }
+    out[i]=r;out[i+1]=g;out[i+2]=b;out[i+3]=255
+  }
+  c.putImageData(mix,0,0)
+}
+function refreshTextures(){blendTextures(base);draw()}
+for(const layer of textures){
+  const button=document.createElement('button')
+  button.textContent=layer.name
+  button.onclick=()=>{
+    if(!$('texture').checked)for(const t of textures)t.on=false
+    layer.on=!layer.on
+    $('texture').checked=textures.some(t=>t.on)
+    refreshTextures()
+  }
+  const row=document.createElement('label'),input=document.createElement('input'),output=document.createElement('output')
+  input.type='range';input.min=0;input.max=100
+  input.setAttribute('aria-label',layer.name+'深浅')
+  input.oninput=()=>{layer.depth=Number(input.value);refreshTextures()}
+  row.append(layer.name,input,output)
+  Object.assign(layer,{button,row,input,output})
+  $('patterns').append(button);$('depths').append(row)
+}
+function randomTexture(){
+  const choices=textures.filter(t=>!t.on)
+  const pool=choices.length?choices:textures
+  const pick=pool[Math.floor(Math.random()*pool.length)]
+  for(const t of textures)t.on=t===pick
+  if(!pick.depth)pick.depth=50
+  reseed(pick)
+  $('texture').checked=true
+  refreshTextures()
+}
+$('texture').onchange=()=>{
+  if($('texture').checked&&!textures.some(t=>t.on))randomTexture()
+  else refreshTextures()
+}
+$('random').onclick=randomTexture
+$('shuffle').onclick=()=>{
+  for(const t of textures)if(t.on)reseed(t)
+  refreshTextures()
+}
+
+function imprint(sheet,{kind,seed}){
+  const c=sheet.getContext('2d'),image=c.getImageData(0,0,W,H),px=image.data
+  const rnd=noise(seed),scale=limit(Math.sqrt(W*H/613800),.5,3)
+  const left=rnd()<.5,top=rnd()<.5,offset=Math.floor(rnd()*T)
+  const angle=(rnd()-.5)*.22,pitch=scale*(3.6+rnd()*2.1)
+  const fold=.18+rnd()*.52,radius=.25+rnd()*.39
+  for(let y=0;y<H;y++){
+    const v=top?y:H-1-y
+    for(let x=0;x<W;x++){
+      const u=left?x:W-1-x,p=(y*W+x)*4,k=((v+offset)%T)*T+(u+offset)%T
+      const soft=cloud[k],rough=pulp[k],grainy=fleck[k]
+      const rim=Math.min(x,W-1-x,y,H-1-y)/scale
+      let light=1.4*soft+.75*rough
+      let stain=(9+2.3*soft+rough)*Math.exp(-rim/22)
+      if(kind===0){
+        // 折线两侧一明一暗，纸纤维让折线的宽度和方向有细微变化。
+        const d=(u-W*fold+angle*v)/scale+.72*soft+.32*rough+.17*grainy
+        light+=(d<0?-1:1)*(16*Math.exp(-Math.abs(d)/2.2)+9*Math.exp(-Math.abs(d)/27))*(1+.16*rough)
+      }else if(kind===1){
+        const d=(Math.sqrt(.28*u*u+v*v)-radius*Math.min(W,H))/scale+5*soft+1.6*rough+.65*grainy
+        stain+=13*Math.exp(-Math.abs(d)/2.8)+(d<0?8+2*soft+rough:0)
+      }else if(kind===2){
+        const across=Math.sin((u+angle*v)*6.283/pitch+.45*soft+.12*rough)
+        const along=Math.cos((v-angle*u)*5.85/pitch+.42*soft+.1*rough)
+        light+=4.5*(across+along)+3*across*along
+      }else if(kind===3){
+        const wire=(u+v*angle*.05)/(pitch*19)+.003*soft
+        light+=5.2*Math.cos((v-u*angle*.05)*6.283/pitch+.28*soft+.12*rough)
+        light+=9*Math.exp(-Math.abs(wire-Math.round(wire))*46)
+      }else{
+        stain+=Math.max(0,soft+.4*rough+.15*grainy-.52)*6
+      }
+      px[p]+=light-.67*stain;px[p+1]+=light-stain;px[p+2]+=light-1.42*stain
+    }
+  }
+  c.putImageData(image,0,0)
+  // 纸边和随机落点附近散布大小不一的浅褐色斑点。
+  for(let i=0;i<(kind===4?110:22);i++){
+    const x=rnd()*W,y=rnd()*H
+    for(let j=0;j<5;j++){
+      const r=(.55+Math.pow(rnd(),4)*(kind===4?8:3))*scale
+      const cx=x+(rnd()-.5)*36*scale,cy=y+(rnd()-.5)*32*scale
+      const spot=c.createRadialGradient(cx,cy,0,cx,cy,r)
+      spot.addColorStop(0,'#6e381443');spot.addColorStop(.58,'#83481629');spot.addColorStop(1,'#99501200')
+      c.fillStyle=spot;c.fillRect(cx-r,cy-r,2*r,2*r)
+    }
+  }
+}
+
+// 字模和纸张各画一次。拖动只改变合成位置，调缺墨不会重排正文。
+const meter=surface(1,1).getContext('2d')
+function typeset(block){
+  const {face,text,size,gap,lead}=block
+  const [,weight,font,stroke]=faces[face]
+  const css=weight+' '+size+'px '+font
+  meter.font=css
+  const mid=meter.measureText('永')
+  const baseline=(mid.actualBoundingBoxAscent-mid.actualBoundingBoxDescent)/2
+  const maxWidth=Math.max(size,W*.92)
+  const lines=[]
+  let row=[],width=0
+  function put(){lines.push({row,width:Math.max(0,width-gap)});width=0;row=[]}
+  for(const ch of text){
+    if(ch==='\n'){put();continue}
+    const adv=ch<='\u00ff'?Math.max(size*.27,meter.measureText(ch).width):size
+    if(row.length&&width+adv>maxWidth){
+      if('，。！？；、：）》”」』'.includes(ch)&&row.length>1){
+        const prev=row.pop();width-=prev.adv+gap;put()
+        row.push(prev);width=prev.adv+gap
+      }else put()
+    }
+    row.push({ch,adv});width+=adv+gap
+  }
+  put()
+  const w=Math.ceil(lines.reduce((n,l)=>Math.max(n,l.width),size))
+  const needed=(lines.length-1)*lead+size
+  const h=Math.min(needed,H)
+  Object.assign(block,{w,h,lines:lines.length,overflow:w>W||needed>H})
+  confine(block)
+  if(w>W||!text){block.plate=null;block.layer=null;return}
+  const S=w*h<1300000?3:w*h<3200000?2:1
+  const mask=surface(w*S,h*S)
+  const m=mask.getContext('2d',{willReadFrequently:true})
+  m.scale(S,S)
+  m.font=css;m.textAlign='center';m.lineJoin='round'
+  const rng=noise(993)
+  lines.forEach((line,i)=>{
+    if(i*lead>=h)return
+    let left=0
+    for(const {ch,adv} of line.row){
+      m.save()
+      m.translate(left+adv/2,size/2+lead*i)
+      m.rotate((rng()-.5)*.009)
+      m.scale(size/53,size/53)
+      m.lineWidth=stroke
+      if(ch==='，'){
+        m.beginPath()
+        m.moveTo(-6.4,8.6)
+        m.bezierCurveTo(-3.8,6.1,.5,2.3,-2,1.4)
+        m.bezierCurveTo(-9.3,-1.1,-5.8,-9.6,.2,-9.6)
+        m.bezierCurveTo(10.4,-9.6,6.5,4,-3.9,10.1)
+        m.closePath();m.fill()
+      }else if(ch==='。'){
+        m.beginPath();m.ellipse(0,0,7.3,6.9,-.22,0,2*Math.PI)
+        m.lineWidth=3.55;m.stroke()
+      }else{
+        m.scale(53/size,53/size)
+        m.lineWidth=stroke*size/53
+        m.fillText(ch,0,baseline);m.strokeText(ch,0,baseline)
+      }
+      m.restore()
+      left+=adv+gap
+    }
+  })
+  const rgba=m.getImageData(0,0,mask.width,mask.height).data
+  const alpha=new Uint8Array(w*h*S*S)
+  for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3]
+  block.plate={alpha,S}
+  mask.width=1
+  transfer(block)
+}
+function transfer(block){
+  if(!block.plate)return
+  const {alpha,S}=block.plate,{w,h}=block
+  block.layer=surface(w,h)
+  const ink=block.layer.getContext('2d'),a=ink.createImageData(w,h),p=a.data
+  const wear=val('wear')/100,edge=val('edge')/100
+  const scale=limit(block.size/53,.47,2.2)
+  const shift=edge*scale*S
+  const threshold=3.9-3.18*Math.sqrt(wear)
+  const stride=w*S
+  for(let j=0;j<h;j++){
+    for(let i=0;i<w;i++){
+      const pos=(i+j*w)*4,k=((j+block.id*43)%T)*T+(i+block.id*61)%T
+      const dx=Math.round((.55*strand[k]+.73*fleck[k]+.25*grain[k])*shift)
+      const dy=Math.round((.58*dry[k]+.72*micro[k]+.3*pulp[k])*shift)
+      const sx=i*S+dx,sy=j*S+dy
+      if(sx<0||sx+S>stride||sy<0||sy+S>h*S)continue
+      let sum=0
+      for(let a=0;a<S;a++){
+        const q=(sy+a)*stride+sx
+        for(let b=0;b<S;b++)sum+=alpha[q+b]
+      }
+      if(!sum)continue
+      const coverage=sum/(255*S*S)
+      // 纤维方向的细断线、成簇的缺口和针眼共用固定位置，随力度逐渐扩张。
+      const voids=.58*drop[k]+.5*dry[k]+.45*fleck[k]+.34*micro[k]+.22*pulp[k]+.18*grain[k]
+      const hole=wear?limit(.5+(voids+.3*(1-coverage)-threshold)*1.95,0,1)*Math.min(1,wear*9):0
+      const dark=8+2.6*grain[k]+1.5*strand[k]+wear*limit(9*voids+4,0,24)
+      p[pos]=dark;p[pos+1]=dark;p[pos+2]=dark-.6
+      p[pos+3]=255*coverage*(1-hole)
+    }
+  }
+  // 只略微软化印迹边沿，保留纤维孔隙。
+  const raw=new Uint8ClampedArray(w*h)
+  for(let k=0;k<raw.length;k++)raw[k]=p[k*4+3]
+  for(let k=w+1;k<raw.length-w-1;k++){
+    if(k%w>0&&k%w<w-1)p[k*4+3]=.80*raw[k]+.05*(raw[k-1]+raw[k+1]+raw[k-w]+raw[k+w])
+  }
+  ink.putImageData(a,0,0)
+}
+function draw(){
+  ctx.drawImage(base,0,0)
+  ctx.globalAlpha=val('bleed')*.0078
+  ctx.drawImage(reverse,0,0,W,H)
+  ctx.globalAlpha=1
+  for(const b of blocks)if(b.layer)ctx.drawImage(b.layer,b.x,b.y)
+  outline()
+}
+function confine(b){
+  b.x=limit(Math.round(b.x),0,Math.max(0,W-b.w))
+  b.y=limit(Math.round(b.y),0,Math.max(0,H-b.h))
+}
+function move(nx,ny){
+  active.x=nx;active.y=ny;confine(active)
+  $('x').value=active.x;$('y').value=active.y
+  draw()
+}
+
+// 页面操作。每个示例的文案可单独编辑，样式在切换时保留。
+function mark(group,index){
+  Array.from($(group).children).forEach((b,k)=>b.setAttribute('aria-pressed',k===index))
+}
+function options(group,items){
+  items.forEach(([name],i)=>{
+    const b=document.createElement('button')
+    if(group==='papers'){
+      const thumb=makePaper(i,108,84)
+      thumb.className='thumb'
+      b.append(thumb)
+      b.onclick=()=>{paper=i;mark(group,i);base=currentPaper();draw()}
+    }else{
+      const sample=document.createElement('span')
+      sample.className='thumb'
+      sample.setAttribute('aria-hidden','true')
+      sample.textContent='春'
+      sample.style.font=faces[i][1]+' 29px '+faces[i][2]
+      sample.style.webkitTextStroke=(faces[i][3]*.54)+'px currentColor'
+      b.append(sample)
+      b.onclick=()=>{active.face=i;mark(group,i);redrawText()}
+    }
+    b.append(name)
+    $(group).append(b)
+  })
+  mark(group,0)
+}
+
+let nextID=0, showBox=false
+function makeBlock(text,x,y,from){
+  const {face,size,gap,lead}=from||{face:0,size:53,gap:-4,lead:72}
+  return {id:nextID++,text,x,y,face,size,gap,lead,example:'',draft:text}
+}
+function normalize(b){
+  b.size=limit(Math.round(b.size),10,400)
+  b.gap=limit(Math.round(b.gap),-Math.floor(b.size*.32),180)
+  b.lead=limit(Math.round(b.lead),b.size,800)
+}
+function outline(){
+  const box=$('box')
+  box.hidden=!showBox
+  if(!showBox)return
+  const a=art.getBoundingClientRect(),r=$('stage').getBoundingClientRect()
+  Object.assign(box.style,{
+    left:(a.left-r.left+active.x*a.width/W-2)+'px',
+    top:(a.top-r.top+active.y*a.height/H-2)+'px',
+    width:(Math.min(W,active.w)*a.width/W+4)+'px',
+    height:(active.h*a.height/H+4)+'px'
+  })
+}
+function tabTitle(b,i){
+  return String(i+1).padStart(2,'0')+'　'+(Array.from(b.text.trim().replace(/\s+/g,' ')).slice(0,7).join('')||'空白')
+}
+function status(){
+  const index=blocks.indexOf(active)
+  const bad=blocks.findIndex(b=>b.overflow)
+  $('save').disabled=$('copyImage').disabled=bad>=0
+  $('msg').textContent=bad<0?'':'第 '+(bad+1)+' 段超出纸张，请减小字号、缩短文字或增大纸张。'
+  $('current').textContent='第 '+(index+1)+' 段'
+  $('count').textContent=Array.from(active.text.replaceAll('\n','')).length+' 字 · '+active.lines+' 行'
+  art.setAttribute('aria-label',blocks.map(b=>b.text).join('\n')||'空白纸张')
+  $('tabs').children[index].textContent=tabTitle(active,index)
+  $('x').value=active.x;$('y').value=active.y
+  $('track').min=-Math.floor(active.size*.32);$('lead').min=active.size
+  $('sizePx').value=active.size;$('track').value=active.gap;$('lead').value=active.lead
+  draw()
+}
+function redrawText(){
+  normalize(active)
+  typeset(active)
+  status()
+}
+function selectBlock(b,visible=true){
+  active=b;showBox=visible&&blocks.length>1
+  copy.value=b.text
+  $('example').value=b.example
+  mark('fonts',b.face)
+  mark('tabs',blocks.indexOf(b))
+  status()
+  const tabs=$('tabs'),tab=tabs.children[blocks.indexOf(b)]
+  if(tab.offsetLeft-tabs.offsetLeft<tabs.scrollLeft||tab.offsetLeft-tabs.offsetLeft+tab.offsetWidth>tabs.scrollLeft+tabs.clientWidth){
+    tabs.scrollLeft=tab.offsetLeft-tabs.offsetLeft-6
+  }
+}
+function tabs(){
+  const nav=$('tabs')
+  nav.replaceChildren()
+  blocks.forEach((b,i)=>{
+    const el=document.createElement('button')
+    el.textContent=tabTitle(b,i);el.onclick=()=>selectBlock(b)
+    nav.append(el)
+  })
+  $('remove').hidden=blocks.length===1
+}
+function addBlock(point){
+  const b=makeBlock('新文本',point?.x??W*.058,point?.y??H*.09,active)
+  typeset(b)
+  if(!point){
+    // 优先放在空白处，已有文字始终留在原位。
+    outer:for(let ty=Math.round(H*.09);ty+b.h<=H;ty+=b.h+12){
+      for(let tx=Math.round(W*.058);tx+b.w<=W;tx+=b.w+16){
+        if(blocks.every(a=>a.x>=tx+b.w+6||a.x+a.w+6<=tx||a.y>=ty+b.h+6||a.y+a.h+6<=ty)){
+          b.x=tx;b.y=ty;break outer
+        }
+      }
+    }
+  }
+  blocks.push(b);tabs();selectBlock(b)
+  copy.focus({preventScroll:true});copy.select()
+}
+function resizePaper(w,h,reset=false){
+  w=limit(Math.round(w),128,4096);h=limit(Math.round(h),128,4096)
+  if(w*h>10000000){
+    $('msg').textContent='画纸最多 1000 万像素，请减小宽度或高度。'
+    $('width').value=W;$('height').value=H;return
+  }
+  const sx=w/W,sy=h/H
+  W=w;H=h
+  $('width').value=W;$('height').value=H
+  const key=W+','+H
+  $('preset').value=Array.from($('preset').options).some(o=>o.value===key)?key:''
+  art.width=W;art.height=H
+  base=currentPaper();reverse=backPage()
+  for(const b of blocks){
+    b.x*=sx;b.y*=sy
+    if(reset){
+      b.size=53;b.gap=-4;b.lead=72;b.face=0
+      if(blocks.length===1){b.x=76;b.y=220}
+    }else{b.size*=sx;b.gap*=sx;b.lead*=sx}
+    normalize(b);typeset(b)
+  }
+  selectBlock(active,showBox)
+}
+function sliderLabels(){
+  for(const k of ['wear','edge','bleed']){
+    $(k+'V').value=val(k)+'%'
+    $(k).style.setProperty('--level',val(k)+'%')
+  }
+}
+function defaults(){
+  paper=0;mark('papers',0)
+  resetTextures()
+  for(const key of ['wear','edge','bleed'])$(key).value=$(key).defaultValue
+  sliderLabels()
+  resizePaper(1320,465,true)
+}
+options('papers',papers);options('fonts',faces)
+poems.forEach(([name],i)=>$('example').add(new Option('0'+(i+1)+'　'+name,i)))
+$('example').onchange=()=>{
+  active.example=$('example').value
+  active.text=active.example===''?active.draft:poems[Number(active.example)][1]
+  copy.value=active.text;redrawText()
+}
+copy.oninput=()=>{
+  active.example='';$('example').value=''
+  active.draft=active.text=copy.value;redrawText()
+}
+$('clear').onclick=()=>{copy.value='';copy.oninput();copy.focus()}
+$('add').onclick=()=>addBlock()
+let noticeTimer
+function notify(message,undo){
+  clearTimeout(noticeTimer)
+  $('notice').querySelector('span').textContent=message
+  $('notice').hidden=false;$('undo').hidden=!undo
+  const hide=()=>{$('notice').hidden=true;$('undo').onclick=null}
+  if(undo)$('undo').onclick=()=>{hide();undo()}
+  noticeTimer=setTimeout(hide,undo?6500:2300)
+}
+function deleteBlock(){
+  const i=blocks.indexOf(active),removed=active
+  blocks.splice(i,1)
+  const blank=blocks.length?null:makeBlock('',removed.x,removed.y,removed)
+  if(blank){typeset(blank);blocks.push(blank)}
+  tabs();selectBlock(blocks[Math.min(i,blocks.length-1)])
+  notify('已删除本段',()=>{
+    if(blank&&!blank.text&&blocks.includes(blank))blocks.splice(blocks.indexOf(blank),1)
+    blocks.splice(i,0,removed)
+    typeset(removed);tabs();selectBlock(removed)
+  })
+}
+$('remove').onclick=deleteBlock
+$('reset').onclick=defaults
+for(const id of ['width','height'])$(id).onchange=()=>resizePaper(val('width'),val('height'))
+$('preset').onchange=()=>{
+  if(!$('preset').value){$('width').focus();$('width').select();return}
+  resizePaper(...$('preset').value.split(',').map(Number))
+}
+for(const el of document.querySelectorAll('input[type=number]')){
+  el.onkeydown=e=>{if(e.key==='Enter')el.blur()}
+}
+for(const id of ['sizePx','track','lead'])$(id).onchange=()=>{
+  active.size=val('sizePx');active.gap=val('track');active.lead=val('lead')
+  redrawText()
+}
+for(const id of ['x','y'])$(id).onchange=()=>move(val('x'),val('y'))
+$('center').onclick=()=>move((W-active.w)/2,(H-active.h)/2)
+let pending=0
+function reprint(){blocks.forEach(transfer);draw();pending=0}
+for(const id of ['wear','edge','bleed'])$(id).oninput=()=>{
+  sliderLabels()
+  if(id==='bleed'){draw();return}
+  cancelAnimationFrame(pending)
+  pending=requestAnimationFrame(reprint)
+}
+let drag
+const trash=$('trash')
+function overTrash(e){
+  if(trash.hidden)return false
+  const r=trash.getBoundingClientRect()
+  return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom
+}
+function endDrag(cancel=false){
+  if(!drag)return
+  if(cancel)move(drag.startX,drag.startY)
+  drag=null;trash.hidden=true;trash.classList.remove('ready')
+  art.classList.remove('drag')
+}
+function pointAt(e){
+  const r=art.getBoundingClientRect()
+  return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}
+}
+function hit(p){
+  const inside=b=>p.x>=b.x&&p.y>=b.y&&p.x<=b.x+b.w&&p.y<=b.y+b.h
+  if(showBox&&inside(active))return active
+  for(let i=blocks.length-1;i>=0;i--)if(inside(blocks[i]))return blocks[i]
+}
+art.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return
+  const p=pointAt(e),b=hit(p)
+  if(!b){showBox=false;outline();return}
+  selectBlock(b)
+  drag={x:b.x-p.x,y:b.y-p.y,startX:b.x,startY:b.y,px:e.clientX,py:e.clientY}
+  art.setPointerCapture(e.pointerId);art.classList.add('drag')
+}
+art.onpointermove=e=>{
+  const p=pointAt(e)
+  art.classList.toggle('over',!!hit(p))
+  if(!drag||!e.isPrimary)return
+  if(trash.hidden&&Math.hypot(e.clientX-drag.px,e.clientY-drag.py)<4)return
+  trash.hidden=false
+  const ready=overTrash(e)
+  trash.classList.toggle('ready',ready)
+  trash.querySelector('span').textContent=ready?'松手删除本段':'拖到这里删除本段'
+  move(drag.x+p.x,drag.y+p.y)
+}
+art.onpointerup=e=>{
+  if(!drag||!e.isPrimary)return
+  const remove=overTrash(e)
+  endDrag(remove)
+  if(remove)deleteBlock()
+}
+art.onlostpointercapture=()=>endDrag(true)
+art.onpointercancel=()=>endDrag(true)
+art.ondblclick=e=>{
+  const p=pointAt(e)
+  if(!hit(p))addBlock(p)
+  else{copy.focus();copy.select()}
+}
+art.onkeydown=e=>{
+  if(e.key==='Escape'&&drag){endDrag(true);return}
+  const shift={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key]
+  if(shift){e.preventDefault();const n=e.shiftKey?10:1;move(active.x+n*shift[0],active.y+n*shift[1])}
+}
+function finishPrint(){
+  if(pending){cancelAnimationFrame(pending);reprint()}
+}
+$('copyImage').onclick=async()=>{
+  finishPrint()
+  try{
+    const png=new Promise((resolve,reject)=>art.toBlob(blob=>blob?resolve(blob):reject(),'image/png'))
+    await navigator.clipboard.write([new ClipboardItem({'image/png':png})])
+    notify('图片已复制到剪贴板')
+  }catch{
+    const dialog=$('manualCopy')
+    dialog.querySelector('img').src=art.toDataURL('image/png')
+    dialog.showModal()
+  }
+}
+$('save').onclick=()=>{
+  finishPrint()
+  const a=document.createElement('a')
+  a.download='旧页-'+(blocks.length===1&&active.example!==''?poems[active.example][0]:W+'×'+H)+'.png'
+  a.href=art.toDataURL("image/png")
+  document.body.append(a);a.click();a.remove()
+}
+active=makeBlock('',76,220)
+active.text=poems[0][1];active.example='0'
+blocks.push(active)
+tabs();defaults()
+new ResizeObserver(outline).observe(art)
+document.fonts.ready.then(()=>{blocks.forEach(typeset);status()})
+</script>
+</html>
