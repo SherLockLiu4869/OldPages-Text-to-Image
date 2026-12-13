@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>旧页 · 书摘排印</title>
+<title>舊頁</title>
 <meta name="description" content="在纸上排一段喜欢的文字。自由组合纸纹、字体和油墨，复制或保存成图片。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2060%22%20fill%3D%22%23292f29%22%3E%20%3Ccircle%20cx%3D%2244%22%20cy%3D%2215%22%20r%3D%2212%22%20fill%3D%22%23b4442e%22%2F%3E%20%3Cpath%20d%3D%22M5%2017Q20%2017%2030%2032V51Q22%2039%205%2038Z%22%2F%3E%20%3Cpath%20d%3D%22M12%208Q28%2014%2031%2028Q23%2018%2012%2015Z%22%20fill%3D%22%23666953%22%2F%3E%20%3Cpath%20d%3D%22M33%2033Q41%2021%2059%2020V38Q44%2039%2033%2051Z%22%20fill%3D%22%23f7f4ea%22%20stroke%3D%22%23f7f4ea%22%20stroke-width%3D%224%22%2F%3E%20%3Cpath%20d%3D%22M33%2033Q41%2021%2059%2020V38Q44%2039%2033%2051Q40%2034%2054%2027Q40%2031%2033%2042Z%22%2F%3E%20%3Cpath%20d%3D%22M1%2041Q22%2041%2031%2055Q18%2046%201%2048ZM63%2041Q43%2041%2033%2055Q46%2046%2063%2048Z%22%2F%3E%20%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2042%22%3E%3Ctext%20x%3D%220%22%20y%3D%2235%22%20font-family%3D%22serif%22%20font-weight%3D%22bold%22%20font-size%3D%2236%22%20fill%3D%22%23a03924%22%3E%E8%88%8A%E9%A0%81%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>
 :root{--ink:#292f29;--muted:#706e63;--rule:#dedbcf;--red:#a93b27;--cream:#faf8ef;--serif:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif}
 *{box-sizing:border-box}
@@ -15,11 +15,11 @@ header,.row,.stack,.controls,.actions,.btn,h1,h2,footer,#reset,#center,#hint,.te
 .row,footer,header{justify-content:space-between;gap:12px}
 .stack,.controls{gap:10px}
 header{position:relative;height:94px;border-bottom:1px solid #c5c1b4;margin-bottom:22px}
-h1{position:relative;gap:12px;margin:0;font-family:var(--serif)}
-h1 svg{width:58px;height:58px}
-h1 span{font-size:39px;font-weight:900;line-height:1;letter-spacing:.06em}
-h1 small{font-size:13px;writing-mode:vertical-rl;height:38px;line-height:1.1;letter-spacing:1px;border:1px solid var(--red);color:var(--red);padding:4px 3px;transform:rotate(-2deg);border-radius:3px}
-.hills{position:absolute;bottom:0;left:21%;width:min(43%,620px);max-height:86px;mask-image:linear-gradient(90deg,transparent,#000 11% 80%,transparent);pointer-events:none}
+
+
+
+
+
 button,input,select,textarea{font:inherit;color:inherit}
 button,select{cursor:pointer}
 button{background:none;border:0;padding:5px 2px}
@@ -111,41 +111,138 @@ input[type=range]::-moz-range-thumb{background:var(--red);width:11px;height:11px
 dialog{border:1px solid var(--rule);border-radius:7px;color:var(--ink);background:var(--cream);width:min(92%,680px)}
 dialog::backdrop{background:#1c1d1a65}
 dialog img{display:block;margin:12px auto 0;max-width:100%;max-height:65vh}
-@media(max-width:1160px){.workspace{grid-template-columns:minmax(0,1fr) 326px;gap:15px}aside{padding:0 16px}.hills{width:37%;left:23%}#hint{max-width:159px}#size,#place,.copyhead{padding:12px 14px}#width,#height{width:56px}.controls{gap:6px}}
-@media(max-width:970px){.workspace{grid-template-columns:minmax(0,1fr) 300px}.texture,.texture .stack,#size .stack{gap:6px}#random,#shuffle{font-size:12px}#hint{font-size:11px}#place{padding-inline:10px}#size .controls{gap:4px}#width,#height{width:48px}.hills{width:31%;left:25%}.thumb{height:44px}}
-@media(max-width:880px){.workspace{display:block}aside{margin-top:15px;padding-inline:20px}header{height:78px;margin-bottom:16px}.hills{display:none}#stage{min-height:0}#hint{max-width:none}#art{max-height:46vh}.thumb{height:52px}#width,#height{width:64px}.texture,.texture .stack{gap:10px}}
-@media(max-width:640px){h1{gap:7px}h1 span{font-size:29px}h1 svg{width:42px}h1 small,#reset span{display:none}#reset{margin:0}#reset svg{width:18px}.actions{gap:10px}.btn{font-size:13px;min-height:36px;padding:7px 10px}#stage{padding:21px}#stage:before,#stage:after{inset:5px 5px auto;opacity:.65}#stage:after{top:auto;bottom:5px}#place{padding:9px 12px;gap:6px}#hint{width:100%;font-size:12px}.writing{margin-top:14px}textarea{width:calc(100% - 26px);margin-inline:13px;font-size:17px;padding-left:23px}#tabs,footer{padding-inline:13px}aside{padding-inline:15px}h2{font-size:17px;gap:6px}.stack{gap:6px}#add{padding:6px}#example{max-width:108px}}
+@media(max-width:1160px){.workspace{grid-template-columns:minmax(0,1fr) 326px;gap:15px}aside{padding:0 16px}#hint{max-width:159px}#size,#place,.copyhead{padding:12px 14px}#width,#height{width:56px}.controls{gap:6px}}
+@media(max-width:970px){.workspace{grid-template-columns:minmax(0,1fr) 300px}.texture,.texture .stack,#size .stack{gap:6px}#random,#shuffle{font-size:12px}#hint{font-size:11px}#place{padding-inline:10px}#size .controls{gap:4px}#width,#height{width:48px}.thumb{height:44px}}
+@media(max-width:880px){.workspace{display:block}aside{margin-top:15px;padding-inline:20px}header{height:78px;margin-bottom:16px}#stage{min-height:0}#hint{max-width:none}#art{max-height:46vh}.thumb{height:52px}#width,#height{width:64px}.texture,.texture .stack{gap:10px}}
+@media(max-width:640px){h1 small,#reset span{display:none}#reset{margin:0}#reset svg{width:18px}.actions{gap:10px}.btn{font-size:13px;min-height:36px;padding:7px 10px}#stage{padding:21px}#stage:before,#stage:after{inset:5px 5px auto;opacity:.65}#stage:after{top:auto;bottom:5px}#place{padding:9px 12px;gap:6px}#hint{width:100%;font-size:12px}.writing{margin-top:14px}textarea{width:calc(100% - 26px);margin-inline:13px;font-size:17px;padding-left:23px}#tabs,footer{padding-inline:13px}aside{padding-inline:15px}h2{font-size:17px;gap:6px}.stack{gap:6px}#add{padding:6px}#example{max-width:108px}}
 @media(max-width:510px){header{height:69px;margin-bottom:12px}.btn svg{display:none}#size{flex-wrap:wrap;gap:9px}#size .stack,#size .controls,#place .controls{width:100%;justify-content:space-between}#width,#height{max-width:118px;min-width:0;flex:1}input[type=number],#place input,.metrics input[type=number]{font-size:16px}#size .controls{gap:10px}#place input{width:60px}#art{max-height:40vh}.copyhead{gap:6px}.copyhead h2 svg{display:none}}
-@media(max-width:370px){h1 span{font-size:24px}h1 svg{width:33px}.actions{gap:6px}.btn{padding:6px}.texture,.texture .stack{gap:5px}.copyhead{padding-inline:10px}.copyhead h2{font-size:15px}#add{font-size:12px;padding-inline:3px}#example{max-width:90px}}
+@media(max-width:370px){.actions{gap:6px}.btn{padding:6px}.texture,.texture .stack{gap:5px}.copyhead{padding-inline:10px}.copyhead h2{font-size:15px}#add{font-size:12px;padding-inline:3px}#example{max-width:90px}}
+
+/* 旧刊的双色套印、油墨磨损与纸面 */
+:root{--ink:#20292b;--muted:#655e52;--rule:#c5bca7;--red:#a03924;--cream:#fbf6e7;--stock:#f2ebd9}
+body{background:var(--stock)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:var(--dust);opacity:.105;mix-blend-mode:multiply;z-index:2}
+header{height:108px;border-bottom:4px double var(--ink);margin-bottom:20px}
+h1{font:900 clamp(44px,4.4vw,60px)/1.18 "Songti TC","Songti SC",PMingLiU,serif;letter-spacing:.12em;color:#20292b;transform:rotate(-1deg)}
+
+
+
+h1,#reader,.btn,h2,.options .thumb span,section i,#add,.options button[aria-pressed=true] .thumb{mask-image:var(--scuff);-webkit-mask-image:var(--scuff)}
+#reader{position:absolute;width:278px;height:95px;bottom:-2px;left:43%;transform:translateX(-50%);overflow:visible;cursor:pointer}
+.cut{fill:#202628}.leaf{fill:#f7efdd}.rust{fill:#ae402a}
+.tail{transform-origin:281px 95px;animation:wave 6.5s ease-in-out infinite}
+.eyes{transform-origin:190px 53px;animation:blink 5.7s infinite}
+.head{transform-origin:189px 82px}
+.ears{transform-origin:190px 40px;animation:twitch 7.3s ease infinite}
+.spark{transform-origin:186px 25px;animation:shine 4s ease-in-out infinite}
+.turn{transform-origin:193px 108px}
+@keyframes wave{0%,40%,100%{transform:rotate(0deg)}15%{transform:rotate(7deg)}65%{transform:rotate(-12deg)}82%{transform:rotate(-6deg)}}
+@keyframes blink{0%,38%,42%,45%,48%,100%{transform:scaleY(1)}40%,46%{transform:scaleY(.06)}}
+@keyframes twitch{0%,44%,50%,100%{transform:skewX(0deg)}47%{transform:skewX(-9deg)}}
+@keyframes shine{50%{opacity:.45;transform:scale(.96)}}
+.desk,.writing,aside{background:#fcf8eb;border:1px solid #aaa18d;border-radius:3px;box-shadow:3px 4px 0 #5c482919}
+#stage{background-color:#dad1bd;background-size:7px 7px;border-color:#aa9f8b}
+#stage:before,#stage:after{filter:brightness(.64)}
+h2{font-size:20px;font-weight:900}
+section+section{border-top:1px dashed #afa690}
+section i{font:600 13px ui-monospace,monospace;color:#786b56;letter-spacing:.09em}
+select,input[type=number],.metrics input[type=number],textarea{background-color:#fffdf4;border-radius:2px;border-color:#b8ae99}
+select{padding-inline:10px 23px;appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 12px center/5px 5px no-repeat,linear-gradient(135deg,var(--ink) 50%,transparent 50%) right 7px center/5px 5px no-repeat,#fffdf4}
+textarea{background:linear-gradient(to right,transparent 14px,#b54b3747 14px 15px,transparent 15px),repeating-linear-gradient(to bottom,#faf5e5 0 35px,#dcd6c5 35px 36px) 0 8px}
+button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease,color .14s ease}
+.btn,#copyImage,#add,#center,#random,#shuffle,#patterns button,#tabs button{border-radius:2px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);background:#fffaf0;color:var(--ink);font-weight:500}
+.btn,#copyImage{border:1.5px solid var(--ink);min-height:41px;box-shadow:3px 3px 0 var(--ink);font-weight:650;letter-spacing:.035em}
+#save{background:#a43c27;color:#fff8e8}
+#save:enabled:hover{background:#862d1d}
+#copyImage:enabled:hover,#add:enabled:hover,#center:enabled:hover,#random:hover,#shuffle:enabled:hover{background:#f6dfa9;color:#291f1d}
+#add{color:#fff8e8;background:var(--ink);box-shadow:2px 2px 0 #ad472f}
+#reset{border-bottom:1px dashed #877d6d}
+#center{padding:5px 10px}
+#random,#shuffle{font-size:12px;padding:4px 8px;box-shadow:1px 1px var(--ink)}
+#shuffle:disabled{opacity:.51}
+#patterns [aria-pressed=true],#tabs [aria-pressed=true]{background:#293032;color:var(--cream);box-shadow:2px 2px #b7452d}
+#patterns [aria-pressed=true]:before{content:"✓";font-size:10px;margin-right:2px}
+#patterns button:hover,#tabs button:hover{border-color:var(--red)}
+:is(#patterns,#tabs) [aria-pressed=false]:hover{color:var(--red)}
+#fonts{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.options button{gap:8px;position:relative}
+.options .thumb{height:46px;border-radius:1px;border-color:#afa38e;box-shadow:0 2px 0 #c6baa3,0 3px 0 #8a806e}
+#fonts .thumb{background:linear-gradient(115deg,#fffdf6,#f4e9d2);border-color:#a69a82}
+#papers .thumb{height:44px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+#papers button:before{position:absolute;content:"";right:0;top:38px;border:4px solid;border-color:#877862 transparent transparent #877862;z-index:1}
+.options [aria-pressed=true] .thumb,#fonts [aria-pressed=true] .thumb{border:1.5px solid var(--red);outline:none;box-shadow:0 2px var(--red);background-color:#f2d9ba}
+.options [aria-pressed=true]:after{content:"✓";position:absolute;top:0;right:-3px;text-align:center;background:var(--red);color:white;font:bold 10px/14px sans-serif;width:14px;height:14px;border-radius:50%;z-index:1}
+.options button:hover .thumb{transform:translateY(-2px) rotate(-2deg)}
+#fonts button:hover .thumb{transform:translateY(-2px)}
+.options button:active .thumb,.actions .btn:enabled:active,#copyImage:active,#add:active,#center:active,#random:active,#shuffle:active,#tabs button:active,#patterns button:active{transform:translate(2px,2px);box-shadow:none}
+#texture{border-radius:3px;background:#b5ae9a;border:1px solid #857c6e}
+#texture:before{border-radius:1px;left:2px;top:2px}
+#texture:checked{background:#9f3827}
+#mingNote{gap:6px;display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:12px;color:var(--muted)}
+#mingName{overflow-wrap:anywhere}
+#loadLocal{color:var(--red);font-size:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#art{transform-origin:50% 45%}
+#reader:focus-visible{outline-offset:0}
+@media(min-width:1500px){#reader{left:46%;width:300px}}
+@media(max-width:1120px){#reader{width:240px;left:39%}.texture,.texture .stack{gap:5px}#random,#shuffle{padding-inline:4px}.actions{gap:9px}#copyImage,#save{padding-inline:13px}}
+@media(max-width:970px){.texture small{display:none}#fonts{gap:5px}#reader{width:211px;left:36%}#reset span{display:none}#reset{margin-right:3px}h2{font-size:18px}#fonts .thumb{height:42px}}
+@media(max-width:880px){header{height:87px}#reader{width:192px;height:auto;left:38%}#copyImage,#save{padding-inline:10px}.texture small{display:inline}#fonts{gap:10px}}
+@media(max-width:740px){#reader{width:150px;left:40%}#save svg,#copyImage svg{display:none}}
+@media(max-width:620px){header{height:79px}#reader{width:118px;left:40%}.btn,#copyImage{padding-inline:8px;font-size:12px;min-height:34px;box-shadow:2px 2px var(--ink)}#reset{margin:0}h1{gap:6px}h2{font-size:17px}#fonts{gap:6px}}
+@media(max-width:510px){header{height:83px;margin-bottom:13px;align-items:flex-start;padding-top:13px}#reader{left:42%;width:99px;bottom:-1px}.actions{gap:8px}#save,#copyImage{padding:6px 8px}#fonts button{font-size:11px}.texture small{display:none}.options .thumb,#fonts .thumb{height:42px}#papers button:before{top:38px}#reader .head{transform:translateY(-2px)}}
+@media(max-width:374px){#save,#copyImage{padding-inline:5px}.actions{gap:6px}#fonts{gap:4px}.texture label{gap:4px}h2{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:740px){h1{font-size:39px}}@media(max-width:510px){h1{font-size:34px;letter-spacing:.04em}#reader{left:45%}}@media(max-width:370px){h1{font-size:29px}}
 </style>
 <main>
 <header>
-<h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60" fill="#292f29">
-  <circle cx="44" cy="15" r="12" fill="#b4442e"/>
-  <path d="M5 17Q20 17 30 32V51Q22 39 5 38Z"/>
-  <path d="M12 8Q28 14 31 28Q23 18 12 15Z" fill="#666953"/>
-  <path d="M33 33Q41 21 59 20V38Q44 39 33 51Z" fill="#f7f4ea" stroke="#f7f4ea" stroke-width="4"/>
-  <path d="M33 33Q41 21 59 20V38Q44 39 33 51Q40 34 54 27Q40 31 33 42Z"/>
-  <path d="M1 41Q22 41 31 55Q18 46 1 48ZM63 41Q43 41 33 55Q46 46 63 48Z"/>
-</svg><span>旧页</span><small>书摘排印</small></h1>
-<svg viewBox="0 0 620 89" class="hills" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#928c76" stop-opacity=".34"/><stop offset="1" stop-color="#928c76" stop-opacity="0"/></linearGradient>
-    <path id="ridge" d="M4 80 Q55 73 83 61L99 60L137 42L144 42L150 44L161 40L184 46L200 48L234 62L287 77L329 88H4Z"/>
-    <path id="peak" d="M73 87L140 71L191 57L202 50L221 48L240 39L252 32L262 30L275 24L290 29L310 34L318 39L328 42L337 41L350 46L358 47L380 57L421 64L467 84Z"/>
-  </defs>
-  <g fill="url(#mist)">
-    <use href="#peak"/>
-    <use href="#ridge"/>
-    <use href="#ridge" transform="translate(408 36) scale(.58 .61)"/>
-    <path d="M158 88L214 72L290 65L307 56L334 53L353 45L369 44L393 36L401 37L414 33L427 38L436 38L475 55L488 56L513 64L572 85Z"/>
+<h1 lang="zh-Hant">舊頁</h1>
+<svg id="reader" viewBox="0 0 398 132" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="守着书页的木刻黑猫">
+ <g class="cut">
+  <path d="M12 116l105-4 105 2 59-5 91 3 18 2-79 2 50 3-138 3-38 4-38-3-115-2 55-2Z"/>
+  <path d="M21 123l113 1-37 2-49-1Zm218 1 99-3-51 4Zm-60 5 38-2-6 3Z"/>
+  <g id="volumes">
+   <path d="M58 95l75-7 27 4 1 18-81 8-27-6zM66 72l68-6 11 5-1 19-68 6-10-4z"/>
+   <path class="leaf" d="M78 97l78-4-1 13-76 8zM74 76l66-6v16l-64 6Z"/>
+   <path d="M81 100l50-4-13 2Zm4 5 69-8-19 4Zm-7 6 63-6-41 6ZM72 78l47-4-36 4Zm3 5 61-8-22 4Zm1 6 63-9-10 3ZM82 52l73 10-2 16-78-11q-8-11 7-15Z"/>
+   <path class="rust" d="M82 55l56 7-1 10-58-8q-5-5 3-9Z"/>
+   <path class="leaf" d="M90 55l4 1-2 10-3-1Zm6 1h2l-2 11h-1Zm29 4 3 1-1 10-3-1ZM60 98l4 1-1 13-4-1Zm9 3 2-1-2 11h-1Z"/>
   </g>
-  <g stroke="#817c68" opacity=".48" stroke-width=".75">
-    <path d="M0 82Q64 74 99 64L110 59L140 48L162 51L183 57M127 68L199 48L218 47L267 27L276 26L296 32L305 40M316 63L330 57L356 51L382 41L394 41L416 35L431 40L442 41L476 55L486 54L503 62L538 72M110 78H236M90 82H172M408 78H562M357 74H473"/>
+  <g class="tail">
+   <path d="M245 84c35-14 67 11 83-7 13-16-13-30-24-43-8-10 1-25 13-20 6 3 2 10-2 9-12-2 4 10 9 14 25 18 38 41 15 60-18 16-54 7-94 6Z"/>
+   <path class="leaf" d="M310 30q15 6 23 19l-17-15Zm20 17 12 15-5-4Zm10 19 4 18-4-9Zm-1 15-7 12 3-9Zm-9 7-17 11 13-5Zm-18 5-24 4 15-4Z"/>
   </g>
-  <g stroke="#514f43" stroke-linecap="round" stroke-width="1.45">
-    <path d="M395 14q6-1 9 4q2-5 9-6M422 21q4-1 7 3q2-4 6-4M374 24q4 0 6 3q1-3 5-4"/>
+  <path d="M169 98l5-37 26-10 19 2q34-36 74 1l-8-2q16 8 20 28l-5-3 9 14-1 14-27 7-108-5Z"/>
+  <path class="leaf" d="M236 51q26-20 49 1l-12-6 5 4-16-8-14 4 9-5Zm33-3q22 5 28 30l-11-17 3 8-7-13Zm18 24 15 24-14-16 5 3Zm-9-15 5 12-6-8Zm1 21 8 13-7-7Zm-57 5 17-20-9 15 7-4-14 17Z"/>
+  <g class="head">
+   <g class="ears">
+    <path d="M157 56 150 9l11 7 17 15 23-3 28-23-2 49Z"/>
+    <path class="leaf" d="m155 18 14 13-8-4-1 7Zm65-1-1 17-3-7-6 2Z"/>
+   </g>
+   <path d="M156 38l17-12 31-1 22 12 4 18-2 6 6 4-11 2 4 3-11 2-12 9-23 4-20-10-14-3 8-4-9-4 7-5-2-12Z"/>
+   <path class="leaf" d="m162 38 12-9-5 7Zm17-8 5 14-1-15Zm9-3 3 12 2-11Zm12 1-4 16 9-15Zm18 12 7 11-5-4Zm-59 22 12 7-13-4Zm46 6 17-8-6 6Zm-16 5-7 6 8-4 7 3-6-5Z"/>
+   <g class="eyes" fill="#f5df9b">
+    <path d="M160 48q12-6 23 8-12 7-23-8Zm37 7q7-13 22-9-5 14-22 9Z"/>
+    <path fill="#182124" d="m171 46 4 5-1 9-4-6Zm38-2 1 8-5 7-1-9Z"/>
+   </g>
+   <path class="rust" d="m184 62 11-1-5 6Z"/>
+   <path class="leaf" d="m165 62 18 4-15-1Zm47-2-15 5 14-2Z"/>
+   <path d="m173 65-49-9 23 7Zm-8 1-41 6 27-1Zm47-3 43-11-27 10Zm0 3 41 2-18-4Z"/>
   </g>
+  <path class="rust" d="M156 74q36 23 72-4l-7 12-32 12-28-12Z"/>
+  <g id="book">
+   <path d="M108 82q43-6 84 11 30-22 81-16l16 35-86 8-12 6-10-5-90-4Z"/>
+   <path class="leaf" d="M112 84q45-3 77 13l-2 19-29-8-54 3Zm84 13q31-22 75-17l12 27-44-1-42 10Z"/>
+   <path d="m111 99 18-9-10 9Zm-4 8 22-6-7 4Zm15-1 22-6 18 2-13 1Zm24-17 33 6-19-1Zm15 8 25 8-18-4Zm7 7 18 6-18-4Zm31-2 23-12-14 10Zm1 8 37-11-18 4Zm31-18 34-8-15 6Zm12 6 33-7-6 4Zm15 3 20-4-2 4Z"/>
+   <path class="leaf" d="M98 114q60-5 84 4l-29-4Zm107 2q37-9 78-5l-41 2Z"/>
+   <path class="rust" d="m248 101 9 1 7 27-7-5-4 7Z"/>
+   <g class="turn"><path class="leaf" stroke="#1f2829" stroke-width="2" d="M193 110Q199 85 216 80l27-13 12 9-17 13Zm0 0Z"/><path d="M201 99l12-14 19-7-17 10Zm7-2 26-12-20 11Z"/></g>
+  </g>
+  <path d="m136 90 4-9q11-10 21-1l4 8q1 11-12 11l-12-1Zm119-4q-4-16 16-14l13 17-13 6-16-3Z"/>
+  <path class="leaf" d="M143 96q-2-10 5-10l-3 5 1 5Zm7 0q-2-6 4-9l-2 9Zm113-4q-3-7 1-10l2 10Zm7 0-2-11 5 10Z"/>
+  <g class="spark rust"><path d="m99 10 3 16 12 3-12 3-4 14-2-14-14-4 14-2Zm171 1 1 9 9 2-8 2-3 10-1-10-8-3 8-1Z"/></g>
+  <path d="m39 68 22 9-18-3Zm-7 14 27 1-15 3Zm24-28 7 14-9-9Zm306 30 22-10-9 8Zm-4 10 29-2-20 6Z"/>
+ </g>
 </svg>
 <div class="actions"><button id="reset" aria-label="重置样式" title="重置样式"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg><span>重置样式</span></button>
 <button id="copyImage" class="btn" title="仅复制到剪贴板，不下载文件"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.5"/><path d="M13 5V2H2v11h3"/></svg>复制图片</button>
@@ -190,6 +287,7 @@ dialog img{display:block;margin:12px auto 0;max-width:100%;max-height:65vh}
 <div id="patterns" role="group" aria-label="选择叠加的底纹"></div>
 <div id="depths"></div></section>
 <section><div class="row"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg>字体排印 <small id="current"></small></h2><i>02</i></div><div class="options" id="fonts"></div>
+<div id="mingNote" hidden><span id="mingName" role="status"></span><button id="loadLocal" title="仅在此页使用自己的字体文件，不上传">载入本机字体</button><input type="file" id="localFont" accept=".ttf,.otf,.woff,.woff2" hidden></div>
 <div class="metrics">
 <label>字号<input id="sizePx" type="number" min="10" max="400" value="53"></label>
 <label>字距<input id="track" type="number" min="-100" max="180" value="-4"></label>
@@ -239,7 +337,8 @@ const faces=[
   ['细宋','400','"Songti SC","Songti TC",SimSun,serif',.16],
   ['粗宋','900','"Songti SC","Songti TC",SimSun,serif',.12],
   ['楷体','400','"Kaiti SC",STKaiti,KaiTi,"Kaiti TC",cursive',.82],
-  ['黑体','400','"Heiti SC","PingFang SC","Microsoft YaHei",sans-serif',.32]
+  ['黑体','400','"Heiti SC","PingFang SC","Microsoft YaHei",sans-serif',.32],
+  ['明体','400','OPUser,OPLanyang,OPMing,OPExtra,"Songti SC",SimSun,serif',0]
 ]
 const art=$('art'),ctx=art.getContext('2d'),copy=$('copy')
 let paper=0,W=1320,H=465
@@ -393,6 +492,7 @@ function refreshTextures(){blendTextures(base);draw()}
 for(const layer of textures){
   const button=document.createElement('button')
   button.textContent=layer.name
+  button.setAttribute('aria-label',layer.name)
   button.onclick=()=>{
     if(!$('texture').checked)for(const t of textures)t.on=false
     layer.on=!layer.on
@@ -522,20 +622,21 @@ function typeset(block){
       m.rotate((rng()-.5)*.009)
       m.scale(size/53,size/53)
       m.lineWidth=stroke
-      if(ch==='，'){
+      if(face!==mingIndex&&ch==='，'){
         m.beginPath()
         m.moveTo(-6.4,8.6)
         m.bezierCurveTo(-3.8,6.1,.5,2.3,-2,1.4)
         m.bezierCurveTo(-9.3,-1.1,-5.8,-9.6,.2,-9.6)
         m.bezierCurveTo(10.4,-9.6,6.5,4,-3.9,10.1)
         m.closePath();m.fill()
-      }else if(ch==='。'){
+      }else if(face!==mingIndex&&ch==='。'){
         m.beginPath();m.ellipse(0,0,7.3,6.9,-.22,0,2*Math.PI)
         m.lineWidth=3.55;m.stroke()
       }else{
         m.scale(53/size,53/size)
         m.lineWidth=stroke*size/53
-        m.fillText(ch,0,baseline);m.strokeText(ch,0,baseline)
+        m.fillText(ch,0,baseline)
+        if(stroke)m.strokeText(ch,0,baseline)
       }
       m.restore()
       left+=adv+gap
@@ -613,6 +714,7 @@ function mark(group,index){
 function options(group,items){
   items.forEach(([name],i)=>{
     const b=document.createElement('button')
+    b.setAttribute('aria-label',name)
     if(group==='papers'){
       const thumb=makePaper(i,108,84)
       thumb.className='thumb'
@@ -626,12 +728,106 @@ function options(group,items){
       sample.style.font=faces[i][1]+' 29px '+faces[i][2]
       sample.style.webkitTextStroke=(faces[i][3]*.54)+'px currentColor'
       b.append(sample)
-      b.onclick=()=>{active.face=i;mark(group,i);redrawText()}
+      if(i===mingIndex)b.title='引文明体 · 优先使用本机蘭陽明體，缺字用思源宋体补齐'
+      b.onclick=()=>{active.pendingFace=i;chooseFont(i)}
     }
     b.append(name)
     $(group).append(b)
   })
   mark(group,0)
+}
+
+// 印在界面上的浅纸纹与墨点。导出始终只读取画布。
+function printedUI(){
+  const c=surface(180,140),g=c.getContext('2d')
+  const rnd=noise(712)
+  for(const [name,mask] of [['dust',false],['scuff',true]]){
+    const img=g.createImageData(c.width,c.height)
+    for(let i=3;i<img.data.length;i+=4){
+      const a=rnd()
+      img.data[i]=mask?(a<.016?70:a<.072?182:255):Math.round(a*100)
+    }
+    g.putImageData(img,0,0)
+    document.documentElement.style.setProperty('--'+name,'url('+c.toDataURL()+')')
+  }
+}
+printedUI()
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+reduced.addEventListener('change',()=>{
+  if(reduced.matches)for(const a of document.getAnimations())a.cancel()
+})
+function motion(node,frames,duration){
+  if(reduced.matches||!node.animate)return
+  for(const a of node.getAnimations())if(!a.animationName&&!a.transitionProperty)a.cancel()
+  node.animate(frames,{duration,easing:'cubic-bezier(.28,.12,.25,1)'})
+}
+function peek(){
+  motion(document.querySelector('#reader .head'),[
+    {transform:'translateY(0)'},{transform:'translateY(-8px) rotate(-9deg)',offset:.24},
+    {transform:'translateY(-6px) rotate(-5deg)',offset:.58},{transform:'none'}],1080)
+}
+function turnPage(){
+  motion(document.querySelector('#reader .turn'),[
+    {transform:'none'},{transform:'skewY(-13deg) scale(.6,1.32)'},
+    {transform:'skewY(14deg) scale(-.48,1.25)'},{transform:'scale(-1,.7)',opacity:0}],680)
+  motion(art,[{opacity:.7,filter:'brightness(1.1)'},{opacity:1,filter:'none'}],340)
+}
+$('reader').onclick=peek
+$('reader').onpointerenter=peek
+$('reader').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();peek()}}
+$('papers').addEventListener('click',turnPage)
+$('shuffle').addEventListener('click',turnPage)
+$('random').addEventListener('click',turnPage)
+$('example').addEventListener('change',turnPage)
+$('add').addEventListener('click',()=>motion($('copy'),[{backgroundColor:'#e6c990',boxShadow:'inset 3px 0 #b54526'},{boxShadow:'inset 0 0 transparent'}],460))
+
+// 引文字体。只有用户选择明体后才加载站内字库，不传送文稿。
+const mingIndex=faces.length-1
+const stockFonts=['assets/NotoSerifTC-Regular.woff2','assets/OldPagesExtra.woff2']
+let mingReady=false,mingLoading=null,mingLabel='明体'
+function showMing(){
+  $('mingNote').hidden=active.face!==mingIndex&&!mingLoading
+  $('mingName').textContent=mingLoading?'正在加载明体…':mingLabel
+}
+async function loadMing(){
+  const aliases=['jf-lanyangming-book','jf-lanyangming','jf Lanyang Ming Book','jf Lanyang Ming','jf 蘭陽明體 Book','jf 蘭陽明體 W3','蘭陽明體 Book','蘭陽明體 W3','蘭陽明體','蘭陽明體-Book','jf-LanYangMing-Book','jf-lanyangming-W3']
+  const local=new FontFace('OPLanyang',aliases.map(n=>'local("'+n+'")').join(','))
+  const prefer=local.load().catch(()=>null)
+  const bundled=stockFonts.map((url,i)=>new FontFace(i?'OPExtra':'OPMing','url("'+url+'") format("woff2")').load())
+  const [ly,tc,sc]=await Promise.all([prefer,...bundled])
+  for(const f of [ly,tc,sc])if(f)document.fonts.add(f)
+  mingLabel=ly?'蘭陽明體 · 本机':'Noto Serif TC · 明体'
+  mingReady=true
+}
+async function chooseFont(i){
+  const target=active
+  if(i===mingIndex&&!mingReady){
+    if(!mingLoading)mingLoading=loadMing()
+    showMing()
+    try{await mingLoading}
+    catch{notify('明体加载失败，请重新选择');return}
+    finally{mingLoading=null;showMing()}
+    if(target!==active||target.pendingFace!==i)return
+  }
+  target.face=i;mark('fonts',i);redrawText()
+}
+$('loadLocal').onclick=()=>$('localFont').click()
+$('localFont').onchange=async()=>{
+  const file=$('localFont').files[0]
+  if(!file)return
+  $('localFont').value=''
+  try{
+    const f=await new FontFace('OPUser',await file.arrayBuffer()).load()
+    for(const previous of document.fonts)if(previous.family==='OPUser')document.fonts.delete(previous)
+    document.fonts.add(f)
+    mingLabel='本机 · '+file.name.replace(/\.[^.]+$/,'')
+    const sample=$('fonts').children[mingIndex]
+    sample.lastChild.textContent='本机'
+    sample.setAttribute('aria-label','本机')
+    sample.title=mingLabel
+    for(const b of blocks)if(b.face===mingIndex)typeset(b)
+    status()
+  }catch{notify('无法载入这个字体文件')}
 }
 
 let nextID=0, showBox=false
@@ -660,6 +856,7 @@ function tabTitle(b,i){
   return String(i+1).padStart(2,'0')+'　'+(Array.from(b.text.trim().replace(/\s+/g,' ')).slice(0,7).join('')||'空白')
 }
 function status(){
+  showMing()
   const index=blocks.indexOf(active)
   const bad=blocks.findIndex(b=>b.overflow)
   $('save').disabled=$('copyImage').disabled=bad>=0
@@ -746,6 +943,7 @@ function sliderLabels(){
   }
 }
 function defaults(){
+  for(const block of blocks)block.pendingFace=null
   paper=0;mark('papers',0)
   resetTextures()
   for(const key of ['wear','edge','bleed'])$(key).value=$(key).defaultValue
@@ -877,7 +1075,7 @@ $('copyImage').onclick=async()=>{
   try{
     const png=new Promise((resolve,reject)=>art.toBlob(blob=>blob?resolve(blob):reject(),'image/png'))
     await navigator.clipboard.write([new ClipboardItem({'image/png':png})])
-    notify('图片已复制到剪贴板')
+    peek();notify('图片已复制到剪贴板')
   }catch{
     const dialog=$('manualCopy')
     dialog.querySelector('img').src=art.toDataURL('image/png')
@@ -889,7 +1087,7 @@ $('save').onclick=()=>{
   const a=document.createElement('a')
   a.download='旧页-'+(blocks.length===1&&active.example!==''?poems[active.example][0]:W+'×'+H)+'.png'
   a.href=art.toDataURL("image/png")
-  document.body.append(a);a.click();a.remove()
+  document.body.append(a);a.click();a.remove();peek()
 }
 active=makeBlock('',76,220)
 active.text=poems[0][1];active.example='0'
