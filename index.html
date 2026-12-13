@@ -137,6 +137,10 @@ section+section{border-top:1px dashed #afa690}
 select,input[type=number],.metrics input[type=number],textarea{background-color:#fffdf4;border-radius:2px;border-color:#b8ae99}
 select{padding-inline:10px 23px;appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 12px center/5px 5px no-repeat,linear-gradient(135deg,var(--ink) 50%,transparent 50%) right 7px center/5px 5px no-repeat,#fffdf4}
 textarea{background:linear-gradient(to right,transparent 14px,#b54b3747 14px 15px,transparent 15px),repeating-linear-gradient(to bottom,#faf5e5 0 35px,#dcd6c5 35px 36px) 0 8px}
+.backSource{display:flex;gap:7px;align-items:center;margin-top:14px;font-size:13px}
+.backSource label{width:60px}
+#backSource{flex:1;min-width:0;text-overflow:ellipsis}
+#backText{margin:9px 0 0;width:100%;min-height:94px;padding:6px 10px 6px 22px;font-size:16px;line-height:27px;background:linear-gradient(to right,transparent 11px,#b54b3747 11px 12px,transparent 12px),repeating-linear-gradient(#faf5e5 0 26px,#dcd6c5 26px 27px) 0 6px}
 button,select,.thumb{transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease,color .14s ease}
 #add,#center,#random,#shuffle,#patterns button,#tabs button{border-radius:2px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);background:#fffaf0;color:var(--ink);font-weight:500}
 #add:enabled:hover,#center:enabled:hover,#random:hover,#shuffle:enabled:hover{background:#f6dfa9;color:#291f1d}
@@ -439,6 +443,15 @@ h1{flex-shrink:0}
 <div class="slider"><label for="wear">缺墨<output id="wearV"></output></label><input type="range" id="wear" min="0" max="100" value="52"></div>
 <div class="slider"><label for="edge">毛边<output id="edgeV"></output></label><input type="range" id="edge" min="0" max="100" value="27"></div>
 <div class="slider"><label for="bleed">纸背透印<output id="bleedV"></output></label><input type="range" id="bleed" min="0" max="100" value="32"></div>
+<div class="backSource"><label for="backSource">纸背文字</label>
+  <select id="backSource" aria-controls="backText">
+    <option value="random">默认底字</option>
+    <option value="front">跟随正文</option>
+    <option value="custom">自写文字</option>
+    <option value="none">无</option>
+  </select>
+</div>
+<textarea id="backText" aria-label="自写纸背文字" placeholder="输入纸背文字，可换行。留空使用默认底字。" rows="3" hidden spellcheck="false"></textarea>
 </section>
 </aside>
 </div>
@@ -809,6 +822,46 @@ function backPage(width=W,height=H){
   const soft=surface(Math.ceil(width/13),Math.ceil(height/13))
   soft.getContext('2d').drawImage(c,0,0,soft.width,soft.height)
   return soft
+}
+
+// 指定的背文按原顺序排印，只在透过纸面时左右镜像。
+function printedBack(text){
+  const scale=Math.min(1,22/Math.min(W/22,H/5))
+  const page=surface(Math.ceil(W*scale),Math.ceil(H*scale)),g=page.getContext('2d')
+  const {width,height}=page
+  g.translate(width,0);g.scale(-1,1)
+  g.font='600 22px OPMing,OPExtra,"Songti SC",SimSun,serif'
+  g.fillStyle='#192128';g.textBaseline='middle'
+  const lines=[]
+  let line='',advance=0
+  for(const char of text){
+    const step=g.measureText(char).width
+    if(char==='\n'||advance+step>width*.9){
+      lines.push(line);line='';advance=0
+      if(char==='\n')continue
+    }
+    line+=char;advance+=step
+  }
+  lines.push(line)
+  const fit=Math.min(1,height*.92/(lines.length*36))
+  g.translate(width*.05,height*.04);g.scale(fit,fit)
+  lines.forEach((row,i)=>{
+    g.globalAlpha=.68+.12*Math.cos(2.2*i)
+    g.fillText(row,0,17+i*36)
+  })
+  return page
+}
+let backContent
+function updateBack(){
+  const choice=$('backSource').value
+  let text=null
+  if(choice==='front')text=blocks.map(b=>b.text).join('\n')
+  else if(choice==='custom')text=$('backText').value.trim()?$('backText').value:null
+  else if(choice==='none')text=''
+  else if(choice!=='random')text=poems[Number(choice)][1]
+  if(reverse&&text===backContent)return
+  backContent=text
+  reverse=text===null?backPage():printedBack(text)
 }
 
 // 固定每层的纹理位置，只在用户要求更换时重新抽样。
@@ -1254,6 +1307,7 @@ function status(){
   $('x').value=active.x;$('y').value=active.y
   $('track').min=-Math.floor(active.size*.32);$('lead').min=active.size
   $('sizePx').value=active.size;$('track').value=active.gap;$('lead').value=active.lead
+  updateBack()
   draw()
 }
 function redrawText(){
@@ -1311,7 +1365,7 @@ function resizePaper(w,h,reset=false){
   const key=W+','+H
   $('preset').value=Array.from($('preset').options).some(o=>o.value===key)?key:''
   art.width=W;art.height=H
-  base=currentPaper();reverse=backPage()
+  base=currentPaper();reverse=null
   for(const b of blocks){
     b.x*=sx;b.y*=sy
     if(reset){
@@ -1348,6 +1402,15 @@ poems.forEach(([name],i)=>{
   }
   group.append(new Option(name,i))
 })
+for(const list of $('example').querySelectorAll('optgroup'))$('backSource').append(list.cloneNode(true))
+$('backSource').onchange=()=>{
+  const custom=$('backSource').value==='custom'
+  $('backText').hidden=!custom
+  $('bleed').disabled=$('backSource').value==='none'
+  updateBack();draw()
+  if(custom)$('backText').focus({preventScroll:true})
+}
+$('backText').oninput=()=>{updateBack();draw()}
 $('example').onchange=()=>{
   active.example=$('example').value
   active.text=active.example===''?active.draft:poems[Number(active.example)][1]
