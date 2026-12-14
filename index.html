@@ -229,10 +229,15 @@ footer .stack{margin-left:auto}
 /* 猫和纸条共用一个开关，指尖碰到任一处都能拉开抽屉。 */
 header{margin-bottom:0;z-index:2}
 h1{flex-shrink:0}
-#reader{display:flex;align-items:center;align-self:flex-end;min-width:0;margin:0 auto -1px;padding:0 4px 0 0;color:var(--ink);outline:none;-webkit-tap-highlight-color:transparent}
+#reader{display:flex;align-items:center;align-self:flex-end;min-width:0;margin:0 auto -1px;padding:0 4px 0 0;color:var(--ink);outline:none;-webkit-tap-highlight-color:transparent;pointer-events:none}
+#reader .bookCat{pointer-events:auto}
 #reader:focus-visible .invitation:after{background-color:#ffda86}
 #reader:focus-visible .invitation{text-decoration:underline;text-underline-offset:3px}
-.teaser{display:flex;align-items:center;flex:none;gap:7px;padding:5px 0 9px;transition:transform .32s ease}
+.teaser{display:flex;align-items:center;flex:none;gap:7px;padding:5px 0 9px;opacity:0;visibility:hidden;transform:translate(-6px,3px);transition:transform .32s ease,opacity .28s,visibility .28s}
+#reader:is(.welcome,[aria-expanded=true],:focus-visible) .teaser{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+@media(hover:hover){
+ #reader:hover .teaser{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-3px)}
+}
 .curvedArrow{width:43px;color:var(--red);transform:rotate(-9deg);transition:transform .35s ease}
 .invitation{display:grid;place-items:center;position:relative;transform:rotate(-4deg);font:600 16px/1.5 var(--serif);white-space:nowrap;width:9.4em;height:4em}
 .invitation:before,.invitation:after{content:"";position:absolute;inset:0;z-index:-1;box-shadow:0 2px 3px #3f250e30}
@@ -244,9 +249,8 @@ h1{flex-shrink:0}
 .shut,#reader[aria-expanded=true] .petCat{display:none}
 #reader[aria-expanded=true] .shut{display:inline}
 #reader[aria-expanded=true] .invitation{height:2.5em;transform:rotate(2deg)}
-#reader[aria-expanded=false] .invitation{animation:paperTip .84s .5s ease-out}
+#reader.welcome .invitation{animation:paperTip .84s .5s ease-out}
 @keyframes paperTip{0%,100%{transform:rotate(-4deg)}35%{transform:translateY(-5px) rotate(-8deg)}65%{transform:rotate(-1deg)}}
-#reader:is(:hover,:focus-visible) .teaser{transform:translateY(-3px)}
 #reader:is(:hover,:focus-visible) .curvedArrow{transform:translateX(-4px) rotate(-14deg)}
 #reader:active .teaser{transform:translateY(1px)}
 @media(max-width:970px){.invitation{font-size:14px}.curvedArrow{width:33px}.teaser{gap:5px}}
@@ -403,7 +407,7 @@ h1{flex-shrink:0}
 <main>
 <header>
 <h1 lang="zh-Hant">舊頁</h1>
-<button id="reader" type="button" aria-expanded="false" aria-controls="drawer" aria-label="没有灵感的时候，可以来摸猫猫，打开诗笺抽屉">
+<button id="reader" class="welcome" type="button" aria-expanded="false" aria-controls="drawer" aria-label="没有灵感的时候，可以来摸猫猫，打开诗笺抽屉">
 <svg class="bookCat" viewBox="0 0 398 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <g class="cut">
   <path d="M12 116l105-4 105 2 59-5 91 3 18 2-79 2 50 3-138 3-38 4-38-3-115-2 55-2Z"/>
@@ -2403,7 +2407,9 @@ function scatter(animate=false){
   })
 }
 const watchDrawer=new ResizeObserver(()=>{if(!drawer.inert&&layoutWidth!==slips.clientWidth)scatter()})
+setTimeout(()=>cat.classList.remove('welcome'),4000)
 function toggleDrawer(open){
+  cat.classList.remove('welcome')
   if(open&&!cards.length){
     drawerGrain()
     watchDrawer.observe(slips.parentElement)
